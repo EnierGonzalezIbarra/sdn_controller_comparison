@@ -1,0 +1,17 @@
+Espera del socket /run/snapd.socket tras arranque manual de snapd.
+Resultado: PRESENTE (tras 2 s)
+
+--- salida capturada del demonio (snapd_daemon_live.txt) ---
+2026/12/11 14:35:43.508715 seclog.go:107: security logger enabled
+2026/12/11 14:35:43.638491 overlord.go:316: Acquiring state lock file
+2026/12/11 14:35:43.638546 overlord.go:321: Acquired state lock file
+2026/12/11 14:35:43.660444 daemon.go:421: started snapd/2.78+ubuntu24.04 (series 16; classic; devmode) ubuntu/24.04 (amd64) linux/6.18.65.
+2026/12/11 14:35:43.712211 daemon.go:515: adjusting startup timeout by 30s (pessimistic estimate of 30s plus 5s per snap)
+2026/12/11 14:35:43.722958 backends.go:70: AppArmor status: apparmor is enabled but some kernel features are missing: network
+2026/12/11 14:35:43.755890 profile.go:328: snapd enabled root filesystem on overlay support, additional upperdir permissions granted
+2026/12/11 14:35:43.770239 backend.go:147: reloading profiles for snap-confine
+2026/12/11 14:35:43.988749 helpers.go:190: error trying to compare the snap system key: system-key missing on disk
+2026/12/11 14:35:44.017250 standby.go:95: will consider standby after: 5s
+2026/12/11 14:35:44.042431 autorepair.go:324: WARNING: the system booted with an old initrd without unlocked status reporting
+2026/12/11 14:35:44.834288 snapmgr.go:1675: performing periodic snap downloads cache cleanup
+2026/12/11 14:35:44.834366 snapmgr.go:1685: cannot clean store downloads cache: open /var/lib/snapd/cache: no such file or directory

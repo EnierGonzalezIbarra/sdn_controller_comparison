@@ -1,0 +1,52 @@
+{
+  "schema": "isolation/1.1",
+  "mode": "quota",
+  "threshold_pct": 5.0,
+  "ref_cores": "0",
+  "stress_cores": "1",
+  "cgroup_quota_us": 20000,
+  "cgroup_period_us": 100000,
+  "physical_cores_detected": 1,
+  "rounds": 5,
+  "duration_s": 3.0,
+  "worst_degradation_pct": 39.831,
+  "overall_pass": false,
+  "samples": [
+    {
+      "round": 0,
+      "iters_baseline": 8640000,
+      "iters_loaded": 9660000,
+      "degradation_pct": -11.806,
+      "pass": true
+    },
+    {
+      "round": 1,
+      "iters_baseline": 11680000,
+      "iters_loaded": 7540000,
+      "degradation_pct": 35.445,
+      "pass": false
+    },
+    {
+      "round": 2,
+      "iters_baseline": 11580000,
+      "iters_loaded": 10240000,
+      "degradation_pct": 11.572,
+      "pass": false
+    },
+    {
+      "round": 3,
+      "iters_baseline": 7900000,
+      "iters_loaded": 10360000,
+      "degradation_pct": -31.139,
+      "pass": true
+    },
+    {
+      "round": 4,
+      "iters_baseline": 11800000,
+      "iters_loaded": 7100000,
+      "degradation_pct": 39.831,
+      "pass": false
+    }
+  ],
+  "note": "Umbral re-pre-registrado antes de medir (D-007); condici\u00f3n de G2."
+}

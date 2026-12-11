@@ -1,0 +1,40 @@
+# docker-compose.yml — X5-osken: humo del controlador os-ken 5.0.0 con límites idénticos al kit
+# (testbed/controllers/docker-compose.yml): 2 CPU (cpuset 0-1), 4 GB sin swap extra, red host,
+# restart "no". El puerto OpenFlow 6653 queda enlazado en el host (network_mode: host; EXPOSE 6653
+# del Dockerfile lo documenta — `ports:` no aplica con red host, igual que en el kit).
+#
+# Diferencia respecto al kit (diff documentado en report.md §7): imagen local construida desde
+# agents/X5-osken/Dockerfile (base python:3.11-slim, orden de M0), porque el digest del kit queda
+# pendiente del paso humano RB-01 §7. En el testbed se fijará OSKEN_IMAGE=repo/tag@sha256:<digest>
+# en .env (RB-01 §7) sin tocar este archivo.
+#
+# Uso (una sola corrida a la vez; las campañas las serializa M0 con shared/locks/hw.lease):
+#   docker build -t x5-osken:5.0.0 -f agents/X5-osken/Dockerfile agents/X5-osken
+#   docker compose -f agents/X5-osken/docker-compose.yml up -d
+#   docker compose -f agents/X5-osken/docker-compose.yml logs osken
+#   docker compose -f agents/X5-osken/docker-compose.yml down
+
+name: sdn-bench-x5osken
+
+x-limits-base: &limits   # idénticos para todos los controladores (plan v1): 2 CPU, 4 GB
+  cpuset: "0-1"
+  cpus: 2.0
+  mem_limit: 4g          # NOTA: `memory` no es clave válida de servicio en Compose v5 (el kit
+  memswap_limit: 4g      # usa `memory: 4g` y fallaría el schema); diff documentado en report.md §7
+  network_mode: host     # canal OpenFlow en la interfaz del host; tshark captura en el mismo reloj
+  restart: "no"
+
+services:
+
+  osken:
+    <<: *limits
+    image: "${OSKEN_IMAGE:-x5-osken:5.0.0}"
+    container_name: x5-osken-smoke
+    # os-ken 5.0.0 eliminó las CLI `osken`/`osken-manager`: lanzamiento por módulo (RB-06 §1).
+    command: ["python3", "-m", "osken.cmd.manager", "--verbose", "/apps/osken_app/simple_switch_13.py"]
+    # Hub «native» por defecto desde 3.0.0 (variable controlada H1 del kit). En 5.0.0 eventlet
+    # fue eliminado del release (G1): la variable se mantiene por paridad con el kit y resulta
+    # inerte (comprobado: no hay rama eventlet en osken 5.0.0; ver report.md §7).
+    environment: [OSKEN_HUB_TYPE=native]
+    volumes:
+      - ./reference_app:/apps/osken_app:ro   # misma app que COPY del Dockerfile (paridad R3)

@@ -1,0 +1,14 @@
+********************************************************************************
+You are running apt-get inside of Cloud Shell. Note that your Cloud Shell  
+machine is ephemeral and no system-wide change will persist beyond session end. 
+
+To suppress this warning, create an empty ~/.cloudshell/no-apt-get-warning file.
+The command will automatically proceed in 5 seconds or on any key. 
+
+Visit https://cloud.google.com/shell/help for more information.                 
+********************************************************************************
+Reading package lists...
+Building dependency tree...
+Reading state information...
+cloc is already the newest version (1.98-1).
+0 upgraded, 0 newly installed, 0 to remove and 69 not upgraded.

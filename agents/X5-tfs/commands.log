@@ -1,0 +1,44 @@
+2026-12-11T02:16:24Z	uname -a	0
+2026-12-11T02:16:27Z	cat /etc/os-release	0
+2026-12-11T02:16:31Z	nproc	0
+2026-12-11T02:16:34Z	lscpu	0
+2026-12-11T02:16:37Z	free -h	0
+2026-12-11T02:16:41Z	df -h /	0
+2026-12-11T02:16:44Z	ps -p 1 -o pid,comm,args=	0
+2026-12-11T02:16:47Z	systemctl is-system-running	1
+2026-12-11T02:16:52Z	ls -ld /run/systemd/system	2
+2026-12-11T02:16:56Z	ls -l /dev/kvm	2
+2026-12-11T02:16:59Z	command -v snap	1
+2026-12-11T02:17:02Z	snap version	127
+2026-12-11T02:17:05Z	command -v kubectl	0
+2026-12-11T02:17:08Z	python3 --version	0
+2026-12-11T02:17:12Z	sudo -n snap install microk8s --classic --channel=1.29/stable	1
+2026-12-11T02:17:20Z	sudo -n env DEBIAN_FRONTEND=noninteractive apt-get update -qq	0
+2026-12-11T02:17:36Z	sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y snapd	0
+2026-12-11T02:17:38Z	dpkg-query -W -f=\${Version} snapd	0
+2026-12-11T02:17:42Z	sudo -n systemctl start snapd	1
+2026-12-11T02:17:45Z	sudo -n service snapd start	1
+2026-12-11T02:18:12Z	snap version	0
+2026-12-11T02:18:14Z	sudo -n snap install microk8s --classic --channel=1.29/stable	1
+2026-12-11T02:20:16Z	snap list microk8s	1
+2026-12-11T02:20:18Z	command -v microk8s	1
+2026-12-11T02:20:21Z	microk8s version	127
+2026-12-11T02:20:23Z	microk8s status --wait-ready	127
+2026-12-11T14:35:00Z	uname -a	0
+2026-12-11T14:35:02Z	ps -p 1 -o pid,comm,args=	0
+2026-12-11T14:35:05Z	systemctl is-system-running	1
+2026-12-11T14:35:07Z	ls -l /dev/kvm	2
+2026-12-11T14:35:10Z	command -v snap	1
+2026-12-11T14:35:12Z	ls -l /run/snapd.socket	2
+2026-12-11T14:35:15Z	nproc && free -h | head -2 && df -h / | tail -1	0
+2026-12-11T14:35:25Z	sudo -n env DEBIAN_FRONTEND=noninteractive apt-get update -qq	0
+2026-12-11T14:35:37Z	sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y snapd	0
+2026-12-11T14:35:38Z	dpkg-query -W -f=${Version} snapd	2
+2026-12-11T14:35:41Z	ls -l /usr/lib/snapd/snapd	0
+2026-12-11T14:35:43Z	sudo -n sh -c 'setsid nohup /usr/lib/snapd/snapd > /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-tfs/evidence/logs/attempt2/snapd_daemon_live.txt 2>&1 &'	0
+2026-12-11T14:35:44Z	espera activa del socket /run/snapd.socket tras arranque manual de snapd (45 s máx.) → PRESENTE a los 2 s (re-etiquetado rc=0; 1=PRESENTE era codificación interna del script)	0
+2026-12-11T14:35:47Z	snap version	0
+2026-12-11T14:39:52Z	timeout 480 sudo -n snap install microk8s --classic --channel=1.29/stable	1
+2026-12-11T14:56:48Z	pgrep -x snapd (sin demonio snapd residual; el -af previo se capturó a sí mismo y se reemplaza)	1
+2026-12-11T14:56:48Z	ls -l /run/snapd.socket (socket desaparecido al autoapagarse snapd)	2
+2026-12-11T15:07:22Z	BLOQUEADO (fila final de install_log.md): snapd manual se autoapaga en standby sin systemd y snap install microk8s muere rc=1; MicroK8s 1.29/stable no instalable; sin /dev/kvm para VM	1

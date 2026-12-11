@@ -1,0 +1,8 @@
+$ uname -a
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+Linux cs-275094824300-default 6.18.65+ #1 SMP Thu Dec  3 08:02:05 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+[exit_code=0]

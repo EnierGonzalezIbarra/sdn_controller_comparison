@@ -1,0 +1,5 @@
+# X5-tfs — dependencias de los scripts de este agente.
+# Los dos scripts (attempt_microk8s.sh, attempt_snapd_manual.sh) son bash y usan solo
+# utilidades del sistema (coreutils, apt, snap, pgrep, timeout). El único uso de Python
+# es la utilidad de control shared/tools/agentctl.py (solo biblioteca estándar).
+# No hay dependencias de terceros que instalar.

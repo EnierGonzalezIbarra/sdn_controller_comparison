@@ -1,0 +1,50 @@
+# faucet.yaml — Configuración de referencia del plan v1 para Faucet 1.10.12.
+# «Configuración YAML con una VLAN y aprendizaje de MAC propio» (plan v1, tabla de aplicabilidad).
+# La lógica de reenvío es la del controlador: no se le añade código externo (X5-FA).
+# Copia del kit de M0 (testbed/controllers/faucet/faucet.yaml,
+# sha256 021c07c68a81b73e24d5581e2c381f46a11ae1e5844625dccbf662119f9508f8):
+# la configuración es idéntica línea a línea; la única diferencia son estas líneas de
+# comentario de trazabilidad. Validada contra la documentación oficial
+# (docs.faucet.nz/en/latest/configuration.html, copia en evidence/sources/) y contra el
+# validador oficial check_faucet_config 1.10.12 (evidence/faucet_check_config.txt).
+
+version: 2
+
+vlans:
+    vlan-ref:                       # la VLAN única de la aplicación de referencia
+        vid: 100
+
+    switch-ref:                     # se replica para cada switch de Mininet (E1 usa nombres dpN)
+        dp_id: 0x0000000000000001   # X5-FA genera un dp_id por switch (script de preparación)
+        hardware: "Open vSwitch"
+        interfaces:
+            1:
+                name: h1-link
+                native_vlan: vlan-ref
+            2:
+                name: h2-link
+                native_vlan: vlan-ref
+            3:
+                name: h3-link
+                native_vlan: vlan-ref
+            4:
+                name: h4-link
+                native_vlan: vlan-ref
+
+dps:
+    dp5:                     # switch 5 de Mininet (escenario E1)
+        dp_id: 0x0000000000000005
+        hardware: "Open vSwitch"
+        interfaces:
+            1:
+                name: h1-link
+                native_vlan: vlan-ref
+            2:
+                name: h2-link
+                native_vlan: vlan-ref
+            3:
+                name: h3-link
+                native_vlan: vlan-ref
+            4:
+                name: h4-link
+                native_vlan: vlan-ref

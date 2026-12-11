@@ -1,0 +1,11 @@
+2026-12-11T02:15:17Z	python3 shared/tools/agentctl.py init X5-faucet 'Preparación Faucet' --mode EXPLORATORY (FALLÓ: AttributeError desc en cmd_manifest, rc=1)	1
+2026-12-11T02:15:26Z	date -u +%Y-%m-%dT%H:%M:%SZ	0
+2026-12-11T02:15:27Z	docker version --format client/server	0
+2026-12-11T02:15:27Z	command -v cloc -> /usr/bin/cloc	0
+2026-12-11T02:15:27Z	python3 --version -> 3.12.3	0
+2026-12-11T02:15:35Z	curl -fsSL https://pypi.org/pypi/faucet/1.10.12/json -o evidence/sources/pypi_faucet_1.10.12.json	0
+2026-12-11T02:15:35Z	curl -fsSL https://api.github.com/repos/faucetsdn/faucet/git/ref/tags/1.10.12 -o evidence/sources/github_tag_1.10.12.json	0
+2026-12-11T02:15:36Z	curl -fsSL https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/requirements.txt -o evidence/sources/faucet_1.10.12_requirements.txt	0
+2026-12-11T02:15:36Z	curl -fsSL https://docs.faucet.nz/en/latest/ -o evidence/sources/faucet_docs_latest.html	0
+2026-12-11T02:46:20Z	docker pull python:3.11-slim	1
+2026-12-11T02:46:20Z	docker image inspect python:3.11-slim --format ID/RepoDigests	1

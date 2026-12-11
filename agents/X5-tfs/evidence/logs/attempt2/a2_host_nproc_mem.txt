@@ -1,0 +1,11 @@
+$ nproc && free -h | head -2 && df -h / | tail -1
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+2
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       1.3Gi       4.2Gi       1.1Mi       2.6Gi       6.4Gi
+overlay         119G   70G   49G  59% /
+
+[exit_code=0]

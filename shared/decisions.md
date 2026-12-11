@@ -88,6 +88,70 @@ A petición del supervisor humano («scripts y runbooks para todo lo que se debe
 - **Contrato respetado:** el arnés no pre-calcula latencias ni agregados (schema_expected.md v1.1); `pairing.py` solo produce QA de emparejamiento. El motivo de descarte, las semillas y los rótulos cerrados del analysis_plan.md §0/§5 están codificados en el kit.
 - **Pendiente humano:** fijar los DIGEST de las imágenes (RB-01 §7) y cruzar las puertas G2 y G3 en el testbed real.
 
+## 2026-12-11T01:58Z — D-006: cambio de máquina, levantamiento operativo de D-001 y desviaciones de hardware
+
+El supervisor humano informa que la ejecución continúa en una **máquina nueva** con privilegios y red. Verificación ejecutada por M0 antes de cualquier despacho:
+
+| Hecho | Valor comprobado |
+| --- | --- |
+| Sistema | Ubuntu 24.04.5 LTS (núcleo 6.18.65+, sin `/lib/modules` ni módulo `openvswitch`) |
+| Privilegios | `sudo -n` sin contraseña; `capsh` = `=ep`; `ip netns add/del` OK; cgroup v2 |
+| Docker | 29.10.1, driver overlayfs, demonio activo; usuario en grupo `docker` |
+| CPU / RAM / disco | 2 vCPU (0,1) · 7,8 GB · 51 GB libres — **no hay núcleos 2–5** |
+| Init | PID 1 = bash, `systemctl is-system-running` = offline (sin systemd) |
+| Red | apt y PyPI responden 200; Docker y registros accesibles |
+| Ausentes al inicio | tshark, Mininet, OVS, iperf3, cloc, syft, grype, snap |
+
+**D-006.** D-001 queda **sin efecto operativo en esta máquina** una vez completado el bootstrap (sigue siendo el registro verídico de la ejecución anterior). Se reanuda el plan desde el punto exacto en que se quedó: Fase 0 ✔, Fase 1 ✔ (G0/G1), Fase 2 documental ✔ (X7 pre-registrado, X8 documental, rúbrica v1.1); pendientes X3–X6, X8 funcional, X9a/X9b, X10, X11 y revisiones R2–R7.
+
+**D-006a (desviación operativa, no enmienda científica).** Con 2 vCPU es imposible el diseño del plan v1 «controlador en 0–1, plano de datos y carga en 2–5». `isolation_test.py` usará la **misma idea con un núcleo por lado: controlador/cliente de referencia en CPU 0, plano de datos y carga en CPU 1**, con el umbral del 5 % escrito ANTES de medir, y R2 lo revisará en G2. Es un aislamiento físico más débil (un solo núcleo por lado, sin núcleos de sobra para el generador de carga); el informe dirá exactamente qué se aisló y qué no, y no se inventará aislamiento que no existe.
+
+**D-006b.** Sin módulo kernel de OVS, el arranque manual de OVS usa **datapath userspace (`datapath_type=netdev`)**. Si el circuito Mininet/OVS sobre userspace no funciona, X3 se declara `BLOCKED` con la causa y se escala al humano; no se sustituirá por datos sintéticos.
+
+**D-006c.** Se mantiene `bootstrap.sh` en la raíz como entrada única y se reescribe `testbed/provision/00_bootstrap.sh` para ser idempotente en Ubuntu 22.04/24.04+, con bitácora `<UTC>|<comando>|<rc>` (tabulado) en `install_log.tsv` (o-1 de R4). Toda corrección al kit se documenta con diff en `agents/X3/`.
+
+La congelación científica no cambia: plan v1, `versions.lock.yaml`, la firma de `analysis_plan.md` y la rúbrica v1.1 siguen vigentes. G3 y G6 siguen siendo **puertas humanas**; M0 no las cruza sin respuesta del supervisor.
+
+## 2026-12-11T02:09:49Z — D-007: sustitución del aislamiento físico por cuotas cgroup y cruce de G3
+
+El supervisor humano responde a la escalada de D-006a. Hechos verificados: `lscpu` reporta `Thread(s) per core: 2`, `Core(s) per socket: 1` y `/sys/devices/system/cpu/cpu{0,1}/topology/thread_siblings_list` = `0-1` para ambos: **los dos vCPU son hilos hermanos de un único núcleo físico**. El umbral pre-escrito del 5 % falló en 5/5 rondas (peor degradación 21,61 %; evidencia `agents/X3/evidence/isolation_test.json`). No existe aislamiento físico posible en esta máquina.
+
+**D-007 (enmienda operativa aprobada por el humano; NO cambia la metodología científica del plan v1).** Se sustituye el aislamiento físico por **control de contaminación + cuotas cgroup v2**: la carga ajena se confina en un cgroup con `cpu.max` limitado y el controlador/cliente de referencia en otro con `cpu.weight` alto. El umbral de degradación se **re-pre-registra ANTES de medir** en un archivo con marca de tiempo y hash; cualquier cambio posterior exige nueva enmienda. La limitación (un núcleo físico compartido) se documenta como amenaza a la validez en el manuscrito y la revisa R2 en G2. Se entregan el runbook `testbed/runbooks/RB-02b_aislamiento_cgroup.md` y el script `testbed/provision/isolation_quota_test.py`, que detecta la topología y usa el modo original (0–1 vs 2–5) automáticamente en una máquina futura con suficientes núcleos físicos.
+
+**G3 (puerta HUMANA) — CRUZADA por decisión del supervisor 2026-12-11T02:09Z.** Repeticiones aprobadas: **piloto 5 + campaña final 5**. La potencia estadística será limitada; los intervalos bootstrap y los veredictos no concluyentes se reportan sin sobreafirmar. El orden aleatorizado se genera por script con `SEED_GLOBAL=20261210`, nunca a mano.
+
+**TeraFlowSDN.** El supervisor autoriza intentar MicroK8s directamente en el host; si fracasa (no hay `/dev/kvm`, `snapd` ni systemd), se documenta el intento y TF queda `BLOCKED` como resultado de dimensión J, sin datos inventados.
+
+## 2026-12-11T02:15Z — D-008: modo exploratorio tras el fallo de D-007
+
+Se ejecutó el protocolo sustituto con umbral re-pre-registrado ANTES de medir (`agents/X3/evidence/isolation_quota_threshold.md`). Resultado: **FAIL**, peor degradación 39,83 % en 5 rondas, con degradaciones negativas por ruido del hipervisor (`agents/X3/evidence/isolation_quota_test.json`). No se ajustaron ni el umbral ni la cuota después de medir; el runbook reproducible está en `testbed/runbooks/RB-02b_aislamiento_cgroup.md`.
+
+El supervisor humano decide: **modo exploratorio**. Se registran ambos fallos de aislamiento y se mantiene la campaña reducida (piloto 5 + final 5) bajo registro activo de contaminación. Consecuencias obligatorias:
+
+1. Ninguna puerta G4/G5 puede afirmar validez de medición: los datos se etiquetan **exploratorios** en `STATUS.json`, informes, artículos y artefacto.
+2. La amenaza a la validez (un núcleo físico compartido por dos hilos, hipervisor ruidoso, sin aislamiento demostrado) va explícitamente en el manuscrito y en `final_audit.md`.
+3. Los veredictos de hipótesis se emiten con la cautela de un estudio exploratorio: IC anchos y predominio de «no concluyente» donde corresponda; no se sobreafirma.
+4. R2 y R4 verifican que la etiqueta exploratoria aparece en todos los entregables de medición; su ausencia es hallazgo bloqueante.
+
+## 2026-12-11T02:20Z — D-009: matriz exploratoria reducida (ajuste de G3)
+
+Bajo la autoridad de G3 (puerta cruzada por el humano con 5 repeticiones) y dado que el plan v2 faculta ajustar parámetros numéricos en G2/G3 con los datos del piloto, M0 fija para esta máquina la matriz reducida ejecutable por `testbed/campaign/exploratory_campaign.py`:
+
+- calentamiento 2 s (frente a 30 s del plan v1); escenarios E0, E1 con n∈{1,5}, E2 con ventana 10 s, E3 con 1000 flujos, E4, E6 y E7 con duración 60 s;
+- E5 solo si se proporciona `restart_cmd` real; E8 solo si se proporciona URL NBI real; TFS queda excluido porque no hay Medición válida (X5-TF intento documentado);
+- semilla de orden derivada de `SEED_GLOBAL=20261210`, sin reordenación manual; `hw.lease` exclusivo y `env.json` antes/después por corrida;
+- todas las tablas llevan columna `mode = EXPLORATORY`, y E7 se reporta como tendencia de 60 s, no como estabilidad de 1–2 h.
+
+Esto NO cambia hipótesis, escenarios ni umbrales científicos: reduce alcance operativo por recursos y se declara en todos los informes y en el manuscrito. R4 comprueba que no se afirmen resultados de las condiciones no ejecutadas.
+
+## 2026-12-11T14:12Z — D-010: la máquina es efímera; el bootstrap se re-ejecuta tras cada reinicio
+
+La máquina se reinició entre sesiones (uptime 1 h 10 m al volver) y perdió **todos** los paquetes instalados por apt (tshark, Mininet, OVS, cloc, syft, grype, TeX) y `/opt/arnes-venv`; Docker (parte de la imagen base) sobrevive. Consecuencias operativas:
+
+1. `bootstrap.sh` (raíz) es la entrada única y **debe re-ejecutarse tras cada reinicio** antes de cualquier medición; es idempotente y su bitácora se acumula en `agents/X3/evidence/install_log.tsv`.
+2. Los entregables con evidencia ya generada siguen siendo válidos (los archivos están en el repo); lo que se invalida son solo los binarios, no los resultados.
+3. El `install_log.tsv` acumula ejecuciones de distintos arranques: cada línea lleva su marca UTC, y el informe X3 debe declarar esta naturaleza efímera.
+
 
 
 

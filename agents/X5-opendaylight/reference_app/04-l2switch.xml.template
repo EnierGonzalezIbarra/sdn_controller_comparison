@@ -1,0 +1,26 @@
+<!-- PLANTILLA NO ACTIVA — no se monta en el contenedor (ver reference_app/README.md §«Configuración inicial»).
+     Formato de snapshot inicial del datastore de configuración de OpenDaylight (NETCONF XML).
+     Nombre de módulo CONFIRMADO en el jar main-impl-4.0.2.jar: l2switch-config@2014-05-28.yang,
+     namespace urn:opendaylight:l2switch:l2switch-config. Los valores listados son EXACTAMENTE
+     los defaults del YANG (comprobado contra META-INF/yang/l2switch-config@2014-05-28.yang):
+     usar esta plantilla solo reproduce los defaults; montarla sin validar la humo puede
+     romper el arranque si el formato del snapshot no coincide con la versión.
+     Validar en la humo de campaña (M0 serializa) antes de adoptar. -->
+<snapshot>
+  <configuration>
+    <data xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+      <l2switch-config xmlns="urn:opendaylight:l2switch:l2switch-config">
+        <is-learning-only-mode>false</is-learning-only-mode>
+        <is-install-dropall-flow>true</is-install-dropall-flow>
+        <dropall-flow-table-id>0</dropall-flow-table-id>
+        <dropall-flow-priority>0</dropall-flow-priority>
+        <dropall-flow-hard-timeout>0</dropall-flow-hard-timeout>
+        <dropall-flow-idle-timeout>0</dropall-flow-idle-timeout>
+        <reactive-flow-table-id>0</reactive-flow-table-id>
+        <reactive-flow-priority>10</reactive-flow-priority>
+        <reactive-flow-hard-timeout>300</reactive-flow-hard-timeout>
+        <reactive-flow-idle-timeout>600</reactive-flow-idle-timeout>
+      </l2switch-config>
+    </data>
+  </configuration>
+</snapshot>

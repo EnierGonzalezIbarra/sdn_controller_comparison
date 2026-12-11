@@ -1,0 +1,54 @@
+% references.bib — agente X5-onos (Preparación ONOS)
+% x-tier: 3 = documentación/repositorios oficiales. x-retrieved = fecha UTC de consulta.
+% x-method = cómo se comprobó. x-verified-by = agente que comprobó la fuente.
+% No se incluyen fuentes de nivel 4 ni fuentes que X5-onos no pudo comprobar.
+
+@misc{ref_versions_lock,
+  title       = {versions.lock.yaml — congelación de versiones 2026-12-10},
+  howpublished= {\url{https://github.com/gonzalezibarraenier/sdn_controller_comparison/blob/main/shared/versions.lock.yaml}},
+  note        = {Entrada onos: frozen_version 2.7.0; commit_sha a821487ebbac55f2d7703e9dc36839ae60800288; java_required NO_VERIFICADO. Copia local en solo lectura, sha256 460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537.},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {sha256sum de la copia local shared/versions.lock.yaml; declarada en inputs.json},
+  x-verified-by = {X5-onos},
+}
+
+@misc{ref_onos_dockerhub,
+  title       = {onosproject/onos — imagen oficial de Docker Hub, tag 2.7.0},
+  howpublished= {\url{https://hub.docker.com/r/onosproject/onos}},
+  note        = {URL comprobada: https://hub.docker.com/v2/repositories/onosproject/onos/tags/2.7.0 devolvió HTTP 200 el 2026-12-11T02:15:29Z. Imagen descargada y fijada por digest local en evidence/image_digest.txt.},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl -o /dev/null -w '%{http_code}' (200) + docker pull onosproject/onos:2.7.0 + docker image inspect --format '{{.Id}}'},
+  x-verified-by = {X5-onos},
+}
+
+@misc{ref_onos_kit,
+  title       = {Kit de M0: testbed/controllers/onos/README.md y RB-06_preparacion_controladores_X5.md},
+  howpublished= {\url{https://github.com/gonzalezibarraenier/sdn_controller_comparison/tree/main/testbed}},
+  note        = {Kit de preparación de X5: apps openflow-base/host/lldp/fwd, heap -Xms2g -Xmx2g, puertos 6653/8181/8101, Java NO_VERIFICADO a comprobar con java -version.},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {Lectura en solo lectura de los archivos locales; hashes declarados en inputs.json},
+  x-verified-by = {X5-onos},
+}
+
+@misc{ref_onos_repo,
+  title       = {ONOS — repositorio oficial (espejo GitHub de Gerrit)},
+  howpublished= {\url{https://github.com/opennetworkinglab/onos/tree/a821487ebbac55f2d7703e9dc36839ae60800288}},
+  note        = {Commit a821487ebbac55f2d7703e9dc36839ae60800288 congelado en versions.lock.yaml; verificado por X2/R1 mediante git ls-remote según decisions.md. X5-onos NO re-ejecutó ls-remote: lo declara como dependencia de la congelación, no como verificación propia.},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {Commit citado desde versions.lock.yaml (hash local verificado); enlace permanente al commit, no re-abierto por X5-onos},
+  x-verified-by = {X2/R1 (congelación); X5-onos (copia local)},
+}
+
+@misc{ref_plan_v1,
+  title       = {Plan de investigación — Ryu vs. controladores SDN en 2026 (plan v1, copia congelada)},
+  howpublished= {\url{https://github.com/gonzalezibarraenier/sdn_controller_comparison/blob/main/shared/plan_v1.md}},
+  note        = {Tabla de apps de referencia: ONOS = reenvío reactivo incluido o intents proactivos; heap JVM fijo para ONOS/OpenDaylight; límites 2 CPU/4 GB.},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {Lectura en solo lectura de shared/plan_v1.md; sha256 b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71},
+  x-verified-by = {X5-onos},
+}

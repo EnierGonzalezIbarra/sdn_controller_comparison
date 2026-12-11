@@ -53,8 +53,18 @@ def _temp() -> str:
                 pass
     return _run("sensors 2>/dev/null | grep 'Tctl' | awk '{print $2}'") or "NO_VERIFICADO"
 
+# Campos inmutables del protocolo: el fingerprint debe detectar cambios de versión/digest,
+# NO el reloj, la carga ni la temperatura (que cambian dentro de cualquier corrida).
+IMMUTABLE_FIELDS = (
+    "hostname", "kernel", "os_release", "cpu_model", "cpu_cores_logical", "cpu_sockets",
+    "lscpu", "mem_total_mb", "ovs_version", "ofctl_version", "mininet_version",
+    "tshark_version", "docker_version", "docker_images", "kernel_cmdline",
+)
+
+
 def fingerprint(env: dict) -> str:
-    canon = json.dumps(env, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    canon = json.dumps({k: env.get(k) for k in IMMUTABLE_FIELDS},
+                       sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 def main() -> int:

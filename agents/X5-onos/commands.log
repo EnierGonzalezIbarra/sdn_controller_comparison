@@ -1,0 +1,6 @@
+2026-12-11T02:15:28Z	python3 shared/tools/agentctl.py init X5-onos 'Preparación ONOS' --mode EXPLORATORY	1
+2026-12-11T02:15:29Z	python3 shared/tools/agentctl.py manifest X5-onos	0
+2026-12-11T02:15:29Z	docker version	0
+2026-12-11T02:15:29Z	curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://hub.docker.com/v2/repositories/onosproject/onos/tags/2.7.0	0
+2026-12-11T02:15:29Z	sha256sum tasks/X5.md shared/plan_v1.md shared/plan_v2.md shared/versions.lock.yaml shared/decisions.md shared/tools/validate_agent_dir.py shared/tools/agentctl.py testbed/controllers/onos/README.md testbed/runbooks/RB-06_preparacion_controladores_X5.md	0
+2026-12-11T02:15:29Z	docker pull onosproject/onos:2.7.0	0

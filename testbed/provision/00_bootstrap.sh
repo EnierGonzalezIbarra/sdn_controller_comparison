@@ -1,74 +1,149 @@
 #!/usr/bin/env bash
-# 00_bootstrap.sh — Instalación desde cero del testbed (X3, tareas 1–3 del plan v2 §3).
-# Objetivo: dejar el escritorio Ubuntu 22.04 LTS listo, idempotente y auditable.
-# Uso:      sudo bash 00_bootstrap.sh            (idempotente: puede re-ejecutarse)
-# Bitácora: cada comando queda en install_log.tsv (formato «una línea por comando»,
-#           requisito o-1 de R4 para la métrica install_steps de E0).
-set -euo pipefail
+# 00_bootstrap.sh — Instalación idempotente del testbed (kit de M0, X3, D-005).
+#
+# Uso:   bootstrap.sh  (raíz del repo)  o  sudo bash testbed/provision/00_bootstrap.sh
+#        INSTALL_LATEX=0 ./bootstrap.sh   omite TeX (X10) en máquinas pequeñas
+#        INSTALL_LOG=/ruta/install_log.tsv ./bootstrap.sh
+#
+# Bitácora: una línea por comando en install_log.tsv: <UTC>\t<comando>\t<rc>,
+# requisito o-1 de R4 para la métrica install_steps de E0. Sobrevive a re-ejecuciones.
+# Soporta Ubuntu 22.04/24.04+: si no hay systemd (contenedor) arranca OVS a mano y
+# usa datapath userspace; si hay <6 núcleos no aborta, registra la desviación y
+# deja el aislamiento por cgroups a isolation_test.py (D-006).
+set -uo pipefail
 
-LOG="$(pwd)/install_log.tsv"
-msg()  { printf '[bootstrap %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a bootstrap.log; }
-step() { # step <comando> — registra en TSV: fecha, comando, código de salida
-  local cmd="$1"; msg "RUN: $cmd"
-  if eval "$cmd" 2>&1 | tee -a bootstrap.log; then printf '%s\t%s\t0\n' "$(date -u +%FT%TZ)" "$cmd" >> "$LOG"
-  else rc=$?; printf '%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$cmd" "$rc" >> "$LOG"; return $rc; fi
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+LOG="${INSTALL_LOG:-$REPO_ROOT/testbed/provision/install_log.tsv}"
+BOOT_LOG="${BOOTSTRAP_LOG:-$REPO_ROOT/testbed/provision/bootstrap.log}"
+mkdir -p "$(dirname "$LOG")" "$(dirname "$BOOT_LOG")"
+touch "$LOG" "$BOOT_LOG"
+
+if [[ $EUID -ne 0 ]]; then
+  exec sudo -n env INSTALL_LOG="$LOG" BOOTSTRAP_LOG="$BOOT_LOG" \
+    INSTALL_LATEX="${INSTALL_LATEX:-1}" bash "$0" "$@"
+fi
+
+msg() { printf '[bootstrap %s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$BOOT_LOG"; }
+step() {
+  local cmd="$1" rc
+  msg "RUN: $cmd"
+  set +e
+  eval "$cmd" >>"$BOOT_LOG" 2>&1
+  rc=$?
+  set -e
+  printf '%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$cmd" "$rc" >> "$LOG"
+  [[ $rc -eq 0 ]] || msg "WARN rc=$rc: $cmd (ver $BOOT_LOG)"
+  return $rc
 }
+have() { command -v "$1" >/dev/null 2>&1; }
+apt_pkgs() {
+  local missing=() p
+  for p in "$@"; do
+    dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q '^install ok installed$' || missing+=("$p")
+  done
+  [[ ${#missing[@]} -eq 0 ]] || step "DEBIAN_FRONTEND=noninteractive apt-get install -y ${missing[*]}"
+}
+optional() { step "$1" || msg "OPCIONAL no disponible: $1"; }
 
-[[ $EUID -eq 0 ]] || { msg "ERROR: ejecutar con sudo"; exit 1; }
-grep -q 22.04 /etc/os-release || msg "AVISO: este script fue probado para Ubuntu 22.04; revisar /etc/os-release"
-mkdir -p /var/log/testbed
-
-# ---------------------------------------------------------------- 1. Paquetes base
 export DEBIAN_FRONTEND=noninteractive
+msg "Bootstrap en $(. /etc/os-release && echo "$PRETTY_NAME") · nucleusos=$(nproc) · usuario=${SUDO_USER:-root}"
+# Esperar el lock de apt (Cloud Shell/otros procesos): reintento 60 s, no rompe idempotencia.
+for i in $(seq 1 60); do
+  if ! sudo -n fuser /var/lib/apt/lists/lock /var/lib/dpkg/lock-frontend >/dev/null 2>&1; then break; fi
+  msg "esperando lock de apt (intento $i/60)"; sleep 1
+done
 step "apt-get update -y"
-step "apt-get install -y git python3 python3-pip python3-venv curl wget jq ethtool \
-      openvswitch openvswitch-testcontroller mininet tshark iperf3 sysstat cpufrequtils \
-      linux-tools-common linux-tools-generic htop cloc tcpdump"
 
-# tshark sin prompt de usuario no-root (el arnés captura el canal OpenFlow)
+# ---------------------------------------------------------------- 1. Herramientas del arnés
+apt_pkgs git curl wget jq ca-certificates build-essential python3 python3-pip python3-venv \
+         iproute2 net-tools ethtool tcpdump tshark iperf3 sysstat cpufrequtils htop cloc \
+         openvswitch-switch openvswitch-common mininet
+# tshark captura el canal OpenFlow sin root (el arnés corre como usuario)
 step "debconf-set-selections <<< 'tshark tshark/install-setuid boolean true' || true"
 
-# ---------------------------------------------------------------- 2. Docker
-if ! command -v docker >/dev/null 2>&1; then
+# ---------------------------------------------------------------- 2. Docker (si falta)
+if ! have docker; then
   step "curl -fsSL https://get.docker.com -o /tmp/get-docker.sh"
   step "sh /tmp/get-docker.sh"
 fi
 step "docker --version"
+if ! docker info >/dev/null 2>&1; then
+  optional "systemctl enable --now docker"
+  optional "dockerd >/var/log/dockerd.log 2>&1 &"
+fi
+if [[ -n "${SUDO_USER:-}" ]]; then
+  getent group tshark >/dev/null 2>&1 || step "groupadd tshark"
+  optional "usermod -aG docker,tshark '$SUDO_USER'"
+fi
 
-# ---------------------------------------------------------------- 3. Servicios y plan de datos
-step "systemctl enable --now openvswitch-switch"
-step "ovs-vsctl --version"
+# ---------------------------------------------------------------- 3. OVS sin systemd
+if have ovsdb-server && have ovs-vswitchd; then
+  OVS_RUN=/var/run/openvswitch
+  step "mkdir -p $OVS_RUN /var/log/openvswitch /etc/openvswitch"
+  [[ -f /etc/openvswitch/conf.db ]] || step "ovsdb-tool create /etc/openvswitch/conf.db /usr/share/openvswitch/vswitch.ovsschema"
+  if pgrep -x ovsdb-server >/dev/null 2>&1; then
+    msg "ovsdb-server ya activo"
+  else
+    step "ovsdb-server --remote=punix:$OVS_RUN/db.sock --remote=ptcp:6640:127.0.0.1 --log-file=/var/log/openvswitch/ovsdb-server.log --pidfile=$OVS_RUN/ovsdb-server.pid --detach"
+  fi
+  step "ovs-vsctl --no-wait init"
+  if pgrep -x ovs-vswitchd >/dev/null 2>&1; then
+    msg "ovs-vswitchd ya activo"
+  else
+    step "ovs-vswitchd --log-file=/var/log/openvswitch/ovs-vswitchd.log --pidfile=$OVS_RUN/ovs-vswitchd.pid --detach"
+  fi
+  # Sin módulo kernel (núcleo personalizado): datapath userspace por defecto.
+  if [[ ! -d /sys/module/openvswitch ]]; then
+    msg "AVISO: módulo openvswitch ausente; forzando datapath_type=netdev"
+    optional "ovs-vsctl set Open_vSwitch . other_config:datapath-type=netdev"
+  fi
+  step "ovs-vsctl --version"
+  step "ovs-ofctl --version"
+else
+  msg "ERROR: OVS no se instaló; X3 quedará BLOCKED"
+fi
 step "mn --version"
 
-# El testbed NO usa el test-controller de Mininet: los switches apuntan al controlador real (puerto 6653).
-step "ovs-vsctl set-manager ptcp:6640 2>/dev/null || true"
-
-# ---------------------------------------------------------------- 4. Entorno de medición limpio
-# Gobernador performance y swap desactivado (plan v1 «Ruido»); ambos pasos son parte del
-# protocolo, NO una afinación de controlador, y quedan registrados en env.json.
-step "cpupower frequency-set -g performance || true"
-step "swapoff -a"
-step "sed -i.bak -E 's/^[^#].*swap/#&/' /etc/fstab"
-
-# ---------------------------------------------------------------- 5. Núcleos reservados (aislamiento)
-# Controlador: núcleos 0–1 · plano de datos y carga: núcleos 2–5 (plan v1 §«Preparación»).
-# El aislamiento por cpuset se aplica en docker-compose.yml; aquí solo se documenta y se
-# avisa si la máquina no tiene >= 6 núcleos.
+# ---------------------------------------------------------------- 4. Aislamiento / ruido
+# cpupower puede no existir con núcleos personalizados; nobody swapoff en contenedores.
+optional "cpupower frequency-set -g performance"
+optional "swapoff -a"
 NCPU=$(nproc)
 if [[ $NCPU -lt 6 ]]; then
-  msg "ERROR: se requieren >= 6 núcleos (>= 8 recomendados); esta máquina tiene $NCPU"; exit 2
+  msg "AVISO D-006a: $NCPU núcleos (<6). No se puede reservar 0-1 vs 2-5; isolation_test.py usará CPU 0 (controlador) vs CPU 1 (datos/carga) y lo registrará."
 fi
-msg "Núcleos: $NCPU — controlador=0-1, datos+carga=2-5 (demostración en isolation_test.py)"
+if [[ -d /sys/fs/cgroup/cpu.max ]]; then
+  msg "cgroup v2 disponible: $(cat /sys/fs/cgroup/cpu.max)"
+fi
 
-# ---------------------------------------------------------------- 6. Usuario del arnés
-ARNES_USER="${SUDO_USER:-$USER}"
-usermod -aG docker,tshark "$ARNES_USER" 2>/dev/null || true
-msg "Añade los grupos con 'newgrp docker' o relogin antes de usar el arnés sin sudo."
+# ---------------------------------------------------------------- 5. Python del arnés
+VENV=/opt/arnes-venv
+[[ -x $VENV/bin/python ]] || step "python3 -m venv $VENV"
+step "$VENV/bin/pip install --disable-pip-version-check -r $REPO_ROOT/testbed/harness/requirements.txt"
+step "$VENV/bin/pip install --disable-pip-version-check pytest pyyaml scipy pandas matplotlib scikit-posthocs statsmodels"
+step "$VENV/bin/python -c 'import pandas,psutil,pytest,scipy,matplotlib; print(\"arnes python OK\")'"
 
-# ---------------------------------------------------------------- 7. Python del arnés
-# El arnés corre en el host (no en contenedores) para psutil/tshark sobre el sistema completo.
-python3 -m venv /opt/arnes-venv 2>/dev/null || step "python3 -m venv /opt/arnes-venv"
-step "/opt/arnes-venv/bin/pip install -r $(dirname "$0")/../harness/requirements.txt"
+# ---------------------------------------------------------------- 6. Seguridad (X8)
+if ! have syft; then
+  optional "curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin"
+fi
+if ! have grype; then
+  optional "curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin"
+fi
+have syft && step "syft version" || true
+have grype && step "grype version" || true
 
-msg "Bootstrap terminado. Verificar con: python3 ../provision/collect_env.py --out env.json"
-msg "Pendiente humano: fijar DIGESTS de imágenes (RB-01 §7) antes de RB-06."
+# ---------------------------------------------------------------- 7. LaTeX (X10)
+if [[ "${INSTALL_LATEX:-1}" == "1" ]]; then
+  if ! have pdflatex; then
+    apt_pkgs texlive-xetex texlive-latex-extra texlive-fonts-recommended latexmk
+  fi
+  step "pdflatex --version"
+else
+  msg "INSTALL_LATEX=0: se omite TeX (X10 deberá compilarse en otro entorno)"
+fi
+
+# ---------------------------------------------------------------- 8. Verificación final
+step "$VENV/bin/python $REPO_ROOT/testbed/provision/collect_env.py --out $REPO_ROOT/testbed/provision/env_bootstrap.json"
+msg "Bootstrap terminado. Bitácora: $LOG"
+msg "Pendiente humano: DIGEST de imágenes (RB-01 §7), puertas G2/G3 y G6."

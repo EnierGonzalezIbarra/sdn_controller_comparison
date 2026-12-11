@@ -1,0 +1,10 @@
+$ free -h
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       1.5Gi       3.3Gi       1.1Mi       3.3Gi       6.3Gi
+Swap:             0B          0B          0B
+
+[exit_code=0]

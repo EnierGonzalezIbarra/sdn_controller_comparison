@@ -1,0 +1,9 @@
+$ sudo -n systemctl start snapd
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+
+[exit_code=1]

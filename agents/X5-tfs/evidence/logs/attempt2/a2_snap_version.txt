@@ -1,0 +1,13 @@
+$ snap version
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+snap          2.78+ubuntu24.04
+snapd         2.78+ubuntu24.04
+series        16
+ubuntu        24.04
+kernel        6.18.65+
+architecture  amd64
+
+[exit_code=0]

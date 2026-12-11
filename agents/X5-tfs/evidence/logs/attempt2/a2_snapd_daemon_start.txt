@@ -1,0 +1,8 @@
+$ sudo -n sh -c 'setsid nohup /usr/lib/snapd/snapd > /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-tfs/evidence/logs/attempt2/snapd_daemon_live.txt 2>&1 &'
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+
+[exit_code=0]
+(demonio lanzado en segundo plano; su salida se escribe en snapd_daemon_live.txt)

@@ -1,0 +1,42 @@
+[
+  {
+    "from": "M0",
+    "path": "tasks/X5.md",
+    "sha256": "96e2d7c95f0e44ea86db54916669fbdfe57355de99b7946182a955f36c2a9b8e"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v1.md",
+    "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v2.md",
+    "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"
+  },
+  {
+    "from": "M0",
+    "path": "shared/versions.lock.yaml",
+    "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/controllers/tfs/README.md",
+    "sha256": "c53f12e66ff8f756ecb34cb96fd52b49f5e6988f7c966a51818e4566208398e8"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-04_vm_tfs.md",
+    "sha256": "855414208caaecf39aa2fb828802202d527a8ad055ad52b638994860f4744cf6"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-06_preparacion_controladores_X5.md",
+    "sha256": "86e48e90bda0652c6a6068c1e318c0f954e94f5f15c91ddb56476939c8a962c5"
+  }
+]

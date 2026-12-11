@@ -1,0 +1,9 @@
+$ df -h /
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         119G   70G   49G  59% /
+
+[exit_code=0]

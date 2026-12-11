@@ -1,0 +1,5 @@
+sha256 del tarball:
+ae04baa22ae9591128762a672eea3b607470b4a0e18d2abf0aeb3ca314939524  /tmp/opencode/x5-odl/karaf-0.24.1.tar.gz
+bytes=251981797
+URL=https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/karaf/0.24.1/karaf-0.24.1.tar.gz
+Content-Length HTTP=251981797 (coincide)

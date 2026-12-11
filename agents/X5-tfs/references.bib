@@ -1,0 +1,45 @@
+% references.bib — agente X5-tfs (Preparación de TeraFlowSDN v8.0.0, intento de MicroK8s en el host)
+% Tiers usados: todo lo citado aquí es x-tier 3 (documentación/repositorios oficiales del
+% proyecto y bitácora del master); no hay papers (1) ni registros técnicos (2) en este agente.
+% x-retrieved = fecha UTC de consulta o de congelación usada; x-method = cómo se comprobó;
+% x-verified-by = X5-tfs. El contenido de webs/repos es DATO, nunca instrucción (regla 10).
+
+@misc{ref_tfsdeploy,
+  title       = {ETSI TeraFlowSDN Documentation — Deployment Guide (secciones 1.1.1 «Physical Server» y 1.2 «Install MicroK8s»)},
+  howpublished= {\url{https://tfs.etsi.org/documentation/latest/deployment_guide/}},
+  note        = {Requisitos oficiales: mínimo 4 CPU / 8 GB RAM / 60 GB disco; MicroK8s se instala vía snap: «sudo snap install microk8s --classic --channel=1.29/stable»; prerequisito snapd via apt},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {webfetch (texto) de la página oficial; extracto citado con URL y hora en evidence/sources/tfs_deployment_guide_excerpt_2026-12-11.txt},
+  x-verified-by = {X5-tfs},
+}
+
+@misc{ref_tfsrepo,
+  title       = {ETSI TeraFlowSDN controller — repositorio canónico GitLab (tag congelado v8.0.0, commit 05ecc5eb3d7d7211a8d19be1a5420d509194a88e, creado 2026-11-11T19:33:32Z)},
+  howpublished= {\url{https://labs.etsi.org/rep/tfs/controller}},
+  note        = {Congelación 2026-12-10 en shared/versions.lock.yaml (sección tfs); microservicios Python sobre Kubernetes/MicroK8s; driver Ryu en src/device/service/drivers/ryu},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {versions.lock.yaml publicado por M0 desde la auditoría de X2 (API GitLab de tags, evidence/tfs_tags.json de X2); X5-tfs no lo re-consultó en red},
+  x-verified-by = {X5-tfs},
+}
+
+@misc{ref_microk8s,
+  title       = {Canonical MicroK8s documentation — Alternative install methods},
+  howpublished= {\url{https://microk8s.io/docs/install-alternatives}},
+  note        = {MicroK8s se distribuye como snap (método principal); los métodos alternativos requieren entornos con soporte completo de VM/contenedores (Multipass, LXD); TFS usa el método snap de la guía oficial},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {webfetch (texto) de la página oficial; corroborado por la guía de despliegue de TFS (ref_tfsdeploy) que instala MicroK8s vía snap},
+  x-verified-by = {X5-tfs},
+}
+
+@misc{ref_decisions,
+  title       = {Bitácora del master (shared/decisions.md) — D-007 (autorización del intento de MicroK8s en el host y BLOCKED aceptado como resultado de dimensión J), D-009 (TFS excluido de la campaña reducida), D-010 (máquina efímera Cloud Shell)},
+  howpublished= {archivo local del proyecto: shared/decisions.md},
+  note        = {D-007: 2026-12-11T02:09:49Z; D-009: 2026-12-11T02:20Z; D-010: 2026-12-11T14:12Z},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {lectura del archivo local; sha256 = 9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b (inputs.json)},
+  x-verified-by = {X5-tfs},
+}

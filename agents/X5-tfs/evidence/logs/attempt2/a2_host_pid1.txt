@@ -1,0 +1,9 @@
+$ ps -p 1 -o pid,comm,args=
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+    PID COMMAND         
+      1 bash            /bin/bash /google/scripts/onrun.sh sleep infinity
+
+[exit_code=0]

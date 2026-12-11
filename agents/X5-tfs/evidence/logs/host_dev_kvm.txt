@@ -1,0 +1,8 @@
+$ ls -l /dev/kvm
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+ls: cannot access '/dev/kvm': No such file or directory
+
+[exit_code=2]

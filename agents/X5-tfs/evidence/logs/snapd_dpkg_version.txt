@@ -1,0 +1,8 @@
+$ dpkg-query -W -f=\${Version} snapd
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+2.78+ubuntu24.04
+
+[exit_code=0]

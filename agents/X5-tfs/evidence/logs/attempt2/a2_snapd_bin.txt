@@ -1,0 +1,8 @@
+$ ls -l /usr/lib/snapd/snapd
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+-rwxr-xr-x 1 root root 35196552 Sep  4 09:49 /usr/lib/snapd/snapd
+
+[exit_code=0]

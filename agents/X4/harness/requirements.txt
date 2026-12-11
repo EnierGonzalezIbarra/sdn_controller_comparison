@@ -1,0 +1,4 @@
+# Arnés X4 — dependencias (host del testbed, Python >= 3.10)
+# pandas/scipy/numpy/matplotlib ya están en el entorno de X7 (analysis_plan.md §0).
+psutil>=5.9
+pandas>=2.2

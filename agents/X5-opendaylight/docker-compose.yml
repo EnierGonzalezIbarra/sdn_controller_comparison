@@ -1,0 +1,27 @@
+# docker-compose.yml — X5-OD: OpenDaylight Chromium SR1 bajo los límites idénticos del kit
+# (2 CPU / 4 GB, red host, canal OpenFlow en 6653; contracto de testbed/controllers/docker-compose.yml).
+#
+# La imagen se construye desde este directorio (ver Dockerfile) y el digest REAL se anota en
+# evidence/image_digest.txt:  docker image inspect sdn-bench/odl:chromium-sr1 --format '{{.Id}}'
+#
+# Uso:  docker compose up -d   |  docker compose down
+# Solo un controlador a la vez (hw.lease de M0 serializa las campañas; aquí no se mide).
+
+name: sdn-bench-odl
+
+services:
+  opendaylight:
+    image: sdn-bench/odl:chromium-sr1
+    # Sustituir por repo@sha256:<digest> en RB-01 §7 (paso humano de fijación de digests).
+    cpuset: "0-1"
+    cpus: 2.0
+    memory: 4g
+    memswap_limit: 4g          # sin swap adicional: el host tiene swap desactivado
+    network_mode: host         # 6653/8181/8101 en la interfaz del host (igual que el kit)
+    restart: "no"
+    environment:
+      JAVA_OPTS: "-Xms2g -Xmx2g"   # heap fijo (coincide con ENV del Dockerfile; garantía doble)
+    command: ["/opt/opendaylight/bin/karaf", "server"]
+    # Sin volumen 04-l2switch.xml de momento: el nombre del módulo L2Switch en Chromium se
+    # verifica primero (evidence/feature_list_l2switch.txt); si aplica, se añade el volumen y
+    # el XML en reference_app/ con su motivo documentado (testbed/controllers/odl/README.md).

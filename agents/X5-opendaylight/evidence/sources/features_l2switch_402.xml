@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<features xmlns="http://karaf.apache.org/xmlns/features/v1.6.0" name="features-l2switch">
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-switch/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-switch-rest/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-switch-ui/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-hosttracker/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-addresstracker/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-arphandler/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-loopremover/4.0.2/xml/features</repository>
+    <repository>mvn:org.opendaylight.l2switch/odl-l2switch-packethandler/4.0.2/xml/features</repository>
+    <feature name="features-l2switch" description="features-l2switch" version="4.0.2">
+        <details>features-l2switch</details>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-switch</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-switch-rest</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-switch-ui</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-hosttracker</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-addresstracker</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-arphandler</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-loopremover</feature>
+        <feature version="4.0.2" prerequisite="false" dependency="false">odl-l2switch-packethandler</feature>
+    </feature>
+</features>

@@ -1,0 +1,112 @@
+[
+  {
+    "from": "M0",
+    "path": "AGENTS.md",
+    "sha256": "a7dd013753d05c96b38995bfccb85aa4182296f217798e963bf44e5aa7c83497"
+  },
+  {
+    "from": "M0",
+    "path": "tasks/X3.md",
+    "sha256": "9c26c3d96f06a6f0756bb247289ac5cd195800db135c2a2cc63fec81fca0ebc0"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v1.md",
+    "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v2.md",
+    "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "18ca700d80d43195bc3998c1ce7376c95f523f11ee7ea3bfa1a2d560a19ba71a"
+  },
+  {
+    "from": "M0",
+    "path": "shared/versions.lock.yaml",
+    "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537"
+  },
+  {
+    "from": "M0",
+    "path": "shared/tools/validate_agent_dir.py",
+    "sha256": "3acba022c5c8b95306ace7ccc82a1cfb54ab2737172f3dc41aaf6a00a608e3a9"
+  },
+  {
+    "from": "M0",
+    "path": "shared/tools/agentctl.py",
+    "sha256": "1df738c75c342c1c9a9b8a83e5cad21fbc01b39ea6e902e15451015eb6642a01"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/README.md",
+    "sha256": "1ed67bea7e562e41c18c78172216621d5d078e10941089c09aadad717b3f0b41"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/00_bootstrap.sh",
+    "sha256": "fce8c76ad836e7f926cd24efbd4888276c6085b21e1f67a1839f9855db54769c"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/collect_env.py",
+    "sha256": "f43d4fd2ff086e8ffebd65ab9c9e01f45e2567aac15ddb961b2c284927a12d43"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/isolation_test.py",
+    "sha256": "4485ca9f6c23fc216416a03b512808e7cc7fe5bdf161a4563c8660e9df6c78b9"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/isolation_quota_test.py",
+    "sha256": "c0dace771a419e042ca7a4fc721302e065b68bff61be5d7e6e69eb66bcab9d14"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/bootstrap.log",
+    "sha256": "f84067d429cf79755851168420817f43d5e9629718925b65e589f098b4cac93f"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/env_bootstrap.json",
+    "sha256": "d5199ccb346a99a222653b45815efc84834ccc644925a887967b7a1de6711eac"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/install_log.tsv",
+    "sha256": "5468068120b0e16da332b6adc41fb83de42700366e6f199cccec84a186bac6c9"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-01_provisionamiento.md",
+    "sha256": "3e8b03071c5fcd95ec8f9e05a11308f1df6908f9534f979d59314e6f74b1dba9"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-02_caracterizacion_aislamiento.md",
+    "sha256": "e39e27877c5feb6885ccf41db3b4317a9ea88a9874ef3239a1122474901d2c1d"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-02b_aislamiento_cgroup.md",
+    "sha256": "bd7919a9aa9d9bf113df8adc9d7fe13873b70fb61f2963399790fd8f5899c8a7"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-03_decision_generador_carga.md",
+    "sha256": "e1c6ac27a8c5680cbd87b0f3f4579cfcc6a2b3208a203956c657f76e4878c285"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-04_vm_tfs.md",
+    "sha256": "855414208caaecf39aa2fb828802202d527a8ad055ad52b638994860f4744cf6"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/campaign/exploratory_campaign.py",
+    "sha256": "9996258ca3bc234b7d7435a6a28ddeb672066fadec1b8a0ee25a56e9d95e6106"
+  }
+]

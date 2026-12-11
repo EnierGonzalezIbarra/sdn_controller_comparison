@@ -1,0 +1,88 @@
+{
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "a2d62ebd88e37a720ccacf09ea50c6aabbc5a638237476cb78fdc4892b6ce6c8",
+      "bytes": 3688,
+      "description": "claims.csv"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "0c447c0903df07ca383c9bc650f8216de246f0f55ca59eab600ef5f755a23a9d",
+      "bytes": 808,
+      "description": "commands.log"
+    },
+    {
+      "path": "evidence/env.json",
+      "sha256": "d5199ccb346a99a222653b45815efc84834ccc644925a887967b7a1de6711eac",
+      "bytes": 4898,
+      "description": "env.json"
+    },
+    {
+      "path": "evidence/install_log.tsv",
+      "sha256": "485a84258b6a6f58e73a8a9f6f092137898a6ed8ac66bb8eb5d754c3b998e5f1",
+      "bytes": 1489,
+      "description": "install_log.tsv"
+    },
+    {
+      "path": "evidence/isolation_quota_test.json",
+      "sha256": "f6f587cbd8e30bf1630993b59c57ec1c49c16990ad783fd56df0ccc700e2b843",
+      "bytes": 1152,
+      "description": "isolation_quota_test.json"
+    },
+    {
+      "path": "evidence/isolation_quota_threshold.md",
+      "sha256": "2652d41e0e1a6d28805c478955a41871f094f074dba71e93fc95bcfc1716ec82",
+      "bytes": 1644,
+      "description": "isolation_quota_threshold.md"
+    },
+    {
+      "path": "evidence/isolation_quota_threshold.sha256",
+      "sha256": "2cfb53141e8efe0cbb719305cad1864e4e96fce496c4096187a2bae62496906e",
+      "bytes": 108,
+      "description": "isolation_quota_threshold.sha256"
+    },
+    {
+      "path": "evidence/isolation_test.json",
+      "sha256": "f4f6733af1bd389781a3ca39d8b1fdd036d53522bb6005056e4d0ee7540eb637",
+      "bytes": 1074,
+      "description": "isolation_test.json"
+    },
+    {
+      "path": "evidence/isolation_threshold.md",
+      "sha256": "d4e61e57afa43fe60be383a9ddaa5962bc738f1d0010633db27a9e1d9712804d",
+      "bytes": 1066,
+      "description": "isolation_threshold.md"
+    },
+    {
+      "path": "evidence/isolation_threshold.sha256",
+      "sha256": "ff51bd8c39213cc456b6622d57915b49da64f0d33b6f22d7fefb41e802497fd4",
+      "bytes": 210,
+      "description": "isolation_threshold.sha256"
+    },
+    {
+      "path": "evidence/kit_diff.md",
+      "sha256": "b98448e1d50817e7a2debd8b901d9e9a1bba48502c44a96841f0825271663f47",
+      "bytes": 8682,
+      "description": "kit_diff.md"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "823dc2e3122efe2642f817bfaf6925a257b3fbebe10b32d5486af58d29639458",
+      "bytes": 3407,
+      "description": "inputs.json"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "dae75447ffde9d938c49c9133c088ac389c2b4c45b54f7fb5a08f3c2547bdfac",
+      "bytes": 6450,
+      "description": "references.bib"
+    },
+    {
+      "path": "report.md",
+      "sha256": "66f0e29cea6d0d3710d71f4b9bb3887e8672400c5faeeca35f98660413f1ee9f",
+      "bytes": 19934,
+      "description": "report.md"
+    }
+  ]
+}

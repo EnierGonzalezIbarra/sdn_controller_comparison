@@ -1,0 +1,47 @@
+@misc{osken_pypi_500,
+  author       = {{OpenStack os-ken team}},
+  title        = {os-ken 5.0.0 (Python Package Index, registro del paquete)},
+  year         = {2026},
+  url          = {https://pypi.org/pypi/os-ken/json},
+  note         = {API JSON de PyPI: version 5.0.0, requires_python >=3.10, classifiers 3.10-3.13, subida 2026-11-18T19:01:33Z; copia cruda en agents/X5-osken/evidence/pypi_osken_500.json},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {GET https://pypi.org/pypi/os-ken/json con curl; version, requires_python y fecha de subida extraidas del JSON y contrastadas con shared/versions.lock.yaml},
+  x-verified-by = {X5-osken}
+}
+
+@misc{osken_opendev_500,
+  author       = {{OpenStack os-ken team}},
+  title        = {os-ken, repositorio canónico OpenDev, tag 5.0.0 (commit dereferenciado 1f6cf5221c69584ed1b09cf150c2321d26486ea2)},
+  year         = {2026},
+  url          = {https://opendev.org/openstack/os-ken/src/tag/5.0.0},
+  note         = {Tag anotado 5.0.0: objeto 584eae20b756699439a67b18686079c55f50dc4a; coincide con shared/versions.lock.yaml (congelacion 2026-12-10)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {git ls-remote --tags https://opendev.org/openstack/os-ken 'refs/tags/5.0.0*' re-ejecutado por X5-osken; salida en agents/X5-osken/evidence/osken_tag_lsremote.txt},
+  x-verified-by = {X5-osken}
+}
+
+@misc{ryu_simple_switch_13_v434,
+  author       = {{Ryu SDN Framework community}},
+  title        = {ryu/app/simple_switch_13.py en el tag v4.34 (app de referencia de Ryu, fuente de la paridad)},
+  year         = {2020},
+  url          = {https://github.com/faucetsdn/ryu/blob/v4.34/ryu/app/simple_switch_13.py},
+  note         = {HTTP 200 verificado 2026-12-11; la copia usada es la del kit de M0 testbed/controllers/ryu_app/simple_switch_13.py (sha256 en inputs.json)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {curl -sI del blob en GitHub (200) + diff del kit local contra la copia de os-ken (scripts/parity_check.py)},
+  x-verified-by = {X5-osken}
+}
+
+@misc{python_docker_slim,
+  author       = {{Docker Inc. / Python Software Foundation}},
+  title        = {Imagen oficial python:3.11-slim (Docker Hub)},
+  year         = {2026},
+  url          = {https://hub.docker.com/_/python},
+  note         = {Imagen base del Dockerfile de X5-osken; digest REAL de la imagen descargada en agents/X5-osken/evidence/image_digest.txt (docker image inspect --format '{{.Id}}')},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {docker pull python:3.11-slim + docker image inspect (Id de configuracion registrado); no se inventa RepoDigest porque la imagen final es de construccion local},
+  x-verified-by = {X5-osken}
+}

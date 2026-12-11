@@ -1,0 +1,44 @@
+2026-12-11T01:59:02Z	apt-get update -y	0
+2026-12-11T01:59:29Z	DEBIAN_FRONTEND=noninteractive apt-get install -y ethtool tcpdump tshark iperf3 sysstat cpufrequtils cloc openvswitch-switch openvswitch-common mininet	0
+2026-12-11T01:59:29Z	debconf-set-selections <<< 'tshark tshark/install-setuid boolean true' || true	0
+2026-12-11T01:59:29Z	docker --version	0
+2026-12-11T01:59:30Z	usermod -aG docker,tshark 'gonzalezibarraenier'	6
+2026-12-11T01:59:30Z	mkdir -p /var/run/openvswitch /var/log/openvswitch /etc/openvswitch	0
+2026-12-11T01:59:30Z	ovsdb-tool create /etc/openvswitch/conf.db /usr/share/openvswitch/vswitch.ovsschema	0
+2026-12-11T01:59:30Z	ovsdb-server --remote=punix:/var/run/openvswitch/db.sock --remote=ptcp:6640:127.0.0.1 --log-file=/var/log/openvswitch/ovsdb-server.log --pidfile=/var/run/openvswitch/ovsdb-server.pid --detach	0
+2026-12-11T01:59:30Z	ovs-vsctl --no-wait init	0
+2026-12-11T01:59:30Z	ovs-vswitchd --log-file=/var/log/openvswitch/ovs-vswitchd.log --pidfile=/var/run/openvswitch/ovs-vswitchd.pid --detach	0
+2026-12-11T01:59:30Z	ovs-vsctl set Open_vSwitch . other_config:datapath-type=netdev	0
+2026-12-11T01:59:30Z	ovs-vsctl --version	0
+2026-12-11T01:59:30Z	ovs-ofctl --version	0
+2026-12-11T01:59:30Z	mn --version	0
+2026-12-11T01:59:30Z	cpupower frequency-set -g performance	127
+2026-12-11T01:59:30Z	swapoff -a	0
+2026-12-11T01:59:35Z	python3 -m venv /opt/arnes-venv	0
+2026-12-11T01:59:54Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check -r /home/gonzalezibarraenier/sdn_controller_comparison/testbed/harness/requirements.txt	0
+2026-12-11T02:00:34Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check pytest pyyaml scipy pandas matplotlib scikit-posthocs statsmodels	0
+2026-12-11T02:00:35Z	/opt/arnes-venv/bin/python -c 'import pandas,psutil,pytest,scipy,matplotlib; print("arnes python OK")'	0
+2026-12-11T02:00:38Z	curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin	0
+2026-12-11T02:00:43Z	curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin	0
+2026-12-11T02:00:43Z	syft version	0
+2026-12-11T02:00:43Z	grype version	0
+2026-12-11T02:04:08Z	DEBIAN_FRONTEND=noninteractive apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommended latexmk	0
+2026-12-11T14:25:47Z	apt-get update -y	0
+2026-12-11T14:25:47Z	debconf-set-selections <<< 'tshark tshark/install-setuid boolean true' || true	0
+2026-12-11T14:25:47Z	docker --version	0
+2026-12-11T14:25:47Z	usermod -aG docker,tshark 'gonzalezibarraenier'	0
+2026-12-11T14:25:47Z	mkdir -p /var/run/openvswitch /var/log/openvswitch /etc/openvswitch	0
+2026-12-11T14:25:47Z	ovs-vsctl --no-wait init	0
+2026-12-11T14:25:47Z	ovs-vsctl set Open_vSwitch . other_config:datapath-type=netdev	0
+2026-12-11T14:25:47Z	ovs-vsctl --version	0
+2026-12-11T14:25:47Z	ovs-ofctl --version	0
+2026-12-11T14:25:48Z	mn --version	0
+2026-12-11T14:25:48Z	cpupower frequency-set -g performance	127
+2026-12-11T14:25:48Z	swapoff -a	0
+2026-12-11T14:25:49Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check -r /home/gonzalezibarraenier/sdn_controller_comparison/testbed/harness/requirements.txt	0
+2026-12-11T14:25:51Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check pytest pyyaml scipy pandas matplotlib scikit-posthocs statsmodels	0
+2026-12-11T14:25:52Z	/opt/arnes-venv/bin/python -c 'import pandas,psutil,pytest,scipy,matplotlib; print("arnes python OK")'	0
+2026-12-11T14:25:52Z	syft version	0
+2026-12-11T14:25:52Z	grype version	0
+2026-12-11T14:25:52Z	pdflatex --version	0
+2026-12-11T14:25:52Z	/opt/arnes-venv/bin/python /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/collect_env.py --out /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/env_bootstrap.json	0

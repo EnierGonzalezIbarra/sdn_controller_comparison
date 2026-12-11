@@ -1,0 +1,28 @@
+# docker-compose.yml — Controlador Ryu 4.34 (agente X5-RY)
+#
+# Límites de recursos: 2 CPU / 4 GB (plan v1, recursos idénticos para todos los
+# controladores; en esta máquina de 2 vCPU el límite de 2 CPU no restringe,
+# se fija por paridad con el resto de X5-C).
+#
+# Uso por M0 (desde agents/X5-ryu/):
+#   docker compose build
+#   docker compose up -d ryu-sdn        # escucha en 6653 (OpenFlow 1.3)
+#   docker compose down
+services:
+  ryu-sdn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ryu-sdn:4.34
+    container_name: ryu-sdn
+    init: true
+    ports:
+      - "6653:6653"
+    environment:
+      RYU_HUB_TYPE: eventlet
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 4G
+    restart: "no"

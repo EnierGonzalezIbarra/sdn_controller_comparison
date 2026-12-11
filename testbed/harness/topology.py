@@ -15,11 +15,32 @@ class Mininet:
     def __init__(self, controller_ip: str = "127.0.0.1", port: int = 6653,
                  n_switches: int = 1, hosts_per_switch: int = 1) -> None:
         topo = f"linear,{n_switches},{hosts_per_switch}"
+        self.n_switches = n_switches
         self.p = subprocess.Popen(
             ["mn", f"--controller=remote,ip={controller_ip},port={port}",
              "--switch", "ovsk,protocols=OpenFlow13", "--topo", topo],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, bufsize=1)
+        self._force_netdev_datapath()
+
+    def _force_netdev_datapath(self) -> None:
+        """Sin módulo kernel de OVS (D-006b): los bridges que `mn` crea con datapath system
+        fallan. En cuanto existan, se fuerzan a `netdev`; ovs-vswitchd reabre el ofproto y
+        reintenta la conexión con el controlador. No simula nada: si no funciona, los
+        eventos OpenFlow no aparecen y el corrida lo mostrará en of_events.csv."""
+        import subprocess as sp
+        deadline = time.monotonic() + 10.0
+        seen: set[str] = set()
+        while time.monotonic() < deadline and len(seen) < self.n_switches:
+            out = sp.run(["sudo", "-n", "ovs-vsctl", "list-br"], capture_output=True, text=True)
+            for i in range(1, self.n_switches + 1):
+                br = f"s{i}"
+                if br in out.stdout.split() and br not in seen:
+                    seen.add(br)
+                    sp.run(["sudo", "-n", "ovs-vsctl", "set", "bridge", br,
+                            "datapath_type=netdev"], capture_output=True)
+            if len(seen) < self.n_switches:
+                time.sleep(0.1)
 
     def cmd(self, node: str, command: str, timeout: float = 60.0) -> str:
         """Ejecuta un comando en el nodo del CLI de Mininet y devuelve la salida."""

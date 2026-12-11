@@ -1,0 +1,14 @@
+{
+  "agent": "X3",
+  "state": "SUBMITTED",
+  "version": "1.0",
+  "updated": "2026-12-11T02:17:15Z",
+  "mode": "EXPLORATORY",
+  "blockers": [
+    "Aislamiento NO demostrado: prueba fisica adaptada CPU0 vs CPU1 FAIL (5/5 rondas, peor degradacion 21,61 %, evidence/isolation_test.json) y prueba de cuotas cgroup v2 FAIL (peor degradacion 39,831 %, evidence/isolation_quota_test.json). Umbrales del 5 % pre-registrados antes de medir. D-008 decreto modo EXPLORATORIO; ninguna puerta G4/G5 puede afirmar validez de medicion.",
+    "Una sola maquina con 1 nucleo fisico y 2 hilos hermanos: imposible la particion 0-1 frente a 2-5 del plan v1 (D-006a). Hipervisor ruidoso (degradaciones negativas).",
+    "Digests de imagenes pendientes de decision humana (RB-01 §7, D-005); X3 no los inventa.",
+    "RB-03 (decision y validacion del generador de carga contra tshark) y RB-04 (VM TeraFlowSDN/MicroK8s) no ejecutados: NO VERIFICADO, sin datos inventados.",
+    "G2 pendiente de revision de R2; shared/locks/ no existe en este checkout y debe crearse antes de cualquier campana (D-009)."
+  ]
+}

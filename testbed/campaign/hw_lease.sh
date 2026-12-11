@@ -11,7 +11,7 @@ mkdir -p "$(dirname "$LEASE")"
 
 case "${1:-}" in
   acquire)
-    exec 9>"$LEASE"
+    exec 9>>"$LEASE"   # no truncar: preserva el mensaje del titular actual si está ocupado
     if flock -n 9; then
       echo "TITULAR: ${2:?falta el titular} · DESDE: $(date -u +%FT%TZ)" > "$LEASE"
       flock -u 9

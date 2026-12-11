@@ -1,0 +1,31 @@
+# docker-compose.yml — servicio faucet de X5-FA, alineado con el compose central del kit
+# (testbed/controllers/docker-compose.yml, INPUT de M0): mismos límites (2 CPU/4 GB,
+# cpuset 0-1), red host (el arnés captura tshark en el mismo reloj) y nombre de contenedor
+# «faucet» (RB-07: campaign_runner --container faucet; el muestreador hace
+# docker inspect -f {{.State.Pid}} y E5 hace docker kill --signal=KILL).
+#
+# Uso:  docker compose -f docker-compose.yml --profile faucet up -d
+# Verificación sin Mininet (esta entrega): scripts/build_faucet_image.py
+name: sdn-bench-x5fa
+
+services:
+  faucet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sdn-cmp/faucet:1.10.12
+    container_name: faucet
+    profiles: ["faucet"]
+    # Límites idénticos a los del kit (plan v1: «2 CPU y 4 GB»); cpuset 0-1 = única CPU
+    # física disponible en esta máquina (D-006a/D-007).
+    cpuset: "0-1"
+    cpus: 2.0
+    memory: 4g
+    memswap_limit: 4g
+    network_mode: host      # canal OpenFlow en la interfaz del host; puerto 6653 directo
+    restart: "no"
+    volumes:
+      # Config read-only, igual que el kit central (./faucet:/etc/faucet:ro).
+      # El Dockerfile ya lleva la referencia en /etc/faucet/faucet.yaml; el bind del solo
+      # archivo sirve para que M0 pueda sustituirla (p. ej. faucet_dpN.yaml en E1).
+      - ./reference_app/faucet.yaml:/etc/faucet/faucet.yaml:ro

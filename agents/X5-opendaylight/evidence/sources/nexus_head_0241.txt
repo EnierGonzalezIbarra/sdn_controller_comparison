@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 11 Dec 2026 14:19:15 GMT
+Content-Type: application/x-gzip
+Content-Length: 251981797
+Connection: keep-alive
+Keep-Alive: timeout=5
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+ETag: "{SHA1{3356c486cf7aeec42359b6aead38b81d2d51ecb8}}"
+Last-Modified: Tue, 20 Oct 2026 00:55:35 GMT
+Strict-Transport-Security: max-age=15552000
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), geolocation=(), microphone=()
+Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' www.google-analytics.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; img-src 'self' https: data:; connect-src 'self' 'unsafe-inline' www.google-analytics.com stats.g.doubleclick.net; frame-src 'self'; font-src 'self' fonts.gstatic.com
+

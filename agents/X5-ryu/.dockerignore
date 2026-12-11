@@ -1,0 +1,4 @@
+# Contexto de build mínimo: solo lo que copia el Dockerfile
+*
+!reference_app/simple_switch_13.py
+!configs/ryu.conf

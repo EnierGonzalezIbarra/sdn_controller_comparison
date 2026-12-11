@@ -1,0 +1,7 @@
+2026-12-11T14:16:03Z	mkdir -p agents/X5-ryu/{reference_app,configs,smoke_test_results} && cp testbed/controllers/ryu_app/simple_switch_13.py agents/X5-ryu/reference_app/simple_switch_13.py && sha256sum testbed/controllers/ryu_app/simple_switch_13.py agents/X5-ryu/reference_app/simple_switch_13.py	0
+2026-12-11T14:16:03Z	sudo apt-get update -qq > agents/X5-ryu/evidence/logs/cloc_install.log	0
+2026-12-11T14:16:03Z	sudo apt-get install -y cloc >> agents/X5-ryu/evidence/logs/cloc_install.log	0
+2026-12-11T14:16:03Z	cloc --version	0
+2026-12-11T14:16:03Z	python3 -m venv /tmp/opencode/venv-j312	0
+2026-12-11T14:16:03Z	/tmp/opencode/venv-j312/bin/pip install --no-cache-dir --upgrade pip > agents/X5-ryu/evidence/logs/j_py312_pip_install.log	0
+2026-12-11T14:16:03Z	/tmp/opencode/venv-j312/bin/pip install --no-cache-dir ryu==4.34 >> agents/X5-ryu/evidence/logs/j_py312_pip_install.log	1

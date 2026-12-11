@@ -1,0 +1,9 @@
+Paridad lógica ryu_app vs osken_app de simple_switch_13 (X5-OK, 2026-12-11)
+Transformación aplicada a os-ken: osken -> ryu en cada línea; se ignoran comentarios y líneas vacías.
+ryu:   /home/gonzalezibarraenier/sdn_controller_comparison/testbed/controllers/ryu_app/simple_switch_13.py
+osken: /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-osken/reference_app/simple_switch_13.py
+
+VEREDICTO: PARIDAD OK — 49 líneas de código ejecutable idénticas tras normalizar
+el prefijo de import y retirar comentarios/docstrings (documentación, no lógica).
+Las únicas diferencias del archivo original son: (1) prefijo osken./ryu. en imports,
+(2) comentarios y docstrings (los de la app de Ryu son más explícitos; lógica idéntica).

@@ -58,11 +58,14 @@ def e0(ctx) -> None:
 
     # RSS en reposo: el campaign_runner toma la última muestra del sampler de reposo;
     # el valor crudo se registra aquí vía psutil directo (fuente psutil, tabla 4).
-    import psutil
-    from sampler import controller_pid
-    pid = controller_pid(ctx.param("container_name"))
-    rss = psutil.Process(pid).memory_info().rss / 1e6
-    ctx.metric("rss_rest_mb", round(rss, 3), "psutil")
+    try:
+        import psutil
+        from sampler import controller_pid
+        pid = controller_pid(ctx.param("container_name"))
+        rss = psutil.Process(pid).memory_info().rss / 1e6
+        ctx.metric("rss_rest_mb", round(rss, 3), "psutil")
+    except Exception as e:                      # sin contenedor: se registra, no se simula
+        ctx.notes["rss_rest_mb_error"] = f"{type(e).__name__}: {e}"
 
     # install_steps e install_success salen de la bitácora «una línea por comando» de X5-C
     log_path = ctx.param("install_log")
@@ -81,14 +84,17 @@ def e1(ctx) -> None:
     t0 = time.monotonic()
     mn = _mn(ctx)
     try:
-        mn.p.stdin.readline()                      # banner de arranque de mn
+        mn.p.stdout.readline()                     # banner de arranque de mn (stdout, no stdin)
         elapsed = time.monotonic() - t0
         ctx.notes["topology"] = f"linear,{n}"
         ctx.metric("t_all_switches_s", round(elapsed, 3), "tshark")  # crudo de reloj; X7 refina con FEATURES_REPLY
-        import psutil
-        from sampler import controller_pid
-        pid = controller_pid(ctx.param("container_name"))
-        ctx.metric("rss_rest_mb", round(psutil.Process(pid).memory_info().rss / 1e6, 3), "psutil")
+        try:
+            import psutil
+            from sampler import controller_pid
+            pid = controller_pid(ctx.param("container_name"))
+            ctx.metric("rss_rest_mb", round(psutil.Process(pid).memory_info().rss / 1e6, 3), "psutil")
+        except Exception as e:                  # sin contenedor: se registra, no se simula
+            ctx.notes["rss_rest_mb_error"] = f"{type(e).__name__}: {e}"
     finally:
         mn.close()
 

@@ -1,0 +1,7 @@
+2026-12-11T02:02:59Z	sudo /opt/arnes-venv/bin/python testbed/provision/isolation_test.py --rounds 5 --duration 3 --out agents/X3/evidence/isolation_test.json	0
+2026-12-11T02:10:34Z	sudo /opt/arnes-venv/bin/python testbed/provision/isolation_quota_test.py --rounds 5 --duration 3 --out agents/X3/evidence/isolation_quota_test.json	0
+2026-12-11T02:10:45Z	run-isolation-quota (primer intento: TypeError Path(fd); corregido Path(loop_file))	1
+2026-12-11T02:10:45Z	sudo /opt/arnes-venv/bin/python testbed/provision/isolation_quota_test.py --rounds 5 --duration 3 --out agents/X3/evidence/isolation_quota_test.json	0
+2026-12-11T14:03:11Z	python3 shared/tools/agentctl.py manifest X3 (14 archivos)	0
+2026-12-11T14:03:11Z	python3 -I shared/tools/validate_agent_dir.py agents/X3	0
+2026-12-11T14:03:11Z	validador OK	0

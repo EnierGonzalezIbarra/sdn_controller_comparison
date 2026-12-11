@@ -1,0 +1,8 @@
+$ sudo -n snap install microk8s --classic --channel=1.29/stable
+
+Welcome to Cloud Shell! Type "help" to get started, or type "gemini" to try prompting with Gemini CLI.
+Your Cloud Platform project in this session is set to [1;33marbitrer[00m.
+Use `gcloud config set project [PROJECT_ID]` to change to a different project.
+sudo: snap: command not found
+
+[exit_code=1]

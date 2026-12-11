@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "7d77543d4ab5caa92eaae77ac8c57714d0664cd842cfb31bda89aa4949dc74a6",
+      "bytes": 64,
+      "description": "esqueleto inicial"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "esqueleto inicial"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "description": "esqueleto inicial"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "esqueleto inicial"
+    },
+    {
+      "path": "report.md",
+      "sha256": "46d8d748d5ecb4bd4ba9a52dee02b6212c71722758fac6f66a5cb8ee710d2876",
+      "bytes": 414,
+      "description": "esqueleto inicial"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "isolation/1.0",
+  "threshold_pct": 5.0,
+  "ref_cores": "0",
+  "stress_cores": "1",
+  "isolation_mode": "one-core-per-side-D-006a",
+  "rounds": 5,
+  "duration_s": 3.0,
+  "worst_degradation_pct": 21.61,
+  "overall_pass": false,
+  "samples": [
+    {
+      "round": 0,
+      "iters_baseline": 4160000,
+      "iters_loaded": 3480000,
+      "degradation_pct": 16.346,
+      "pass": false
+    },
+    {
+      "round": 1,
+      "iters_baseline": 3720000,
+      "iters_loaded": 3100000,
+      "degradation_pct": 16.667,
+      "pass": false
+    },
+    {
+      "round": 2,
+      "iters_baseline": 4300000,
+      "iters_loaded": 3540000,
+      "degradation_pct": 17.674,
+      "pass": false
+    },
+    {
+      "round": 3,
+      "iters_baseline": 4720000,
+      "iters_loaded": 3700000,
+      "degradation_pct": 21.61,
+      "pass": false
+    },
+    {
+      "round": 4,
+      "iters_baseline": 4360000,
+      "iters_loaded": 4140000,
+      "degradation_pct": 5.046,
+      "pass": false
+    }
+  ],
+  "note": "Umbral fijado antes de medir; condici\u00f3n de la puerta G2."
+}

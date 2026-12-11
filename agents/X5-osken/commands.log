@@ -1,0 +1,12 @@
+2026-12-11T02:17:26Z	mkdir -p agents/X5-osken/reference_app && cp testbed/controllers/osken_app/simple_switch_13.py agents/X5-osken/reference_app/simple_switch_13.py	0
+2026-12-11T14:17:06Z	sudo -n apt-get install -y cloc (> evidence/logs/cloc_install.log)	0
+2026-12-11T14:35:08Z	diff -u testbed/controllers/ryu_app/simple_switch_13.py agents/X5-osken/reference_app/simple_switch_13.py > evidence/parity_ryu_vs_osken.diff	1
+2026-12-11T14:35:09Z	python3 agents/X5-osken/scripts/parity_check.py	2
+2026-12-11T14:44:25Z	python3 agents/X5-osken/scripts/parity_check.py (normalizador v2: comentarios en linea y docstrings)	0
+2026-12-11T14:49:06Z	curl -s https://pypi.org/pypi/os-ken/json -o /tmp/opencode/osken_pypi.json && analisis JSON (version, requires_python, upload)	0
+2026-12-11T14:56:41Z	git ls-remote --tags https://opendev.org/openstack/os-ken 'refs/tags/5.0.0*' (> evidence/osken_tag_lsremote.txt)	0
+2026-12-11T15:04:14Z	docker pull python:3.11-slim	1
+2026-12-11T15:07:40Z	docker pull python:3.11-slim (reintento 1)	2
+2026-12-11T15:19:24Z	cloc --csv --by-file agents/X5-osken/reference_app testbed/controllers/osken_app testbed/controllers/ryu_app > agents/X5-osken/loc.csv	0
+2026-12-11T15:20:55Z	cloc --csv --by-file --skip-uniqueness agents/X5-osken/reference_app testbed/controllers/osken_app testbed/controllers/ryu_app > agents/X5-osken/loc.csv  (sin deduplicacion: la copia es identica al kit y debe contarse)	0
+2026-12-11T15:22:37Z	docker compose -f agents/X5-osken/docker-compose.yml config --quiet	1

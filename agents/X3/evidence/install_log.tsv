@@ -1,0 +1,47 @@
+2026-12-11T02:01:52Z	apt-get update -y	0
+2026-12-11T02:01:54Z	debconf-set-selections <<< 'tshark tshark/install-setuid boolean true' || true	0
+2026-12-11T02:01:54Z	docker --version	0
+2026-12-11T02:01:54Z	usermod -aG docker,tshark 'gonzalezibarraenier'	6
+2026-12-11T02:01:54Z	mkdir -p /var/run/openvswitch /var/log/openvswitch /etc/openvswitch	0
+2026-12-11T02:01:54Z	ovs-vsctl --no-wait init	0
+2026-12-11T02:01:54Z	ovs-vsctl set Open_vSwitch . other_config:datapath-type=netdev	0
+2026-12-11T02:01:54Z	ovs-vsctl --version	0
+2026-12-11T02:01:54Z	ovs-ofctl --version	0
+2026-12-11T02:01:54Z	mn --version	0
+2026-12-11T02:01:54Z	cpupower frequency-set -g performance	127
+2026-12-11T02:01:54Z	swapoff -a	0
+2026-12-11T02:01:57Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check -r /home/gonzalezibarraenier/sdn_controller_comparison/testbed/harness/requirements.txt	0
+2026-12-11T02:02:01Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check pytest pyyaml scipy pandas matplotlib scikit-posthocs statsmodels	0
+2026-12-11T02:02:03Z	/opt/arnes-venv/bin/python -c 'import pandas,psutil,pytest,scipy,matplotlib; print("arnes python OK")'	0
+2026-12-11T02:02:03Z	syft version	0
+2026-12-11T02:02:03Z	grype version	0
+2026-12-11T02:02:03Z	pdflatex --version	0
+2026-12-11T02:02:04Z	/opt/arnes-venv/bin/python /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/collect_env.py --out /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/env_bootstrap.json	0
+2026-12-11T14:14:05Z	apt-get update -y	100
+2026-12-11T14:20:22Z	apt-get update -y	0
+2026-12-11T14:20:47Z	DEBIAN_FRONTEND=noninteractive apt-get install -y ethtool tcpdump tshark iperf3 sysstat cpufrequtils openvswitch-switch openvswitch-common mininet	0
+2026-12-11T14:20:47Z	debconf-set-selections <<< 'tshark tshark/install-setuid boolean true' || true	0
+2026-12-11T14:20:47Z	docker --version	0
+2026-12-11T14:20:48Z	groupadd tshark	0
+2026-12-11T14:20:48Z	usermod -aG docker,tshark 'gonzalezibarraenier'	0
+2026-12-11T14:20:48Z	mkdir -p /var/run/openvswitch /var/log/openvswitch /etc/openvswitch	0
+2026-12-11T14:20:48Z	ovsdb-tool create /etc/openvswitch/conf.db /usr/share/openvswitch/vswitch.ovsschema	0
+2026-12-11T14:20:48Z	ovsdb-server --remote=punix:/var/run/openvswitch/db.sock --remote=ptcp:6640:127.0.0.1 --log-file=/var/log/openvswitch/ovsdb-server.log --pidfile=/var/run/openvswitch/ovsdb-server.pid --detach	0
+2026-12-11T14:20:48Z	ovs-vsctl --no-wait init	0
+2026-12-11T14:20:48Z	ovs-vswitchd --log-file=/var/log/openvswitch/ovs-vswitchd.log --pidfile=/var/run/openvswitch/ovs-vswitchd.pid --detach	0
+2026-12-11T14:20:48Z	ovs-vsctl set Open_vSwitch . other_config:datapath-type=netdev	0
+2026-12-11T14:20:48Z	ovs-vsctl --version	0
+2026-12-11T14:20:48Z	ovs-ofctl --version	0
+2026-12-11T14:20:48Z	mn --version	0
+2026-12-11T14:20:48Z	cpupower frequency-set -g performance	127
+2026-12-11T14:20:48Z	swapoff -a	0
+2026-12-11T14:20:49Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check -r /home/gonzalezibarraenier/sdn_controller_comparison/testbed/harness/requirements.txt	0
+2026-12-11T14:20:51Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check pytest pyyaml scipy pandas matplotlib scikit-posthocs statsmodels	0
+2026-12-11T14:20:52Z	/opt/arnes-venv/bin/python -c 'import pandas,psutil,pytest,scipy,matplotlib; print("arnes python OK")'	0
+2026-12-11T14:20:58Z	curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin	0
+2026-12-11T14:21:08Z	curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin	0
+2026-12-11T14:21:08Z	syft version	0
+2026-12-11T14:21:08Z	grype version	0
+2026-12-11T14:24:01Z	DEBIAN_FRONTEND=noninteractive apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommended latexmk	0
+2026-12-11T14:24:01Z	pdflatex --version	0
+2026-12-11T14:24:01Z	/opt/arnes-venv/bin/python /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/collect_env.py --out /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/env_bootstrap.json	0
