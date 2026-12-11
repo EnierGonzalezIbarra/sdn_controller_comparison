@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:/opennetworkinglab/onos/commits/master</id>
+  <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commits/master"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/opennetworkinglab/onos/commits/master.atom"/>
+  <title>Recent Commits to onos:master</title>
+  <updated>2022-08-23T00:19:05Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/dd5172e5a6e1ba5c7e17e2f497aa8c27a1ed33e9</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/dd5172e5a6e1ba5c7e17e2f497aa8c27a1ed33e9"/>
+    <title>
+        Harden the health check logic of kubevirt control plane
+    </title>
+    <updated>2022-08-23T00:19:05Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/984856?s=30&amp;v=4"/>
+    <author>
+      <name>gunine</name>
+      <uri>https://github.com/gunine</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Harden the health check logic of kubevirt control plane
+
+Change-Id: I161e71ab473ace323b4433fa4b90860b014fe677
+(cherry picked from commit e15a60c16ca78af405fd1681128e0201550d196a)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/da4c5c40f5e222f074286e8341a3aac801942cef</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/da4c5c40f5e222f074286e8341a3aac801942cef"/>
+    <title>
+        isAvailable returning true due to pingDevice method at NetconfControl…
+    </title>
+    <updated>2022-08-20T16:36:40Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/61399957?s=30&amp;v=4"/>
+    <author>
+      <name>AnuragChadha</name>
+      <uri>https://github.com/AnuragChadha</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;isAvailable returning true due to pingDevice method at NetconfControllerImpl even if netconf data tree can&amp;#39;t be fetched from device.
+
+Change-Id: If4ee29d4db266561b63421b4aae538874daf7a53&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/80b532d76c93717f14f8264e58d3bbd51635676c</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/80b532d76c93717f14f8264e58d3bbd51635676c"/>
+    <title>
+        [SDFAB-189] Update ONOS CI and test new image
+    </title>
+    <updated>2022-08-02T20:40:07Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5659115?s=30&amp;v=4"/>
+    <author>
+      <name>pierventre</name>
+      <uri>https://github.com/pierventre</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;[SDFAB-189] Update ONOS CI and test new image
+
+Fix api docs upload. Upload is done now in the CI
+script by using rsync (see ci-management)
+
+Change-Id: I29f435850cb74a72b50288725dd6e9508783dbce
+(cherry picked from commit dd14a4e6111c321b0252ea5555fabe0b7b4d22d2)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/69db90c26e366b5a427e1f82d1a7de826c2c0fad</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/69db90c26e366b5a427e1f82d1a7de826c2c0fad"/>
+    <title>
+        [SDFAB-1197] First stab to update ONOS to py3
+    </title>
+    <updated>2022-07-29T11:09:20Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5659115?s=30&amp;v=4"/>
+    <author>
+      <name>pierventre</name>
+      <uri>https://github.com/pierventre</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;[SDFAB-1197] First stab to update ONOS to py3
+
+Update has been performed only on the scripts and the
+executables strictly necessary for the following use cases:
+
+- Build (including Intellij)
+- Tests (including Intellij)
+- Docker build (including dev and yourkit)
+- Upload snapshot (including local)
+- Release
+
+Finally, fix the ability to run ONOS using onos-local targets,
+stc and docker stc (aka up4 stc env). Last but not least, updated
+the azul image to a newer one which exports also the PYTHONENCODING
+
+Change-Id: Ie96f3a9c76dbba83b1fc3896a372f1045d3d7ccc&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/5489c2f6b167e6f1f64113fb99c096b917b50e69</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/5489c2f6b167e6f1f64113fb99c096b917b50e69"/>
+    <title>
+        [SDFAB-1196] Build ONOS with Bazel 6.0.0 pre-release
+    </title>
+    <updated>2022-07-29T07:42:16Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/5659115?s=30&amp;v=4"/>
+    <author>
+      <name>pierventre</name>
+      <uri>https://github.com/pierventre</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;[SDFAB-1196] Build ONOS with Bazel 6.0.0 pre-release
+
+This was a quite big jump (3.7.2 -&amp;gt; 6.x.x) and we had
+to face the deprecation of several components.
+
+- javabase/host_javabase -&amp;gt; java_language_version and
+java_runtime_version
+
+- java_toolchain/host_java_toolchain -&amp;gt; java_language_version
+and java_runtime_version
+
+- Turnedoff &amp;quot;ReturnValueIgnored&amp;quot; related to ErrorProne
+
+- Moved to bazelisk v1.11.0
+
+- patched again the grpc code due to the deprecation of host_javabase
+as java_toolcahin contains already this information.
+
+- resource_jars are also handled as resources because java constructs
+do not accept them anymore.
+
+- Use the OSGIWrapper to fix the path of the resource_hars and untar them.
+Additionally clean up the code and enable/disable logging through a param.
+
+- Fix absolute_javabase in the Dockerfile by providing the absolute
+path of the local jvm through local_java_repository. The latter is
+appended to the WORKSPACE file on demand inside the Dockerfile.
+
+Change-Id: I96e06fe52b3b49a1a34f01443eec583a95347323
+(cherry picked from commit 846c8b167f3e3aa8086b3eab3df94154a75dc423)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/63e1c117065923d2006f2eea4987206cc40040c2</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/63e1c117065923d2006f2eea4987206cc40040c2"/>
+    <title>
+        Supporting workflow list &amp; map json data model for workflow context.
+    </title>
+    <updated>2022-07-14T06:43:53Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/91951545?s=30&amp;v=4"/>
+    <author>
+      <name>senthil2921</name>
+      <uri>https://github.com/senthil2921</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Supporting workflow list &amp;amp; map json data model for workflow context.
+
+Workflow json data model bind to list &amp;amp; map objects
+usage. For example
+List&amp;lt;Object&amp;gt; data;
+Map&amp;lt;Object, Object&amp;gt; data.
+
+Change-Id: I46899c8d2267ebca0663e85302eba2242fbcfdda&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/3dd305eb426e44f8d5af543fb508ae0db4c0c0fa</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/3dd305eb426e44f8d5af543fb508ae0db4c0c0fa"/>
+    <title>
+        Implement CLI support for workflow logs
+    </title>
+    <updated>2022-07-08T18:17:55Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/101543267?s=30&amp;v=4"/>
+    <author>
+      <name>sanjanav07</name>
+      <uri>https://github.com/sanjanav07</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Implement CLI support for workflow logs
+
+Added CLI commands to display workflow logs for each context
+
+Change-Id: Ic0a0f323cebc8a21325dd075b20bbdfd104aeae1&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/766a0400b8ddcc0866b8dbdc0321b9cd2c524e50</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/766a0400b8ddcc0866b8dbdc0321b9cd2c524e50"/>
+    <title>
+        Bugfix to String allocation logic for label in KubevirtPrometheusAssu…
+    </title>
+    <updated>2022-07-05T10:30:40Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/11833445?s=30&amp;v=4"/>
+    <author>
+      <name>mcpark84</name>
+      <uri>https://github.com/mcpark84</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Bugfix to String allocation logic for label in KubevirtPrometheusAssuranceManager.
+
+Change-Id: I4345a0c92e84f54545a83ee25a3c2bf7506bc353&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/a42a6ab2068243a20ff88f406311df71785d362c</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/a42a6ab2068243a20ff88f406311df71785d362c"/>
+    <title>
+        Enabling role timeout configuration on the Device Manager
+    </title>
+    <updated>2022-06-29T16:42:31Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/10130958?s=30&amp;v=4"/>
+    <author>
+      <name>Andrea-Campanella</name>
+      <uri>https://github.com/Andrea-Campanella</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Enabling role timeout configuration on the Device Manager
+
+Change-Id: Ie8664189d236431a5f2ee42476d0f99fdfe5f1d7
+(cherry picked from commit 32762fa3a3fce3f0cc6d97e9fadca2959080ad08)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/fc25e87c54d09d575d452ee2ac21e19230e3eb26</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/fc25e87c54d09d575d452ee2ac21e19230e3eb26"/>
+    <title>
+        Implement logger for workflows
+    </title>
+    <updated>2022-06-22T11:46:29Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/101543267?s=30&amp;v=4"/>
+    <author>
+      <name>sanjanav07</name>
+      <uri>https://github.com/sanjanav07</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Implement logger for workflows
+
+Added Workflow Logger annotation and Log Store
+
+Change-Id: I90b1e34f94083aceff3323660a708756096a0ef0&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/775e5f842c683c31a036b91fa905384940052938</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/775e5f842c683c31a036b91fa905384940052938"/>
+    <title>
+        Removing json package dependency due to licensing issues
+    </title>
+    <updated>2022-06-09T21:39:21Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/10130958?s=30&amp;v=4"/>
+    <author>
+      <name>Andrea-Campanella</name>
+      <uri>https://github.com/Andrea-Campanella</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Removing json package dependency due to licensing issues
+
+Change-Id: Iabd2f0343ca42a1956c1f7c6e471d8e141d29bc7&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/c1ba1f4b1d389b051c64e0bbc4c2217e50fd78a8</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/c1ba1f4b1d389b051c64e0bbc4c2217e50fd78a8"/>
+    <title>
+        Implements Kubevirt Prometheus Assurance exporter in kubevirt network…
+    </title>
+    <updated>2022-05-31T00:27:30Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/11833445?s=30&amp;v=4"/>
+    <author>
+      <name>mcpark84</name>
+      <uri>https://github.com/mcpark84</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Implements Kubevirt Prometheus Assurance exporter in kubevirt networking app.
+
+Change-Id: Ief89fe71f24c2999ae02d94b4f0f82b3822ae19f&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/06f8f46b556a611921336faacc219e4202109c38</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/06f8f46b556a611921336faacc219e4202109c38"/>
+    <title>
+        Extract web and codec into a separated web pkg in kubevirt-net app
+    </title>
+    <updated>2022-05-30T09:56:23Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/984856?s=30&amp;v=4"/>
+    <author>
+      <name>gunine</name>
+      <uri>https://github.com/gunine</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Extract web and codec into a separated web pkg in kubevirt-net app
+
+Change-Id: If15fe4391009a09a79e60965d90fac26d5bad7fe&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/e71983651658a8296ee6a01072ad896b9317a4a7</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/e71983651658a8296ee6a01072ad896b9317a4a7"/>
+    <title>
+        [SDFAB-1177] Separate ingress and egress UpfCounter
+    </title>
+    <updated>2022-05-18T14:20:30Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/9449199?s=30&amp;v=4"/>
+    <author>
+      <name>daniele-moro</name>
+      <uri>https://github.com/daniele-moro</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;[SDFAB-1177] Separate ingress and egress UpfCounter
+
+Change-Id: I957754bc3f12d2e8f6d9d5748bb0b8c2b01a924c
+(cherry picked from commit db0e125ac2515dbb711efdeebc3948b28e9e392b)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/2ba66e251f3134884e5e1a7737a1fe3b40605b66</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/2ba66e251f3134884e5e1a7737a1fe3b40605b66"/>
+    <title>
+        Supports Mm5 Interface in  KubevirtNode app.
+    </title>
+    <updated>2022-05-09T00:15:59Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/11833445?s=30&amp;v=4"/>
+    <author>
+      <name>mcpark84</name>
+      <uri>https://github.com/mcpark84</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Supports Mm5 Interface in  KubevirtNode app.
+  - Adds datacenter and cluster id parameter to KubevirtApiConfig
+  - Implements related REST API web resource
+
+Change-Id: Ib1b6cbc1dbbe11def4d97d78c2e74b5eeec560dc&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/84ece9ad9edd9e856834de3e1312f81b433e952c</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/84ece9ad9edd9e856834de3e1312f81b433e952c"/>
+    <title>
+        Fix a typo
+    </title>
+    <updated>2022-05-06T19:19:58Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/10082144?s=30&amp;v=4"/>
+    <author>
+      <name>ray-milkey</name>
+      <uri>https://github.com/ray-milkey</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Fix a typo
+
+Change-Id: Ic6c5ffd2984a7667d49b4b14f0162ed65eb5e1eb&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/2c8a590b065101f0c57b6e181da2b370229b68bb</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/2c8a590b065101f0c57b6e181da2b370229b68bb"/>
+    <title>
+        Fix to the NetworkConfigLinksProvider name to allow contextual use wi…
+    </title>
+    <updated>2022-05-06T15:02:42Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/59922795?s=30&amp;v=4"/>
+    <author>
+      <name>alessiocnit</name>
+      <uri>https://github.com/alessiocnit</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Fix to the NetworkConfigLinksProvider name to allow contextual use with LLDP provider. Needed for multi-layer deployments.
+
+Change-Id: I95b2b78eb54f343f97e609f48b012149e5173875&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/ce626383ef3752bf70308f74fba77a20ee24e073</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/ce626383ef3752bf70308f74fba77a20ee24e073"/>
+    <title>
+        Document describing ONOS release builds
+    </title>
+    <updated>2022-05-05T19:01:01Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/10082144?s=30&amp;v=4"/>
+    <author>
+      <name>ray-milkey</name>
+      <uri>https://github.com/ray-milkey</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Document describing ONOS release builds
+
+Change-Id: Ia47f52a5da9b06a7932f976007cba1a6eeaceeb4&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/3971df8106eba16bbd1ab87f6875527276cab926</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/3971df8106eba16bbd1ab87f6875527276cab926"/>
+    <title>
+        [ONOS-8157] Adding port disable during periodic checkeker for device …
+    </title>
+    <updated>2022-05-02T07:24:21Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/10130958?s=30&amp;v=4"/>
+    <author>
+      <name>Andrea-Campanella</name>
+      <uri>https://github.com/Andrea-Campanella</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;[ONOS-8157] Adding port disable during periodic checkeker for device disconnections.
+
+Change-Id: Ie44f2c485446e29ef4c39198e8bfe8461bd13c93
+(cherry picked from commit 9f820659064984ca898ffd40083a1a4944097897)&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/c7dece9f1c422b6ac16f29c19b1f62cd190335b0</id>
+    <link type="text/html" rel="alternate" href="https://github.com/opennetworkinglab/onos/commit/c7dece9f1c422b6ac16f29c19b1f62cd190335b0"/>
+    <title>
+        Sends GARP packet to switch when the router is changed to other LEG n…
+    </title>
+    <updated>2022-04-12T14:29:40Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/11833445?s=30&amp;v=4"/>
+    <author>
+      <name>mcpark84</name>
+      <uri>https://github.com/mcpark84</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Sends GARP packet to switch when the router is changed to other LEG nodes.
+
+Change-Id: I2765e1b3f805a66f45a624ec82cc45d776321411&lt;/pre&gt;
+    </content>
+  </entry>
+</feed>

@@ -1,0 +1,13 @@
+caso,n_x,n_y,delta_X7,delta_R4,delta_ref_mwu,abs_diff_X7_vs_R4,abs_diff_R4_vs_ref,mag_X7,mag_R4,match
+frontera_delta=0.146,500,500,0.146,0.146,0.146,0.0,0.0,insignificante,insignificante,True
+frontera_delta=0.294,500,500,0.294,0.294,0.294,0.0,0.0,pequeño,pequeño,True
+frontera_delta=0.474,500,500,0.474,0.474,0.474,0.0,0.0,grande,grande,True
+todo_x_menor_que_y,3,3,-1.0,-1.0,-1.0,0.0,0.0,grande,grande,True
+todo_x_igual_y,50,30,0.0,0.0,0.0,0.0,0.0,insignificante,insignificante,True
+normal_seed20261210,30,30,0.29333333333333333,0.29333333333333333,0.29333333333333333,0.0,0.0,pequeño,pequeño,True
+normal_seed20261211,100,100,0.3168,0.3168,0.3168,0.0,0.0,pequeño,pequeño,True
+normal_seed20261212,500,500,-0.045712,-0.045712,-0.045712,0.0,0.0,insignificante,insignificante,True
+normal_seed20261213,30,500,0.8196,0.8196,0.8196,0.0,0.0,grande,grande,True
+normal_seed20261214,25,25,-0.3216,-0.3216,-0.3216,0.0,0.0,pequeño,pequeño,True
+empates_redondeo,200,300,-0.17786666666666667,-0.17786666666666667,-0.17786666666666667,0.0,0.0,pequeño,pequeño,True
+misma_muestra,120,120,0.0,0.0,0.0,0.0,0.0,insignificante,insignificante,True

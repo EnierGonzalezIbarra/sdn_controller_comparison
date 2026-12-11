@@ -1,0 +1,78 @@
+{
+  "ciclo": "v1.1 (correcciones tras revision R1-on-X1-v1, APROBADO CON CAMBIOS)",
+  "fecha_utc": "2026-12-10",
+  "metodo": "Re-descarga de cada registro en https://api.crossref.org/works/<DOI> (HTTP 200) y cotejo de autores contra references.bib",
+  "registros_re_descargados": [
+    {
+      "doi": "10.1109/padsw.2014.7097868",
+      "evidencia": "evidence/sources/crossref_10.1109_padsw.2014.7097868.v1.1.json",
+      "autores_crossref": [
+        "Khattak, Zuhran Khan",
+        "Awais, Muhammad",
+        "Iqbal, Adnan"
+      ],
+      "correccion": "F-1: 3.er autor corregido de «Iqbal, Muhammad» a «Iqbal, Adnan»"
+    },
+    {
+      "doi": "10.1016/j.micpro.2022.104715",
+      "evidencia": "evidence/sources/crossref_10_1016_j_micpro_2022_104715.v1.1.json",
+      "autores_crossref": [
+        "Singh, Avtar",
+        "Kaur, Navjot",
+        "Kaur, Harpreet"
+      ],
+      "correccion": "F-2: añadida la 3.a autora «Kaur, Harpreet»"
+    },
+    {
+      "doi": "10.1364/ofc.2022.m3z.15",
+      "evidencia": "evidence/sources/crossref_10_1364_ofc_2022_m3z_15.v1.1.json",
+      "autores_crossref": 20,
+      "correccion": "F-3: completados los 20 autores (antes solo Gifre y Natalino)"
+    },
+    {
+      "doi": "10.1109/JPROC.2014.2371999",
+      "evidencia": "evidence/sources/crossref_10_1109_JPROC_2014_2371999.v1.1.json",
+      "autores_crossref": [
+        "Kreutz, Diego",
+        "Ramos, Fernando M. V.",
+        "Esteves Verissimo, Paulo",
+        "Esteve Rothenberg, Christian",
+        "Azodolmolky, Siamak",
+        "Uhlig, Steve"
+      ],
+      "correccion": "F-4: apellidos normalizados (Esteves Verissimo; Esteve Rothenberg)"
+    },
+    {
+      "doi": "10.54361/ajmas.269112",
+      "evidencia": "evidence/sources/crossref_10_54361_ajmas_269112.v1.1.json",
+      "autores_crossref": [
+        {
+          "family": "Nuredin Ahmed",
+          "given": null
+        }
+      ],
+      "correccion": "F-4: forma de familia del registro «Nuredin Ahmed» (dado vacío); citada como {Nuredin Ahmed}"
+    },
+    {
+      "doi": "10.1109/netwks.2016.7751150",
+      "evidencia": "evidence/sources/crossref_10_1109_netwks_2016_7751150.v1.1.json",
+      "autores_crossref": [
+        "Arbettu, Ramachandra Kamath",
+        "Khondoker, Rahamatullah",
+        "Bayarou, Kpatcha",
+        "Weber, Frank"
+      ],
+      "correccion": "F-4: apellido normalizado «Arbettu, Ramachandra Kamath» (antes «Kamath Arbettu, Ramachandra»)"
+    },
+    {
+      "doi": "10.1109/netsoft.2018.8460099",
+      "evidencia": "evidence/sources/crossref_10_1109_netsoft_2018_8460099.v1.1.json",
+      "autores_crossref": [
+        "Vilchez, Jose Manuel Sanchez",
+        "Sarmiento, David Espinel"
+      ],
+      "correccion": "F-4: orden de apellidos compuestos normalizado según el registro"
+    }
+  ],
+  "F-5": "zhu2021: se mantiene la nota del año (issued 2020-12-06 en línea, published-print 2021-11-30) y la consistencia con related_work_matrix.csv (S07, venue «ACM Computing Surveys 53(6)»); sin cambio de contenido"
+}

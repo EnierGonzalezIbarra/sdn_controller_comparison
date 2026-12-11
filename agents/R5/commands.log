@@ -1,0 +1,43 @@
+# commands.log — agente revisor R5 · Todos los comandos en UTC (2026-12-10/11)
+# Formato: [fecha UTC] cwd$ comando   (resultado)
+
+## Lectura del encargo y de la entrega X8 (solo lectura)
+[2026-12-10T23:20Z] Read tasks/X8.md, shared/plan_v1.md, shared/plan_v2.md, shared/decisions.md
+[2026-12-10T23:22Z] Read agents/X8/{report.md, security_notes.md, STATUS.json, inputs.json, claims.csv, manifest.json, checklist_H.csv, cve_history.csv, references.bib, commands.log}
+
+## Verificación de hashes del manifest de X8
+[2026-12-10T23:25Z] python3 (inline) recalc sha256 de los 61 archivos del manifest de X8
+  -> OK=61 MISMATCH=0 MISSING=0 (repetido luego con scripts/verify_x8_manifest.py -> evidence/logs/manifest_recheck.log)
+
+## Selección de muestra CVE con semilla fija
+[2026-12-10T23:27Z] python3 - <<EOF (random.seed(20261210); sample de cve_history.csv)
+  -> 12 included=true (incl. 4-5 del caso «Faucet SDN Ryu 4.34») + 5 included=false
+  -> registro: evidence/logs/sample_selection.txt
+
+## Re-descarga de 15 CVEs desde NVD API 2.0 (?cveId=...) y comparación
+[2026-12-10T23:30Z] curl -sS -m 60 -o evidence/nvd/CVE-*.json "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-..." ×15 (todas http=200)
+[2026-12-11T00:05Z] python3 -I scripts/recheck_nvd.py
+  -> 15 CVEs re-verificados; 0 discrepancias (fecha, estado, severidad, descripción)
+  -> evidence/logs/nvd_cve_recheck.log + data/processed/nvd_recheck_summary.csv
+
+## Re-ejecución de una consulta keywordSearch registrada por X8
+[2026-12-10T23:52Z] curl -sS -m 60 -o evidence/nvd/reeval_ryu.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=ryu"   (http=200, 38795 B)
+[2026-12-10T23:52Z] python3 -c "comparar totalResults e IDs vs agents/X8/evidence/nvd/ryu.json"
+  -> totalResults R5=15 (ts 2026-12-10T23:59:51Z) vs X8=15 (ts 2026-12-10T23:34:53Z); mismos 15 IDs; mismo tamaño
+
+## Re-apertura de URLs documentales citadas en security_notes.md §2
+[2026-12-10T23:55Z] curl -sS -m 60 -o evidence/sources/{ryu_tls,odl_ofp_operation,odl_aaa_userguide,faucet_configuration,tfs_nbis}.html -o evidence/sources/onos_Controller.java ... (6 URLs, todas http=200)
+[2026-12-10T23:57Z] sha256 comparativo R5 vs copias de X8 -> 6/6 idénticas; greps de frases clave -> evidence/logs/url_recheck.txt
+
+## Spot-check de checklist_H.csv sobre las copias locales de X8
+[2026-12-10T23:58Z] python3 greps: faucet_monitoring (PROMETHEUS/9302), osken_releasenotes («removed completely»), odl_upgrade_process (Chromium/Vanadium), tfs_deployment (prometheus/TFS_GRAFANA_PASSWORD), onos_tree.json (11 rutas prometheus), onos_readme.md (REST/CLI/rocks)
+[2026-12-10T23:59Z] python3: 30/30 celdas de checklist_H.csv con valor y evidencia; claims.csv: 0 evidencias rotas
+
+## Validador y regeneración en copia limpia
+[2026-12-11T00:00Z] python3 -I /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py agents/X8 -> OK (evidence/logs/validator_X8_output.txt)
+[2026-12-11T00:00-00:01Z] /tmp/r5_clean: python3 -I scripts/build_cve_history.py && python3 -I scripts/plot_cves.py
+  -> CSV byte-idénticos; PNG idéntico; SVG difiere solo en dc:date/clip-id -> evidence/logs/clean_rebuild.log
+
+## Emisión de archivos de control de R5
+[2026-12-11T00:10Z] python3 (inputs.json con hashes reales de lo revisado); manifest.json (hashes propios); STATUS.json; claims.csv; references.bib; reviews/R5-on-X8-v1.md
+[2026-12-11T00:11Z] python3 -I /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py agents/R5 -> OK (evidence/logs/validator_output.txt)

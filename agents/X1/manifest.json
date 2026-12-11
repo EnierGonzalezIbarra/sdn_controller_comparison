@@ -1,0 +1,430 @@
+{
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "f44cf46b3e6412d942669093fdec8190990c279cccaeb90a131e46a38681234c",
+      "bytes": 11557,
+      "description": "36 afirmaciones con evidencia y estado (incluye C-X1-036 del ciclo v1.1)"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "0dab6c8670397bac29d0fc0cf94e3afdf4ebcf942986b0671872df9df9fd7a1f",
+      "bytes": 5446,
+      "description": "Registro de comandos con fecha UTC y codigo de salida"
+    },
+    {
+      "path": "data/processed/added_verification.json",
+      "sha256": "09b005380db812f5a46f4e5c05362e92e7de643ba5a41ea7c49dbac543f1f296",
+      "bytes": 7200,
+      "description": "Datos procesados de verificacion/busqueda/figura"
+    },
+    {
+      "path": "data/processed/corrections_v1.1.json",
+      "sha256": "d71fc838485620fa2d553b72396d6741f21b72e885a91007cd38140d3baa4589",
+      "bytes": 3026,
+      "description": "Datos procesados de verificacion/busqueda/figura"
+    },
+    {
+      "path": "data/processed/figure_data.json",
+      "sha256": "e33fefc0dda0eed2e0664244e1dbc30e586e7d7dfcb660b0d00e7bda0064bf5a",
+      "bytes": 3649,
+      "description": "Datos procesados de verificacion/busqueda/figura"
+    },
+    {
+      "path": "data/processed/search_candidates.json",
+      "sha256": "f183ab11b03ece5cd438ea665d4743c86e176b1ff14de06fc60db70244e995b9",
+      "bytes": 37771,
+      "description": "Datos procesados de verificacion/busqueda/figura"
+    },
+    {
+      "path": "data/processed/seed_verification.json",
+      "sha256": "4bbe84b082f73e20ffccd2ea099a459c3ae1b250c5e459e670a30ec5b43473af",
+      "bytes": 6927,
+      "description": "Datos procesados de verificacion/busqueda/figura"
+    },
+    {
+      "path": "evidence/logs/validator_output.txt",
+      "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+      "bytes": 3,
+      "description": "Salida del validador de directorio"
+    },
+    {
+      "path": "evidence/sources/arxiv_abs_2609.35585.html",
+      "sha256": "c3cc2f11b06b2c86b7f9d93f59d6997785e252ef2d4fd8887644677b69f146b5",
+      "bytes": 42039,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_api_1902.04491.xml",
+      "sha256": "25cb175a55ccc60457c730d1c00212769d4c333139bf93cd6418e07394f98f23",
+      "bytes": 3166,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_api_2104.00296.xml",
+      "sha256": "8dd64db5879ed535eb1028f41e7efea1cc4147cee6d028c485142f3e4c5f5cec",
+      "bytes": 2818,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_api_2609.35585.xml",
+      "sha256": "0debbcfc5c938577577fa9e83e719fcb65ec9e1ba3f1881964f66d18d7846e16",
+      "bytes": 3195,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_html_1902.04491.html",
+      "sha256": "0bd0ba669d395fd5e3d5d7d7d8cda1a930ddee95a66391710e18ae87d0427611",
+      "bytes": 512703,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_html_2609.35585.html",
+      "sha256": "be703024194745fac3247508d5c699f2ab06c42019dfdcbe4e093d722b1530f7",
+      "bytes": 244716,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_search_Q10.xml",
+      "sha256": "6f8e3a92b413ec30722f0d700fb813afa3f415b3a563a71ced2edc6c27bc2142",
+      "bytes": 2842,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_search_Q12.xml",
+      "sha256": "fd004edd62c1c96f4a8b618981ef6756d67128a6c27cd1c3a3bb7342d7ddb20c",
+      "bytes": 26307,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_search_Q14.xml",
+      "sha256": "14d0438552542223e2df8f2db8e7c06de5aa80c4f7ec771c7fd156153124693a",
+      "bytes": 704,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_search_Q16.xml",
+      "sha256": "921846d788bb279fda272d53eb9d48c400f0739f12dca4652f0340414530b6cb",
+      "bytes": 774,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_search_Q5.xml",
+      "sha256": "9960f63227a093ab572779083e90f7d948f3c93026527922037087f1fd24cc1c",
+      "bytes": 732,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/arxiv_search_Q6.xml",
+      "sha256": "b0f58b8a0a23df874247c4d4359ddcae0855760c9186dc4f1b0decd64dfbacf5",
+      "bytes": 3592,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1007_978-981-96-6938-7_5.json",
+      "sha256": "fb57718f6f304139d542d607b7307ee7a45c6c2892637ba80d504d8433c66e3e",
+      "bytes": 9006,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1016_j.micpro.2022.104715.json",
+      "sha256": "6200b80dd69139abfdb8076cee5d631eaf7d925246c4b251700c93b10017de2d",
+      "bytes": 14195,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1109_JPROC.2014.2371999.json",
+      "sha256": "1933c0776e3680da72f1d13cb7d2327e710929ef4dc6c7b7062da1e4d08aac00",
+      "bytes": 63968,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1109_netsoft48620.2020.9165377.json",
+      "sha256": "65aee27a73cbd1de994a1855e1087018d832ab4a87272b2f827099cfeab1894d",
+      "bytes": 3447,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1109_padsw.2014.7097868.json",
+      "sha256": "6a9031c7c451fb565f3f8d01b067a7db22f05d35f0906024a9999ee4072000df",
+      "bytes": 4249,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1109_padsw.2014.7097868.v1.1.json",
+      "sha256": "6a9031c7c451fb565f3f8d01b067a7db22f05d35f0906024a9999ee4072000df",
+      "bytes": 4249,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_1297027.1297033.json",
+      "sha256": "088e5983578d7ae0174c347bf7c7199acb7ad4f384973001786c115cfb14133a",
+      "bytes": 5912,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_1868447.1868466.json",
+      "sha256": "21b9cc42169de2cf26b15f3b5ed5c90c93fa931cd075c2387d034a0238554357",
+      "bytes": 7398,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_2620728.2620744.json",
+      "sha256": "85e82e9f8f50216002410a1197ecba58708f8368d3bd3896ef08aead7b617424",
+      "bytes": 7649,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_2807591.2807644.json",
+      "sha256": "0945a6e47d8772f35efb91db9481d038140944d8b1cb43e60d06e976f251124d",
+      "bytes": 9907,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_3009828.json",
+      "sha256": "0ef2273fcceecfa8591a9c472f7ccd45b0899bf462240ca5f05056e9ca4c423b",
+      "bytes": 5337,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_3012426.3015763.json",
+      "sha256": "7da0f90a79dd260ddba7bd448797b1f642eedd5d6572aca7b786020ec6bf6b8c",
+      "bytes": 5862,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1145_3421764.json",
+      "sha256": "74397053445149707d6bc84d909d03c6e2d2ce1d84d891830558af2e5b7b5ebf",
+      "bytes": 68491,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.1186_s43067-026-00343-z.json",
+      "sha256": "0248cd22d7491748b05c6b93ae31c870eb5d3441a52e8b792fd830b52ad82024",
+      "bytes": 9768,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.17487_rfc7047.json",
+      "sha256": "022c6d3f4ad436016f366321e383913a48df5273983d7dcb4e1e6238d2526e60",
+      "bytes": 1351,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.2139_ssrn.5271868.json",
+      "sha256": "913b9c313d6fe5a9dcd4325eb5b0b33a14ccb58634bc6b14e1ef7e75b778c8e5",
+      "bytes": 3069,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.3390_electronics11172715.json",
+      "sha256": "d2f71e1e25c46b751337acb7bf6f6a4341f42a49dc12bb994f367e0bad4855a8",
+      "bytes": 25198,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10.54361_ajmas.269112.json",
+      "sha256": "bbd88896236bbfb144e817bb8be5108645441843eb1833251a02ce04d4bc74b0",
+      "bytes": 2648,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_10_1016_j_micpro_2022_104715.v1.1.json",
+      "sha256": "6200b80dd69139abfdb8076cee5d631eaf7d925246c4b251700c93b10017de2d",
+      "bytes": 14195,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_10_1109_JPROC_2014_2371999.v1.1.json",
+      "sha256": "1933c0776e3680da72f1d13cb7d2327e710929ef4dc6c7b7062da1e4d08aac00",
+      "bytes": 63968,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_10_1109_netsoft_2018_8460099.v1.1.json",
+      "sha256": "b77a65537d6ec481ebdbd9b59e913df12efee39886779d4fcd0585d4b832faf2",
+      "bytes": 3414,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_10_1109_netwks_2016_7751150.v1.1.json",
+      "sha256": "ad65a398ae6d2aad8dcfad2b34f761a33c34e2527cbf9fc616e5efcab8bdf730",
+      "bytes": 7402,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_10_1364_ofc_2022_m3z_15.v1.1.json",
+      "sha256": "7174f1a74fdb71415b708e6447658917303ade747e2bb2e55364b715f2de1d31",
+      "bytes": 4809,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_10_54361_ajmas_269112.v1.1.json",
+      "sha256": "bbd88896236bbfb144e817bb8be5108645441843eb1833251a02ce04d4bc74b0",
+      "bytes": 2648,
+      "description": "Registro Crossref re-descargado en el ciclo de correccion v1.1"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q1.json",
+      "sha256": "910ade99b31e3912eb6da4c7d5d4b5d9764614e68787a0c765d7becefad72650",
+      "bytes": 7906,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q11.json",
+      "sha256": "ce999179674e398f8d7ebf79e903e870c5187332705076daed4ccf7c9f039f1c",
+      "bytes": 11432,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q13.json",
+      "sha256": "af9ecca7592f3162cebf193578d21b356ca2521c45ce9a6606daeb86bbd09151",
+      "bytes": 6333,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q15.json",
+      "sha256": "883b988ffb73adde2ece96cdfe74a43d09468df9073b67e31750d5d66eea817d",
+      "bytes": 7927,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q2.json",
+      "sha256": "e7d2cdc7f5aebf9df3faf70f374ebdb7d6e7f591b040e1e70d6eda6812219883",
+      "bytes": 6069,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q3.json",
+      "sha256": "eb5c3a5fced619a5c1edf13889a98e24c3fa74838916b1f92c2ea02170ae860a",
+      "bytes": 5058,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q4.json",
+      "sha256": "e914e579451b051cd5fd7681242e16d5d49e3809a2d73aa11f79c641268485d1",
+      "bytes": 5695,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q8.json",
+      "sha256": "211261fb3523b282a04a32d4699effe1839a42e27aade6af09bfb193b4e3a9ff",
+      "bytes": 3950,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/crossref_search_Q9.json",
+      "sha256": "b97c3288bd862df8d758baca357f5c206b8980d02a02e4836cd9281ce9a2b7a4",
+      "bytes": 6633,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/rfc8456.txt",
+      "sha256": "362024d78e53abeafa24bba9651aecdad93edc98e9fa8de2b428abd8fbff9306",
+      "bytes": 125850,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "evidence/sources/usenix_nsdi15_pfaff.html",
+      "sha256": "5d3a2d0cba53f23ef4a21e1ec291a01fde6fb86b9a0613770e43c8d863dfbc35",
+      "bytes": 66704,
+      "description": "Fuente cruda verificada (Crossref/arXiv/RFC/USENIX)"
+    },
+    {
+      "path": "figures/studies_by_year.png",
+      "sha256": "c7e98ac28ade111e29650327c211a6be00d19eb1f8b82058d399a29e1b4a9307",
+      "bytes": 164364,
+      "description": "Figura estudios por ano y controladores cubiertos"
+    },
+    {
+      "path": "figures/studies_by_year.svg",
+      "sha256": "eaa848266000a90946004445b3723a2111d8d1544b8fca9af417a57870394a74",
+      "bytes": 89314,
+      "description": "Figura estudios por ano y controladores cubiertos"
+    },
+    {
+      "path": "gap_statement.md",
+      "sha256": "7917414abdd53c708f2413408ab83174185750da3af7ca1ec84f1ceeb4fc85d0",
+      "bytes": 4640,
+      "description": "Declaracion de brecha (seis controladores no cubiertos por ningun estudio)"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "5d141d0a5ffa8ea892c7cc27be77339fe0f32b66dde238c9502a4df639d443bc",
+      "bytes": 372,
+      "description": "Archivos externos usados con sha256"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "f781fd2859e268f4c189470c30605e27aa2a1c7e77c8a2b81bc89a7b3a67bd49",
+      "bytes": 16647,
+      "description": "25 entradas BibTeX verificadas, metadatos corregidos en v1.1 (F-1..F-4)"
+    },
+    {
+      "path": "related_work_matrix.csv",
+      "sha256": "e53567d48714730753aed7f5e8359345b83672e65660c4db60463207597a1450",
+      "bytes": 8997,
+      "description": "Matriz de 24 estudios relacionados"
+    },
+    {
+      "path": "report.md",
+      "sha256": "acd82d2e2bb16ba576b9a79e7da5e73b1f3feeafed5535c9347e3ba3ce3c53b1",
+      "bytes": 12446,
+      "description": "Informe final del agente X1 v1.1 (plantilla de 10 secciones, con nota de correcciones R1)"
+    },
+    {
+      "path": "runlog.sh",
+      "sha256": "a77f6421eeafff52ec671044d6eddcb70f125b73b775c62a36a7b903f6932a97",
+      "bytes": 387,
+      "description": "Envoltorio que registra comandos en commands.log"
+    },
+    {
+      "path": "scripts/gap_queries.py",
+      "sha256": "b3a27d005e217ee6a770e4fc8411cd4bf674e4473a36166a300ab33ab5cc6c90",
+      "bytes": 2264,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "scripts/plot_studies_by_year.py",
+      "sha256": "8aa605c17292f51a419525709f75461863bd93da3015da4dc521201838ab2ae7",
+      "bytes": 5027,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "sha256": "8c75a8ad08fe46903d7c9e15e4a525e15bbb81dc140763b32b27c6323ea1b6d8",
+      "bytes": 31,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "scripts/retry_failed.py",
+      "sha256": "66398a9ba4a3cb89efe32160e64b6339afb069422356044064d769074da1b102",
+      "bytes": 2556,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "scripts/search_refs.py",
+      "sha256": "85c608f49821dbab54ec2d3cc03b0b4db4abbd8455e4bf071fc0f39002253d56",
+      "bytes": 6375,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "scripts/verify_added.py",
+      "sha256": "4e7d2fd6675ea46a26305e82e0499c5b1f6c99b9c676a0ef6ac7b4067889b0c4",
+      "bytes": 4212,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "scripts/verify_seeds.py",
+      "sha256": "0e44031435d1d35ac7bb72af0599745ff09370d822fe44c0d31cc06e6d205b05",
+      "bytes": 7142,
+      "description": "Script Python reproducible del agente"
+    },
+    {
+      "path": "search_log.csv",
+      "sha256": "ce7753ca5a83d2219dfdc1f90ff4f9047211f3eb4c5a44420bfb741916faffbb",
+      "bytes": 4249,
+      "description": "16 consultas reproducibles (Q1-Q16) con fecha y fuente"
+    }
+  ]
+}

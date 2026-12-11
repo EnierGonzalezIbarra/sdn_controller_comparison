@@ -1,0 +1,318 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Setup TLS Connection &mdash; Ryu 4.34 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+        <script type="text/javascript" src="_static/jquery.js"></script>
+        <script type="text/javascript" src="_static/underscore.js"></script>
+        <script type="text/javascript" src="_static/doctools.js"></script>
+        <script type="text/javascript" src="_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Topology Viewer" href="gui.html" />
+    <link rel="prev" title="Configuration" href="configuration.html" /> 
+
+<!-- RTD Extra Head -->
+
+
+
+<script type="application/json" id="READTHEDOCS_DATA">{"ad_free": false, "api_host": "https://readthedocs.org", "build_date": "2022-06-09T23:10:36Z", "builder": "sphinx", "canonical_url": null, "commit": "d6cda4f4", "docroot": "/doc/source/", "features": {"docsearch_disabled": false}, "global_analytics_code": "UA-17997319-1", "language": "en", "page": "tls", "programming_language": "words", "project": "ryu", "proxied_api_host": "/_", "source_suffix": ".rst", "subprojects": {}, "theme": "sphinx_rtd_theme", "user_analytics_code": "", "version": "latest"}</script>
+
+<!--
+Using this variable directly instead of using `JSON.parse` is deprecated.
+The READTHEDOCS_DATA global variable will be removed in the future.
+-->
+<script type="text/javascript">
+READTHEDOCS_DATA = JSON.parse(document.getElementById('READTHEDOCS_DATA').innerHTML);
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="ryu" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/tls.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="index.html" class="icon icon-home"> Ryu
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developing.html">Writing Your Ryu Application</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="configuration.html">Configuration</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Setup TLS Connection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-a-public-key-infrastructure">Configuring a Public Key Infrastructure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#testing-tls-connection">Testing TLS Connection</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="gui.html">Topology Viewer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tests.html">Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="snort_integrate.html">Snort Intergration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="app.html">Built-in Ryu applications</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ryu</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="configuration.html">Configuration</a> &raquo;</li>
+        
+      <li>Setup TLS Connection</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/faucetsdn/ryu/blob/master/doc/source/tls.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="setup-tls-connection">
+<h1>Setup TLS Connection<a class="headerlink" href="#setup-tls-connection" title="Permalink to this headline">¶</a></h1>
+<p>If you want to use secure channel to connect OpenFlow switches, you
+need to use TLS connection. This document describes how to setup Ryu
+to connect to the Open vSwitch over TLS.</p>
+<div class="section" id="configuring-a-public-key-infrastructure">
+<h2>Configuring a Public Key Infrastructure<a class="headerlink" href="#configuring-a-public-key-infrastructure" title="Permalink to this headline">¶</a></h2>
+<p>If you don't have a PKI, the ovs-pki script included with Open vSwitch
+can help you. This section is based on the INSTALL.SSL in the Open
+vSwitch source code.</p>
+<p>NOTE: How to install Open vSwitch isn't described in this
+document. Please refer to the Open vSwitch documents.</p>
+<p>Create a PKI by using ovs-pki script:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">ovs</span><span class="o">-</span><span class="n">pki</span> <span class="n">init</span>
+<span class="p">(</span><span class="n">Default</span> <span class="n">directory</span> <span class="ow">is</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">openvswitch</span><span class="o">/</span><span class="n">pki</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The pki directory consists of controllerca and switchca
+subdirectories. Each directory contains CA files.</p>
+<p>Create a controller private key and certificate:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">ovs</span><span class="o">-</span><span class="n">pki</span> <span class="n">req</span><span class="o">+</span><span class="n">sign</span> <span class="n">ctl</span> <span class="n">controller</span>
+</pre></div>
+</div>
+<p>ctl-privkey.pem and ctl-cert.pem are generated in the current
+directory.</p>
+<p>Create a switch private key and certificate:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">ovs</span><span class="o">-</span><span class="n">pki</span> <span class="n">req</span><span class="o">+</span><span class="n">sign</span> <span class="n">sc</span> <span class="n">switch</span>
+</pre></div>
+</div>
+<p>sc-privkey.pem and sc-cert.pem are generated in the current directory.</p>
+</div>
+<div class="section" id="testing-tls-connection">
+<h2>Testing TLS Connection<a class="headerlink" href="#testing-tls-connection" title="Permalink to this headline">¶</a></h2>
+<p>Configuring ovs-vswitchd to use CA files using the ovs-vsctl &quot;set-ssl&quot;
+command, e.g.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">ovs</span><span class="o">-</span><span class="n">vsctl</span> <span class="nb">set</span><span class="o">-</span><span class="n">ssl</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">openvswitch</span><span class="o">/</span><span class="n">sc</span><span class="o">-</span><span class="n">privkey</span><span class="o">.</span><span class="n">pem</span> \
+  <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">openvswitch</span><span class="o">/</span><span class="n">sc</span><span class="o">-</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span> \
+  <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">openvswitch</span><span class="o">/</span><span class="n">pki</span><span class="o">/</span><span class="n">controllerca</span><span class="o">/</span><span class="n">cacert</span><span class="o">.</span><span class="n">pem</span>
+<span class="o">%</span> <span class="n">ovs</span><span class="o">-</span><span class="n">vsctl</span> <span class="n">add</span><span class="o">-</span><span class="n">br</span> <span class="n">br0</span>
+<span class="o">%</span> <span class="n">ovs</span><span class="o">-</span><span class="n">vsctl</span> <span class="nb">set</span><span class="o">-</span><span class="n">controller</span> <span class="n">br0</span> <span class="n">ssl</span><span class="p">:</span><span class="mf">127.0.0.1</span><span class="p">:</span><span class="mi">6633</span>
+</pre></div>
+</div>
+<p>Substitute the correct file names, if they differ from the ones used
+above. You should use absolute file names.</p>
+<p>Run Ryu with CA files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">ryu</span><span class="o">-</span><span class="n">manager</span> <span class="o">--</span><span class="n">ctl</span><span class="o">-</span><span class="n">privkey</span> <span class="n">ctl</span><span class="o">-</span><span class="n">privkey</span><span class="o">.</span><span class="n">pem</span> \
+              <span class="o">--</span><span class="n">ctl</span><span class="o">-</span><span class="n">cert</span> <span class="n">ctl</span><span class="o">-</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span> \
+              <span class="o">--</span><span class="n">ca</span><span class="o">-</span><span class="n">certs</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">openvswitch</span><span class="o">/</span><span class="n">pki</span><span class="o">/</span><span class="n">switchca</span><span class="o">/</span><span class="n">cacert</span><span class="o">.</span><span class="n">pem</span> \
+              <span class="o">--</span><span class="n">verbose</span>
+</pre></div>
+</div>
+<p>You can see something like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">loading</span> <span class="n">app</span> <span class="n">ryu</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">ofp_handler</span>
+<span class="n">instantiating</span> <span class="n">app</span> <span class="n">ryu</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">ofp_handler</span>
+<span class="n">BRICK</span> <span class="n">ofp_event</span>
+  <span class="n">CONSUMES</span> <span class="n">EventOFPSwitchFeatures</span>
+  <span class="n">CONSUMES</span> <span class="n">EventOFPErrorMsg</span>
+  <span class="n">CONSUMES</span> <span class="n">EventOFPHello</span>
+  <span class="n">CONSUMES</span> <span class="n">EventOFPEchoRequest</span>
+<span class="n">connected</span> <span class="n">socket</span><span class="p">:</span><span class="o">&lt;</span><span class="n">SSLSocket</span> <span class="n">fileno</span><span class="o">=</span><span class="mi">4</span> <span class="n">sock</span><span class="o">=</span><span class="mf">127.0.0.1</span><span class="p">:</span><span class="mi">6633</span> <span class="n">peer</span><span class="o">=</span><span class="mf">127.0.0.1</span><span class="p">:</span><span class="mi">61302</span><span class="o">&gt;</span> <span class="n">a</span>
+<span class="n">ddress</span><span class="p">:(</span><span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span> <span class="mi">61302</span><span class="p">)</span>
+<span class="n">hello</span> <span class="n">ev</span> <span class="o">&lt;</span><span class="n">ryu</span><span class="o">.</span><span class="n">controller</span><span class="o">.</span><span class="n">ofp_event</span><span class="o">.</span><span class="n">EventOFPHello</span> <span class="nb">object</span> <span class="n">at</span> <span class="mh">0x1047806d0</span><span class="o">&gt;</span>
+<span class="n">move</span> <span class="n">onto</span> <span class="n">config</span> <span class="n">mode</span>
+<span class="n">switch</span> <span class="n">features</span> <span class="n">ev</span> <span class="n">version</span><span class="p">:</span> <span class="mh">0x1</span> <span class="n">msg_type</span> <span class="mh">0x6</span> <span class="n">xid</span> <span class="mh">0xb0bb34e5</span> <span class="n">port</span> <span class="n">OFPPhyPort</span><span class="p">(</span><span class="n">port</span>
+<span class="n">_no</span><span class="o">=</span><span class="mi">65534</span><span class="p">,</span> <span class="n">hw_addr</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\x16\xdc\xa2\xe2</span><span class="s1">}K&#39;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;br0</span><span class="se">\x00\x00\x00\x00\x00\x00\x00</span><span class="s1">\x</span>
+<span class="mi">00</span>\<span class="n">x00</span>\<span class="n">x00</span>\<span class="n">x00</span>\<span class="n">x00</span>\<span class="n">x00</span><span class="s1">&#39;, config=0, state=0, curr=0, advertised=0, supported=0, p</span>
+<span class="n">eer</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">move</span> <span class="n">onto</span> <span class="n">main</span> <span class="n">mode</span>
+</pre></div>
+</div>
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="gui.html" class="btn btn-neutral float-right" title="Topology Viewer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="configuration.html" class="btn btn-neutral float-left" title="Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2011-2014 Nippon Telegraph and Telephone Corporation
+      
+        <span class="commit">
+          Revision <code>d6cda4f4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+</html>

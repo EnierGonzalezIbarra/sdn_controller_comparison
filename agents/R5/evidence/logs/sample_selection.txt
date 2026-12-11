@@ -1,0 +1,21 @@
+total filas=100 incluidas=74 excluidas=26
+
+== MUESTRA INCLUIDAS (included=true) ==
+ryu,CVE-2024-34486,2024-05-05T03:15:07.120,7.5 (HIGH) [Secondary/cvssMetricV31, sou,Analyzed
+onos,CVE-2023-41591,2025-05-29T18:15:23.040,9.8 (CRITICAL) [Secondary/cvssMetricV31,,Analyzed
+opendaylight,CVE-2024-46943,2024-09-15T23:15:11.100,7.5 (HIGH) [Primary/cvssMetricV31, sourc,Modified
+opendaylight,CVE-2024-46942,2024-09-15T23:15:11.033,6.5 (MEDIUM) [Primary/cvssMetricV31, sou,Modified
+onos,CVE-2022-29608,2023-04-20T13:15:07.567,7.5 (HIGH) [Primary/cvssMetricV31, sourc,Modified
+onos,CVE-2019-11189,2020-02-20T22:15:11.350,7.5 (HIGH) [Primary/cvssMetricV31, sourc,Modified
+opendaylight,CVE-2018-1078,2018-03-16T20:29:00.383,9.8 (CRITICAL) [Primary/cvssMetricV30, s,Modified
+onos,CVE-2024-53423,2025-05-29T18:15:23.530,5.6 (MEDIUM) [Secondary/cvssMetricV31, s,Analyzed
+ryu,CVE-2024-28732,2024-04-08T14:15:07.600,7.5 (HIGH) [Secondary/cvssMetricV31, sou,Analyzed
+ryu,CVE-2024-34489,2024-05-05T03:15:07.250,7.5 (HIGH) [Secondary/cvssMetricV31, sou,Analyzed
+ryu,CVE-2024-34483,2024-05-05T02:15:06.613,7.5 (HIGH) [Secondary/cvssMetricV31, sou,Analyzed
+
+== MUESTRA EXCLUIDAS (included=false) ==
+faucet,CVE-2024-34487,F5: ídem, producto afectado ryu 4.34; fila incluida bajo pro
+faucet,CVE-2020-35139,F5: el producto afectado es el paquete ryu 4.34 ('Faucet SDN
+ryu,CVE-2026-92862,F1: app Android 'Ticket Ryutsu Center', homónimo fonético
+faucet,CVE-2024-34489,F5: ídem, producto afectado ryu 4.34; fila incluida bajo pro
+onos,CVE-2024-48809,F6: 'sdran-in-a-box' y 'onos-a1t' (ONF SD-RAN), código disti

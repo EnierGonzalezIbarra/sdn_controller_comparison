@@ -1,0 +1,15 @@
+# R5: re-apertura de URLs citadas en security_notes.md §2 (2026-12-10/11, UTC)
+# Comparación: sha256 de la copia fresca de R5 vs copia de X8 en agents/X8/evidence/sources/
+ryu_tls.html            https://ryu.readthedocs.io/en/latest/tls.html                          http=200 16964B  sha256_idéntica_a_X8=True  contiene: --ctl-privkey/--ctl-cert/--ca-certs, ovs-pki, ovs-vsctl set-ssl
+odl_ofp_operation.html  https://docs.opendaylight.org/projects/openflowplugin/en/latest/users/operation.html  http=200 118787B idéntica=True  contiene: «Configuring OpenFlow TLS», PKCS12, switch-connection-config, truststore
+odl_aaa_userguide.html  https://docs.opendaylight.org/projects/aaa/en/latest/user-guide.html    http=200 140775B idéntica=True  contiene: TokenAuthRealm, LDAP, Keystone, JWT, AAA Command Line Interface
+onos_Controller.java    https://raw.githubusercontent.com/opennetworkinglab/onos/master/.../Controller.java  http=200 25865B idéntica=True  contiene: TlsMode{DISABLED,ENABLED,STRICT}, tlsMode
+faucet_configuration.html https://docs.faucet.nz/en/latest/configuration.html                   http=200 103867B idéntica=True  menciones TLS solo en EAP Types 802.1X (MD5,PEAP,TLS,TTLS); sin TLS canal OpenFlow
+tfs_nbis.html           https://tfs.etsi.org/documentation/latest/supported_nbis/               http=200 45859B idéntica=True  contiene: gRPC, REST /tfs-api/; menciones auth/token en contexto NBI: 0
+# Comprobaciones cruzadas sobre copias locales de X8 (no re-descargadas, verificadas por grep):
+osken_releasenotes_2026_1.html: «removed completely» (CLI osken/osken-manager 4.0.0) = presente
+faucet_monitoring.html: PROMETHEUS + 9302 = presentes
+odl_upgrade_process.html: Chromium + Vanadium = presentes
+tfs_deployment.html: prometheus addon + TFS_GRAFANA_PASSWORD = presentes
+onos_tree.json: 11 rutas prometheus (incl. apps/openstacktelemetry PrometheusTelemetry*) 
+onos_readme.md: REST API / CLI / onos-rocks = presentes

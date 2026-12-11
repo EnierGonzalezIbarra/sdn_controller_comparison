@@ -1,0 +1,18 @@
+# Dockerfile.ryu — Ryu 4.34 (versions.lock.yaml, commit c776e4cb…)
+# El plan v1 declara el caso especial: PyPI declara compatibilidad hasta Python 3.7;
+# si no instala en el Python del sistema, usar Python compatible y reportarlo como
+# resultado de la dimensión J (NO como fallo del banco de pruebas).
+# El DIGEST definitivo se fija en RB-01 §7 tras `docker build` + `docker images --digests`.
+FROM python:3.9-slim@sha256:REEMPLAZAR_EN_RB01
+
+# pbr necesita el paquete instalado desde git para respetar el tag congelado v4.34
+ARG RYU_VERSION=4.34
+RUN pip install --no-cache-dir "ryu==${RYU_VERSION}"
+
+# Verificación del punto de congelación (falla si PyPI entrega otra cosa)
+RUN python -c "import ryu; assert ryu.__version__ == '${RYU_VERSION}', ryu.__version__"
+
+COPY ryu_app/ /apps/ryu_app/
+# Hub eventlet por defecto (RYU_HUB_TYPE); docker-compose ya lo exporta.
+EXPOSE 6653
+CMD ["ryu-manager", "--verbose", "/apps/ryu_app/simple_switch_13.py"]

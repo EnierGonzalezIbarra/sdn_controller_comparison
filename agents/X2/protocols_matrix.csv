@@ -1,0 +1,43 @@
+project,protocol,declared,detail,evidence_url,retrieved_utc
+ryu,OpenFlow,yes,"1.0, 1.2, 1.3, 1.4, 1.5 y extensiones Nicira (declara «supports fully 1.0, 1.2, 1.3, 1.4, 1.5 and Nicira Extensions»)",https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst,2026-12-10
+ryu,OVSDB,yes,"App rest_vtep «will invoke OVSDB request to the switches» (VTEP EVPN VXLAN)",https://ryu.readthedocs.io/en/latest/app/rest_vtep.html,2026-12-10
+ryu,NETCONF/YANG,yes,"README: «Netconf, OF-config» entre protocolos; NETCONF requiere paramiko (optional-requires)",https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst,2026-12-10
+ryu,gNMI,no,no declarado en README ni en la documentación consultada,https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst,2026-12-10
+ryu,P4Runtime,no,no declarado,https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst,2026-12-10
+ryu,BGP,yes,"BGP speaker (library + app); «BGP speaker (SSH console) requires paramiko»; app BGP en doc oficial",https://ryu.readthedocs.io/en/latest/app/bgp_application.html,2026-12-10
+ryu,NBI,REST+CLI,"ryu.app.ofctl_rest (API REST para flow control) documentada; CLI ryu-manager",https://ryu.readthedocs.io/en/latest/app.html,2026-12-10
+os-ken,OpenFlow,inherited,"Fork de Ryu para OpenStack Neutron (README); no enumera versiones en su propia doc; hereda OpenFlow 1.0-1.5 declarado por Ryu",https://raw.githubusercontent.com/openstack/os-ken/master/README.rst,2026-12-10
+os-ken,OVSDB,no,no declarado en README ni en el índice de docs de os-ken,https://raw.githubusercontent.com/openstack/os-ken/master/README.rst,2026-12-10
+os-ken,NETCONF/YANG,no,no declarado en README ni en el índice de docs de os-ken,https://raw.githubusercontent.com/openstack/os-ken/master/README.rst,2026-12-10
+os-ken,gNMI,no,no declarado,https://raw.githubusercontent.com/openstack/os-ken/master/README.rst,2026-12-10
+os-ken,P4Runtime,no,no declarado,https://raw.githubusercontent.com/openstack/os-ken/master/README.rst,2026-12-10
+os-ken,BGP,inherited,"No declarado en la doc propia de os-ken; hereda la librería BGPSpeaker de su base Ryu",https://docs.openstack.org/os-ken/latest/,2026-12-10
+os-ken,NBI,REST+CLI,"Hereda las API REST de apps Ryu (p. ej. ofctl_rest); la doc propia de os-ken no declara NBI",https://docs.openstack.org/os-ken/latest/,2026-12-10
+faucet,OpenFlow,yes,"«OpenFlow controller for multi table OpenFlow 1.3 switches» (OpenFlow v1.3 multi-table)",https://raw.githubusercontent.com/faucetsdn/faucet/main/README.rst,2026-12-10
+faucet,OVSDB,no,no declarado en README ni en la guía de configuración,https://docs.faucet.nz/en/latest/configuration.html,2026-12-10
+faucet,NETCONF/YANG,no,no declarado (el requirements usa un cliente ncclient de terceros para pruebas 802.1x, no como protocolo declarado),https://raw.githubusercontent.com/faucetsdn/faucet/main/requirements.txt,2026-12-10
+faucet,gNMI,no,no declarado,https://docs.faucet.nz/en/latest/configuration.html,2026-12-10
+faucet,P4Runtime,no,no declarado,https://docs.faucet.nz/en/latest/configuration.html,2026-12-10
+faucet,BGP,yes,"«IPv4 and IPv6 routing, static and via BGP»; sección Router BGP en la guía de configuración",https://raw.githubusercontent.com/faucetsdn/faucet/main/README.rst,2026-12-10
+faucet,NBI,YAML declarativa+Prometheus,"«Faucet is configured with a YAML-based configuration file, faucet.yaml»; monitorización vía Prometheus; las ACL usan la API RESTful de ryu",https://docs.faucet.nz/en/latest/configuration.html,2026-12-10
+onos,OpenFlow,yes,"README: «Pluggable southbound for support of OpenFlow, P4Runtime, and new or legacy protocols»; versiones no declaradas en README",https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,2026-12-10
+onos,OVSDB,unverified,"No declarado en README; se buscó en apps/protocols del repositorio — ver informe (búsqueda vía API GitHub)",https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,2026-12-10
+onos,NETCONF/YANG,unverified,"No declarado en README; se buscó en apps/protocols del repositorio — ver informe",https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,2026-12-10
+onos,gNMI,unverified,"No declarado en README; se buscó en apps/protocols del repositorio — ver informe",https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,2026-12-10
+onos,P4Runtime,yes,"README: «Pluggable southbound for support of OpenFlow, P4Runtime»; anuncio 2.7.0: «Completed the support for P4RT indirect meters»",https://opennetworking.org/news-and-events/blog/onos-v2-7-0-lts-release-adds-features-and-optimization-enhancements/,2026-12-10
+onos,BGP,yes,"README: «SDN-IP application to support interworking with traditional IP networks controlled by distributed routing protocols such as BGP»; anuncio 2.7.0: «BGP monitoring APIs»",https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,2026-12-10
+onos,NBI,REST+CLI,"README: «REST API for access to Northbound abstractions as well as CLI commands»; «CLI for debugging»",https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,2026-12-10
+opendaylight,OpenFlow,yes,"Proyecto OpenFlow Plugin con documentación propia (User/Developer Guides); versiones de OpenFlow no declaradas en el índice consultado",https://docs.opendaylight.org/projects/openflowplugin/en/latest/index.html,2026-12-10
+opendaylight,OVSDB,yes,"«OVSDB as a southbound plugin» — proyecto OVSDB con User/Developer Guide",https://docs.opendaylight.org/projects/ovsdb/en/latest/index.html,2026-12-10
+opendaylight,NETCONF/YANG,yes,"«NETCONF/RESTCONF Documentation» — proyecto NETCONF",https://docs.opendaylight.org/projects/netconf/en/latest/index.html,2026-12-10
+opendaylight,gNMI,yes,"Proyecto gNMI listado en las notas de versión de la plataforma Chromium 2026.03",https://docs.opendaylight.org/en/latest/release-notes/index.html,2026-12-10
+opendaylight,P4Runtime,no,no declarado en la lista de proyectos de las release notes consultadas,https://docs.opendaylight.org/en/latest/release-notes/index.html,2026-12-10
+opendaylight,BGP,yes,"Proyecto BGP-PCEP listado en las notas de versión de la plataforma Chromium 2026.03",https://docs.opendaylight.org/en/latest/release-notes/index.html,2026-12-10
+opendaylight,NBI,REST,"«If an application or tool is built on top of OpenDaylight's REST APIs...» (release notes); RESTCONF documentado bajo el proyecto NETCONF",https://docs.opendaylight.org/en/latest/release-notes/index.html,2026-12-10
+tfs,OpenFlow,no,"La página SBIs de v8.0.0 no declara OpenFlow; existe un driver «ryu» en el árbol del repo (src/device/service/drivers/ryu, rama master)",https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,2026-12-10
+tfs,OVSDB,no,no declarado,https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,2026-12-10
+tfs,NETCONF/YANG,yes,"SBI «NetConf OpenConfig» (config y monitoring; RFC6241)",https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,2026-12-10
+tfs,gNMI,yes,"SBI «gNMI OpenConfig» (config + telemetry streaming)",https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,2026-12-10
+tfs,P4Runtime,yes,"SBI «P4» (config de conexiones L2; BMv2, Intel Tofino)",https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,2026-12-10
+tfs,BGP,no,no declarado como SBI en la página consultada (hubo un speaker BGP-LS en hackfests, no aparece en v8.0.0),https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,2026-12-10
+tfs,NBI,REST+gRPC,"«TFS API ... exposes the basic gRPC methods ... Exposed endpoints: GET/POST/PUT/DELETE /tfs-api/...» + NBIs adicionales (L2SM, L3SM, RFC8345, slices)",https://tfs.etsi.org/documentation/v8.0.0/supported_nbis/,2026-12-10

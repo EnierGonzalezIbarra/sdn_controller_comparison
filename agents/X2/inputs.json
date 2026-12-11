@@ -1,0 +1,32 @@
+[
+ {
+  "from": "M0",
+  "path": "tasks/X2.md",
+  "sha256": "12b395f7307a112cfe6129fb009b9f3c62079446381d71b00b58591b371839c5"
+ },
+ {
+  "from": "M0",
+  "path": "shared/plan_v1.md",
+  "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"
+ },
+ {
+  "from": "M0",
+  "path": "shared/plan_v2.md",
+  "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"
+ },
+ {
+  "from": "R1",
+  "path": "agents/R1/reviews/R1-on-X2-v1.md",
+  "sha256": "1a7615eabe8c4a6c528a00a6aeefcba2f2feb8b5ba4e4afffd217c42f71433aa"
+ },
+ {
+  "from": "R1",
+  "path": "agents/R1/evidence/live/onos_lastcommit_github_api.json",
+  "sha256": "38d2c4041fc2d7eafa3aa26e0a4cee8a3530bc5ede57f02df86dd6b7b5cfa909"
+ },
+ {
+  "from": "R1",
+  "path": "agents/R1/evidence/live/r1_lsremote_onos.txt",
+  "sha256": "73880028e0d49b97aa5f75af7dee10fcf598442e61ea6428d7ff1a99a323a31a"
+ }
+]

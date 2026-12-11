@@ -1,0 +1,51 @@
+[audit] consulta UTC = 2026-12-10T21:51:20Z | ventana 12 meses desde 2025-12-10T21:51:20Z
+[audit] GitHub faucetsdn/ryu
+[cache] ryu_repo.json
+[audit] GitHub faucetsdn/faucet
+[cache] faucet_repo.json
+[cache] faucet_tags.json
+[cache] faucet_releases.json
+[audit] GitHub opennetworkinglab/onos
+[cache] onos_repo.json
+[cache] onos_tags.json
+[cache] onos_releases.json
+[audit] GitHub openstack/os-ken
+[cache] os-ken_repo.json
+[cache] os-ken_tags.json
+[cache] os-ken_releases.json
+[audit] ODL mirror opendaylight/controller
+[audit] ODL mirror opendaylight/openflowplugin
+[audit] ODL mirror opendaylight/netconf
+[audit] ODL mirror opendaylight/ovsdb
+[audit] ODL mirror opendaylight/bgpcep
+[audit] ODL mirror opendaylight/yangtools
+[cache] ryu_pypi.json
+[cache] os-ken_pypi.json
+[cache] onos_maven_metadata.xml
+[cache] tfs_project.json
+[cache] tfs_tags.json
+[cache] tfs_commits_12m_p01.json
+[cache] tfs_commits_12m_p02.json
+[cache] tfs_commits_12m_p03.json
+[cache] tfs_commits_12m_p04.json
+[cache] tfs_commits_12m_p05.json
+[cache] tfs_commits_12m_p06.json
+[cache] tfs_commits_12m_p07.json
+[cache] tfs_commits_12m_p08.json
+[cache] tfs_commits_12m_p09.json
+[cache] tfs_commits_12m_p10.json
+[cache] tfs_commits_12m_p11.json
+[cache] tfs_commits_12m_p12.json
+[cache] ryu_readme.rst
+[cache] ryu_setup.py
+[cache] osken_readme.rst
+[cache] faucet_readme.rst
+[cache] faucet_requirements.txt
+[cache] faucet_setup.py
+[cache] onos_readme.md
+[cache] onos_pom_v270.xml
+[cache] odl_downloads.html
+[cache] odl_release_notes_index.html
+[cache] tfs_docs.html
+[audit] figura escrita en /home/z/my-project/download/workspace/agents/X2/figures/commits_by_month.png
+[audit] NO VERIFICADO: {}

@@ -1,0 +1,498 @@
+{
+ "seed": 7,
+ "bib_entry_count": 25,
+ "seeds": [
+  "lantz2010",
+  "berde2014",
+  "gupta2022",
+  "hoefler2015",
+  "georges2007",
+  "kreutz2015",
+  "zhu2021",
+  "chakkour2026",
+  "rfc8456"
+ ],
+ "sample_seed7": [
+  "ajmas2026",
+  "arbettu2016",
+  "bailey2016",
+  "jesi2026",
+  "manso2020",
+  "pfaff2015",
+  "zhu2019"
+ ],
+ "not_live_fetched": [
+  "khattak2014",
+  "bailey2016b",
+  "vilchez2018",
+  "gifre2022",
+  "rfc7047",
+  "gordon2021",
+  "singh2022",
+  "montazerolghaem2025",
+  "springer2025"
+ ],
+ "results": [
+  {
+   "key": "ajmas2026",
+   "is_seed": false,
+   "source": "api.crossref.org/works/10.54361/ajmas.269112",
+   "status": "ok",
+   "bib": {
+    "title": "Comparative Performance Evaluation of Ryu and OpenDaylight SDN Controllers Using Mininet",
+    "author": "Ahmed, Nuredin",
+    "year": "2026",
+    "doi": "10.54361/ajmas.269112",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Comparative Performance Evaluation of Ryu and OpenDaylight SDN Controllers Using Mininet",
+    "crossref_authors": [
+     "nuredinahmed"
+    ],
+    "issued": [
+     2026,
+     1,
+     9
+    ],
+    "container": "AlQalam Journal of Medical and Applied Sciences",
+    "title_ok": true,
+    "authors_ok": false,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "arbettu2016",
+   "is_seed": false,
+   "source": null,
+   "status": "ERROR: HTTP Error 429: Too Many Requests",
+   "bib": {
+    "title": "Security analysis of OpenDaylight, ONOS, Rosemary and Ryu SDN controllers",
+    "author": "Kamath Arbettu, Ramachandra and Khondoker, Rahamatullah and Bayarou, Kpatcha and Weber, Frank",
+    "year": "2016",
+    "doi": "10.1109/netwks.2016.7751150",
+    "url": null
+   },
+   "record": null
+  },
+  {
+   "key": "bailey2016",
+   "is_seed": false,
+   "source": "api.crossref.org/works/10.1145/3012426.3015763",
+   "status": "ok",
+   "bib": {
+    "title": "Faucet: Deploying SDN in the Enterprise",
+    "author": "Bailey, Josh and Stuart, Stephen",
+    "year": "2016",
+    "doi": "10.1145/3012426.3015763",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Faucet: Deploying SDN in the Enterprise",
+    "crossref_authors": [
+     "bailey",
+     "stuart"
+    ],
+    "issued": [
+     2016,
+     10
+    ],
+    "container": "Queue",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "berde2014",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.1145/2620728.2620744",
+   "status": "ok",
+   "bib": {
+    "title": "ONOS: towards an open, distributed SDN OS",
+    "author": "Berde, Pankaj and Gerola, Matteo and Hart, Jonathan and Higuchi, Yuta and Kobayashi, Masayoshi and Koide, Toshio and Lantz, Bob and O'Connor, Brian and Radoslavov, Pavlin and Snow, William and Parulkar, Guru",
+    "year": "2014",
+    "doi": "10.1145/2620728.2620744",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "ONOS",
+    "crossref_authors": [
+     "berde",
+     "gerola",
+     "hart",
+     "higuchi",
+     "kobayashi",
+     "koide",
+     "lantz",
+     "oconnor",
+     "radoslavov",
+     "snow",
+     "parulkar"
+    ],
+    "issued": [
+     2014,
+     8,
+     22
+    ],
+    "container": "Proceedings of the third workshop on Hot topics in software defined networking",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "chakkour2026",
+   "is_seed": true,
+   "source": "export.arxiv.org id_list=2609.35585",
+   "status": "ok",
+   "bib": {
+    "title": "Resource versus Responsiveness: Benchmarking SDN Controller Runtimes for a Moving-Target-Defense Control Plane at Scale",
+    "author": "Chakkour, Souhail and Biswas, Umesh and Gudla, Charan",
+    "year": "2026",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2609.35585"
+   },
+   "record": {
+    "title": "",
+    "authors": [
+     "Souhail Chakkour",
+     "Umesh Biswas",
+     "Charan Gudla"
+    ],
+    "published": "2026-09-28T16:38:30Z",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "georges2007",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.1145/1297027.1297033",
+   "status": "ok",
+   "bib": {
+    "title": "Statistically rigorous Java performance evaluation",
+    "author": "Georges, Andy and Buytaert, Dries and Eeckhout, Lieven",
+    "year": "2007",
+    "doi": "10.1145/1297027.1297033",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Statistically rigorous java performance evaluation",
+    "crossref_authors": [
+     "georges",
+     "buytaert",
+     "eeckhout"
+    ],
+    "issued": [
+     2007,
+     10,
+     21
+    ],
+    "container": "Proceedings of the 22nd annual ACM SIGPLAN conference on Object-oriented programming systems, languages and applications",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "gupta2022",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.3390/electronics11172715",
+   "status": "ok",
+   "bib": {
+    "title": "A Comparative Study of Software Defined Networking Controllers Using Mininet",
+    "author": "Gupta, Neelam and Maashi, Mashael S. and Tanwar, Sarvesh and Badotra, Sumit and Aljebreen, Mohammed and Bharany, Salil",
+    "year": "2022",
+    "doi": "10.3390/electronics11172715",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "A Comparative Study of Software Defined Networking Controllers Using Mininet",
+    "crossref_authors": [
+     "gupta",
+     "maashi",
+     "tanwar",
+     "badotra",
+     "aljebreen",
+     "bharany"
+    ],
+    "issued": [
+     2022,
+     8,
+     29
+    ],
+    "container": "Electronics",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "hoefler2015",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.1145/2807591.2807644",
+   "status": "ok",
+   "bib": {
+    "title": "Scientific benchmarking of parallel computing systems: twelve ways to tell the masses when reporting performance results",
+    "author": "Hoefler, Torsten and Belli, Roberto",
+    "year": "2015",
+    "doi": "10.1145/2807591.2807644",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Scientific benchmarking of parallel computing systems",
+    "crossref_authors": [
+     "hoefler",
+     "belli"
+    ],
+    "issued": [
+     2015,
+     11,
+     15
+    ],
+    "container": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "jesi2026",
+   "is_seed": false,
+   "source": "api.crossref.org/works/10.1186/s43067-026-00343-z",
+   "status": "ok",
+   "bib": {
+    "title": "Performance-based evaluation of SDN controllers: OpenDayLight and RYU",
+    "author": "Abuabdallah, Ahmed Gaber",
+    "year": "2026",
+    "doi": "10.1186/s43067-026-00343-z",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Performance-based evaluation of SDN controllers: OpenDayLight and RYU",
+    "crossref_authors": [
+     "abuabdallah"
+    ],
+    "issued": [
+     2026,
+     4,
+     7
+    ],
+    "container": "Journal of Electrical Systems and Information Technology",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "kreutz2015",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.1109/JPROC.2014.2371999",
+   "status": "ok",
+   "bib": {
+    "title": "Software-Defined Networking: A Comprehensive Survey",
+    "author": "Kreutz, Diego and Ramos, Fernando M. V. and Verissimo, Paulo and Rothenberg, Christian Esteve and Azodolmolky, Siamak and Uhlig, Steve",
+    "year": "2015",
+    "doi": "10.1109/JPROC.2014.2371999",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Software-Defined Networking: A Comprehensive Survey",
+    "crossref_authors": [
+     "kreutz",
+     "ramos",
+     "estevesverissimo",
+     "esteverothenberg",
+     "azodolmolky",
+     "uhlig"
+    ],
+    "issued": [
+     2015,
+     1
+    ],
+    "container": "Proceedings of the IEEE",
+    "title_ok": true,
+    "authors_ok": false,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "lantz2010",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.1145/1868447.1868466",
+   "status": "ok",
+   "bib": {
+    "title": "A network in a laptop: rapid prototyping for software-defined networks",
+    "author": "Lantz, Bob and Heller, Brandon and McKeown, Nick",
+    "year": "2010",
+    "doi": "10.1145/1868447.1868466",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "A network in a laptop",
+    "crossref_authors": [
+     "lantz",
+     "heller",
+     "mckeown"
+    ],
+    "issued": [
+     2010,
+     10,
+     20
+    ],
+    "container": "Proceedings of the 9th ACM SIGCOMM Workshop on Hot Topics in Networks",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "manso2020",
+   "is_seed": false,
+   "source": "api.crossref.org/works/10.1109/netsoft48620.2020.9165377",
+   "status": "ok",
+   "bib": {
+    "title": "Cloud-native SDN Controller Based on Micro-Services for Transport Networks",
+    "author": "Manso, Carlos and Vilalta, Ricard and Mu{\\~n}oz, Ra{\\\"u}l and Casellas, Ramon and Mart{\\'\\i}nez, Ricardo",
+    "year": "2020",
+    "doi": "10.1109/netsoft48620.2020.9165377",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "Cloud-native SDN Controller Based on Micro-Services for Transport Networks",
+    "crossref_authors": [
+     "manso",
+     "vilalta",
+     "casellas",
+     "martinez",
+     "munoz"
+    ],
+    "issued": [
+     2020,
+     6
+    ],
+    "container": "2020 6th IEEE Conference on Network Softwarization (NetSoft)",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "pfaff2015",
+   "is_seed": false,
+   "source": "https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/pfaff",
+   "status": "ok",
+   "bib": {
+    "title": "The Design and Implementation of Open vSwitch",
+    "author": "Pfaff, Ben and Pettit, Justin and Koponen, Teemu and Jackson, Ethan and Zhou, Andy and Rajahalme, Jarno and Gross, Jesse and Wang, Alex and Stringer, Joe and Shelar, Pravin and Amidon, Keith and Casado, Mart{\\'\\i}n",
+    "year": "2015",
+    "doi": null,
+    "url": "https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/pfaff"
+   },
+   "record": {
+    "page_title_ok": true,
+    "authors_in_page": true,
+    "fetched_bytes": 66701
+   }
+  },
+  {
+   "key": "rfc8456",
+   "is_seed": true,
+   "source": "rfc-editor.org/rfc/rfc8456.txt",
+   "status": "ok",
+   "bib": {
+    "title": "Benchmarking Methodology for Software-Defined Networking (SDN) Controller Performance",
+    "author": "Bhuvaneswaran, Vasant and Basil, Al and Tassinari, Manoj and Manral, Vishwas and Banks, Sarah",
+    "year": "2018",
+    "doi": "10.17487/RFC8456",
+    "url": "https://www.rfc-editor.org/rfc/rfc8456"
+   },
+   "record": {
+    "title_ok": true,
+    "header_year": true,
+    "authors": [
+     "bhuvaneswaran",
+     "basil",
+     "tassinari",
+     "manral",
+     "banks"
+    ],
+    "authors_ok": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "key": "zhu2019",
+   "is_seed": false,
+   "source": "export.arxiv.org id_list=1902.04491",
+   "status": "ok",
+   "bib": {
+    "title": "SDN Controllers: Benchmarking \\& Performance Evaluation",
+    "author": "Zhu, Liehuang and Karim, Md Monjurul and Sharif, Kashif and Li, Fan and Du, Xiaojiang and Guizani, Mohsen",
+    "year": "2019",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1902.04491"
+   },
+   "record": {
+    "title": "",
+    "authors": [
+     "Liehuang Zhu",
+     "Md Monjurul Karim",
+     "Kashif Sharif",
+     "Fan Li",
+     "Xiaojiang Du",
+     "Mohsen Guizani"
+    ],
+    "published": "2019-02-12T16:54:09Z",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": true
+   }
+  },
+  {
+   "key": "zhu2021",
+   "is_seed": true,
+   "source": "api.crossref.org/works/10.1145/3421764",
+   "status": "ok",
+   "bib": {
+    "title": "SDN Controllers",
+    "author": "Zhu, Liehuang and Karim, Md M. and Sharif, Kashif and Xu, Chang and Li, Fan and Du, Xiaojiang and Guizani, Mohsen",
+    "year": "2021",
+    "doi": "10.1145/3421764",
+    "url": null
+   },
+   "record": {
+    "crossref_title": "SDN Controllers",
+    "crossref_authors": [
+     "zhu",
+     "karim",
+     "sharif",
+     "xu",
+     "li",
+     "du",
+     "guizani"
+    ],
+    "issued": [
+     2020,
+     12,
+     6
+    ],
+    "container": "ACM Computing Surveys",
+    "title_ok": true,
+    "authors_ok": true,
+    "year_ok": false
+   }
+  }
+ ],
+ "summary": {
+  "fetched": 16,
+  "all_ok": 12
+ }
+}

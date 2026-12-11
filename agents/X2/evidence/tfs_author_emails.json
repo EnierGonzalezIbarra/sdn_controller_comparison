@@ -1,0 +1,85 @@
+{
+ "note": "pares (author_name, author_email) y recuento; base de la canonización TFS_AUTHOR_CANON (hallazgo F-1 de R1)",
+ "pairs": [
+  {
+   "author_name": "gifrerenom",
+   "author_email": "lluis.gifre@cttc.es",
+   "n": 625
+  },
+  {
+   "author_name": "Waleed Akbar",
+   "author_email": "wakbar@cttc.es",
+   "n": 106
+  },
+  {
+   "author_name": "armingol",
+   "author_email": "pablo.armingolrobles@telefonica.com",
+   "n": 85
+  },
+  {
+   "author_name": "Lluis Gifre Renom",
+   "author_email": "lluis.gifre@cttc.es",
+   "n": 80
+  },
+  {
+   "author_name": "wakbar",
+   "author_email": "wakbar@cttc.es",
+   "n": 51
+  },
+  {
+   "author_name": "rahhal",
+   "author_email": "mrahhal@cttc.es",
+   "n": 47
+  },
+  {
+   "author_name": "Georgios P. Katsikas",
+   "author_email": "gkatsikas@ubitech.eu",
+   "n": 35
+  },
+  {
+   "author_name": "andrea sgambelluri",
+   "author_email": "andrea.sgambelluri@cnit.it",
+   "n": 25
+  },
+  {
+   "author_name": "sgambelluri",
+   "author_email": "andrea.sgambelluri@cnit.it",
+   "n": 17
+  },
+  {
+   "author_name": "Georgios P. Katsikas",
+   "author_email": "91-katsikasg@users.noreply.labs.etsi.org",
+   "n": 13
+  },
+  {
+   "author_name": "Carlos Natalino",
+   "author_email": "carlos.natalino@chalmers.se",
+   "n": 10
+  },
+  {
+   "author_name": "mansoca",
+   "author_email": "wakbar@cttc.es",
+   "n": 7
+  },
+  {
+   "author_name": "Pablo Armingol",
+   "author_email": "pablo.armingolrobles@telefonica.com",
+   "n": 6
+  },
+  {
+   "author_name": "velazquez",
+   "author_email": "j.velamar@telefonica.com",
+   "n": 2
+  },
+  {
+   "author_name": "BabisChat",
+   "author_email": "babis.chat@gmail.com",
+   "n": 1
+  },
+  {
+   "author_name": "Mohamad Rahhal",
+   "author_email": "mrahhal@cttc.es",
+   "n": 1
+  }
+ ]
+}

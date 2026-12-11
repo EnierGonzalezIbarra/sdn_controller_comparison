@@ -1,0 +1,41 @@
+{
+ "ref": "develop",
+ "since": "2025-12-10T22:01:24Z",
+ "until": "2026-12-10T23:59:59Z",
+ "total_commits": 1111,
+ "n_authors": 15,
+ "top": [
+  [
+   "gifrerenom",
+   625
+  ],
+  [
+   "Waleed Akbar",
+   106
+  ],
+  [
+   "armingol",
+   85
+  ],
+  [
+   "Lluis Gifre Renom",
+   80
+  ],
+  [
+   "wakbar",
+   51
+  ],
+  [
+   "Georgios P. Katsikas",
+   48
+  ],
+  [
+   "rahhal",
+   47
+  ],
+  [
+   "andrea sgambelluri",
+   25
+  ]
+ ]
+}

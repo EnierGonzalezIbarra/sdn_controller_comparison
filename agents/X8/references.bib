@@ -1,0 +1,235 @@
+% references.bib — agente X8 (Seguridad y operabilidad, fase documental)
+% Todos los niveles son x-tier 3 (documentación y repositorios oficiales) salvo la
+% propia API de NVD (x-tier 2: registro técnico/corpus de datos) y la declaración del
+% entorno (x-tier 3, bitácora oficial del master). x-retrieved = fecha UTC de consulta
+% o de validación; x-method = cómo se comprobó (copia local en evidence/).
+
+@misc{ref_nvdapi,
+  title       = {NVD CVE Search API 2.0 (keywordSearch)},
+  howpublished= {\url{https://services.nvd.nist.gov/rest/json/cves/2.0}},
+  note        = {Consultas: keywordSearch=ryu, os-ken, faucet, onos, opendaylight, teraflowsdn (2026-12-10T23:34:53Z a 23:35:57Z, HTTP 200)},
+  x-tier      = {2},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl directo; respuestas crudas JSON sin modificar en evidence/nvd/ + log en evidence/nvd/queries_log.txt},
+  x-verified-by = {X8},
+}
+
+@misc{ref_ryudocs,
+  title       = {Ryu 4.34 documentation (readthedocs, rev. d6cda4f4 = commit congelado en versions.lock.yaml)},
+  howpublished= {\url{https://ryu.readthedocs.io/en/latest/}},
+  note        = {Índice de páginas consultado; nota «RYU NOT CURRENTLY MAINTAINED» visible},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/ryu_docs_index.html y ryu_getting_started.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_ryutls,
+  title       = {Ryu docs — Setup TLS Connection},
+  howpublished= {\url{https://ryu.readthedocs.io/en/latest/tls.html}},
+  note        = {ryu-manager --ctl-privkey / --ctl-cert / --ca-certs; OVS ssl:127.0.0.1:6633},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/ryu_tls.html; extracción de texto verificada en commands.log},
+  x-verified-by = {X8},
+}
+
+@misc{ref_ryugetting,
+  title       = {Ryu docs — Getting Started},
+  howpublished= {\url{https://ryu.readthedocs.io/en/latest/getting_started.html}},
+  note        = {CLI ryu-manager declarada; «RYU NOT CURRENTLY MAINTAINED»},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/ryu_getting_started.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_ryuofctl,
+  title       = {Ryu docs — ryu.app.ofctl_rest},
+  howpublished= {\url{https://ryu.readthedocs.io/en/latest/app/ofctl_rest.html}},
+  note        = {NBI REST de flujos; sin declaración de autenticación (búsqueda auth/token/ssl = 0)},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/ryu_ofctl_rest.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_ryureadme,
+  title       = {Ryu README.rst (repositorio oficial faucetsdn/ryu, master)},
+  howpublished= {\url{https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst}},
+  note        = {«RYU NOT CURRENTLY MAINTAINED»; remite a os-ken},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl a raw.githubusercontent.com; copia evidence/sources/ryu_readme.rst},
+  x-verified-by = {X8},
+}
+
+@misc{ref_oskentls,
+  title       = {os-ken docs — Setup TLS Connection},
+  howpublished= {\url{https://docs.openstack.org/os-ken/latest/tls.html}},
+  note        = {osken-manager --ctl-privkey/--ctl-cert/--ca-certs; página «last updated 2021-02-24»},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/osken_tls.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_oskenapp,
+  title       = {os-ken docs — Built-in OS-Ken applications},
+  howpublished= {\url{https://docs.openstack.org/os-ken/latest/app.html}},
+  note        = {Solo lista os_ken.app.ofctl; sin NBI REST propia ni autenticación declaradas},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/osken_app.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_oskenrel,
+  title       = {os-ken Release Notes — serie 2026.1},
+  howpublished= {\url{https://docs.openstack.org/releasenotes/os-ken/2026.1.html}},
+  note        = {«CLI tools osken and osken-manager are removed completely» (4.0.0); página actualizada 2026-11-18},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/osken_releasenotes_2026_1.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_faucetcfg,
+  title       = {Faucet docs — Configuration},
+  howpublished= {\url{https://docs.faucet.nz/en/latest/configuration.html}},
+  note        = {faucet.yaml declarativo; variables FAUCET_PROMETHEUS_PORT 9302; TLS solo en contexto 802.1X/RADIUS},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/faucet_configuration.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_faucetmon,
+  title       = {Faucet docs — Monitoring},
+  howpublished= {\url{https://docs.faucet.nz/en/latest/monitoring.html}},
+  note        = {Métricas Prometheus nativas documentadas},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/faucet_monitoring.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_faucetidx,
+  title       = {Faucet docs — índice},
+  howpublished= {\url{https://docs.faucet.nz/en/latest/}},
+  note        = {Estructura de la documentación; sin CLI ni NBI REST declaradas},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/faucet_index.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_onosctl,
+  title       = {ONOS — OpenFlow controller Controller.java (repo oficial, master)},
+  howpublished= {\url{https://github.com/opennetworkinglab/onos/blob/master/protocols/openflow/ctl/src/main/java/org/onosproject/openflow/controller/impl/Controller.java}},
+  note        = {enum TlsMode \{DISABLED, ENABLED, STRICT\}; ENABLED exige certificado de cliente; STRICT exige coincidencia con netcfg},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl a raw.githubusercontent.com; copia evidence/sources/onos_of_Controller.java; grep tlsMode registrado},
+  x-verified-by = {X8},
+}
+
+@misc{ref_onoswiki,
+  title       = {ONOS wiki — OpenFlow Southbound Provider (INACCESIBLE desde este entorno)},
+  howpublished= {\url{https://wiki.onosproject.org/display/ONOS/OpenFlow+Southbound+Provider}},
+  note        = {Timeout 2026-12-10T23:41:17Z y 23:42:45Z; web.archive.org timeout 23:43:42Z; declarado como limitación},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl ×3 (HTTP 000/timeout); registro en evidence/sources/fetch_log.txt; sin copia local},
+  x-verified-by = {X8},
+}
+
+@misc{ref_onosreadme,
+  title       = {ONOS — README.md (repo oficial, master)},
+  howpublished= {\url{https://github.com/opennetworkinglab/onos/blob/master/README.md}},
+  note        = {REST API, CLI («onos localhost»), credenciales por defecto onos/rocks para la GUI},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/onos_readme.md},
+  x-verified-by = {X8},
+}
+
+@misc{ref_onostree,
+  title       = {ONOS — árbol completo del repo oficial (GitHub API git/trees, master)},
+  howpublished= {\url{https://api.github.com/repos/opennetworkinglab/onos/git/trees/master?recursive=1}},
+  note        = {apps/openstacktelemetry (PrometheusTelemetryConfig) y core/api/net/config (netcfg) como evidencia de «parcial»},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/onos_tree.json (4,58 MB, 16.568 rutas)},
+  x-verified-by = {X8},
+}
+
+@misc{ref_odlofp,
+  title       = {OpenDaylight — OpenFlow Plugin User Guide: Operation (Configuring OpenFlow TLS)},
+  howpublished= {\url{https://docs.opendaylight.org/projects/openflowplugin/en/latest/users/operation.html}},
+  note        = {Secciones TLS Concepts / Generate Controller Private Key and Certificate / Create Controller Key Stores / Enable Controller TLS; XML switch-connection-config con <tls>},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/odl_ofp_operation.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_odlaaa,
+  title       = {OpenDaylight — AAA Services User Guide},
+  howpublished= {\url{https://docs.opendaylight.org/projects/aaa/en/latest/user-guide.html}},
+  note        = {Realms TokenAuth/LDAP/Keystone/OAuth2/Bearer JWT; Shiro; CLI de AAA; certificados TLS},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/odl_aaa_userguide.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_odlupg,
+  title       = {OpenDaylight — 2026.03 Chromium Platform Upgrade},
+  howpublished= {\url{https://docs.opendaylight.org/en/latest/release-notes/upgrade-process.html}},
+  note        = {Pasos de upgrade Vanadium→Chromium (JDK 21, ODL parent, features)},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/odl_upgrade_process.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_tfsnbi,
+  title       = {ETSI TeraFlowSDN docs — Supported NBIs},
+  howpublished= {\url{https://tfs.etsi.org/documentation/latest/supported_nbis/}},
+  note        = {TFS API: métodos gRPC + endpoints GET /tfs-api/...; conectores BWM, L2SM/L3SM, RFC8345, Network Slice, MCP},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/tfs_nbis.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_tfssbi,
+  title       = {ETSI TeraFlowSDN docs — Supported SBIs and Network Elements},
+  howpublished= {\url{https://tfs.etsi.org/documentation/latest/supported_sbis_and_network_elements/}},
+  note        = {Sin declaración de TLS para el canal OpenFlow (vía driver Ryu)},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/tfs_sbis.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_tfsdep,
+  title       = {ETSI TeraFlowSDN docs — Deployment Guide},
+  howpublished= {\url{https://tfs.etsi.org/documentation/latest/deployment_guide/}},
+  note        = {Addon prometheus de MicroK8s («per-component instrumentation»), Grafana/TFS_GRAFANA_PASSWORD; sin auth NBI ni proceso de upgrade},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {curl; copia evidence/sources/tfs_deployment.html},
+  x-verified-by = {X8},
+}
+
+@misc{ref_env,
+  title       = {Bitácora del master (shared/decisions.md), decisión D-001: entorno sin docker/Mininet/OVS/tshark},
+  howpublished= {\url{https://github.com/ (archivo local del proyecto: shared/decisions.md)}},
+  note        = {Base de las declaraciones de pendientes: SBOM/grype, prueba funcional de TLS, checklist sobre imágenes reales},
+  x-tier      = {3},
+  x-retrieved = {2026-12-10},
+  x-method    = {lectura del archivo local congelado (sha256 72d52f03...e45cbc6 en inputs.json)},
+  x-verified-by = {X8},
+}

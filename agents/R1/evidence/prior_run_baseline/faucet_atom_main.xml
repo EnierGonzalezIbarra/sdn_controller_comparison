@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:/faucetsdn/faucet/commits/main</id>
+  <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commits/main"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/faucetsdn/faucet/commits/main.atom"/>
+  <title>Recent Commits to faucet:main</title>
+  <updated>2026-12-09T20:41:35Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f01f62bb18ad26123c4f75c0c2d0387a9990eb9a</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/f01f62bb18ad26123c4f75c0c2d0387a9990eb9a"/>
+    <title>
+        Merge pull request #4891 from faucetsdn/renovate/grafana-monorepo
+    </title>
+    <updated>2026-12-09T20:41:35Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4891 from faucetsdn/renovate/grafana-monorepo
+
+Update grafana/grafana Docker tag to v13.4.0&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/c85730ef7510fc881807a23fa0ec2ebd67ac0438</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/c85730ef7510fc881807a23fa0ec2ebd67ac0438"/>
+    <title>
+        Merge pull request #4889 from faucetsdn/dependabot/pip/pylint-4.1.5
+    </title>
+    <updated>2026-12-09T20:38:03Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4889 from faucetsdn/dependabot/pip/pylint-4.1.5
+
+build(deps): bump pylint from 4.1.4 to 4.1.5&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/e28a7c762b75d22f267219ee6073b6b91c6d16cf</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/e28a7c762b75d22f267219ee6073b6b91c6d16cf"/>
+    <title>
+        Update grafana/grafana Docker tag to v13.4.0
+    </title>
+    <updated>2026-12-08T21:13:19Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/2740?s=30&amp;v=4"/>
+    <author>
+      <name>renovate</name>
+      <uri>https://github.com/renovate</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update grafana/grafana Docker tag to v13.4.0&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/7b1184de6a11735487aae0c01384d206d4a058ba</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/7b1184de6a11735487aae0c01384d206d4a058ba"/>
+    <title>
+        build(deps): bump pylint from 4.1.4 to 4.1.5
+    </title>
+    <updated>2026-12-03T06:03:49Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/29110?s=30&amp;v=4"/>
+    <author>
+      <name>dependabot</name>
+      <uri>https://github.com/dependabot</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;build(deps): bump pylint from 4.1.4 to 4.1.5
+
+Bumps [pylint](https://github.com/pylint-dev/pylint) from 4.1.4 to 4.1.5.
+- [Release notes](https://github.com/pylint-dev/pylint/releases)
+- [Commits](https://github.com/pylint-dev/pylint/compare/v4.1.4...v4.1.5)
+
+---
+updated-dependencies:
+- dependency-name: pylint
+  dependency-version: 4.1.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] &amp;lt;support@github.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/6131a4d98b8ee94280003396c1c8f556784d7b46</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/6131a4d98b8ee94280003396c1c8f556784d7b46"/>
+    <title>
+        Merge pull request #4888 from faucetsdn/renovate/grafana-monorepo
+    </title>
+    <updated>2026-11-25T21:08:14Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4888 from faucetsdn/renovate/grafana-monorepo
+
+Update grafana/grafana Docker tag to v13.3.2&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/647d144027c6d0db72ea1008973b75e8dab5c881</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/647d144027c6d0db72ea1008973b75e8dab5c881"/>
+    <title>
+        Update grafana/grafana Docker tag to v13.3.2
+    </title>
+    <updated>2026-11-24T23:48:58Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/2740?s=30&amp;v=4"/>
+    <author>
+      <name>renovate</name>
+      <uri>https://github.com/renovate</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update grafana/grafana Docker tag to v13.3.2&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/e15b19bcedb954a43ddd1c9192d8fb91044653cc</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/e15b19bcedb954a43ddd1c9192d8fb91044653cc"/>
+    <title>
+        Merge pull request #4884 from faucetsdn/dependabot/pip/pylint-4.1.4
+    </title>
+    <updated>2026-11-18T20:22:30Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4884 from faucetsdn/dependabot/pip/pylint-4.1.4
+
+build(deps): bump pylint from 4.1.3 to 4.1.4&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/5afbf7eeccac8d8917efa37bfefd548d143f6113</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/5afbf7eeccac8d8917efa37bfefd548d143f6113"/>
+    <title>
+        build(deps): bump pylint from 4.1.3 to 4.1.4
+    </title>
+    <updated>2026-11-18T06:03:06Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/29110?s=30&amp;v=4"/>
+    <author>
+      <name>dependabot</name>
+      <uri>https://github.com/dependabot</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;build(deps): bump pylint from 4.1.3 to 4.1.4
+
+Bumps [pylint](https://github.com/pylint-dev/pylint) from 4.1.3 to 4.1.4.
+- [Release notes](https://github.com/pylint-dev/pylint/releases)
+- [Commits](https://github.com/pylint-dev/pylint/compare/v4.1.3...v4.1.4)
+
+---
+updated-dependencies:
+- dependency-name: pylint
+  dependency-version: 4.1.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] &amp;lt;support@github.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/3ce314305121d42f7cb8473ea3c2d4c4cbde5e2e</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/3ce314305121d42f7cb8473ea3c2d4c4cbde5e2e"/>
+    <title>
+        Merge pull request #4883 from faucetsdn/renovate/grafana-monorepo
+    </title>
+    <updated>2026-11-12T20:32:55Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4883 from faucetsdn/renovate/grafana-monorepo
+
+Update grafana/grafana Docker tag to v13.3.1&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/a0f32c49bf33225af7aada1722ac6c0b3ce95408</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/a0f32c49bf33225af7aada1722ac6c0b3ce95408"/>
+    <title>
+        Update grafana/grafana Docker tag to v13.3.1
+    </title>
+    <updated>2026-11-12T04:02:38Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/2740?s=30&amp;v=4"/>
+    <author>
+      <name>renovate</name>
+      <uri>https://github.com/renovate</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update grafana/grafana Docker tag to v13.3.1&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/4f67490009dd833db2fa660425d4eed21f993438</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/4f67490009dd833db2fa660425d4eed21f993438"/>
+    <title>
+        Merge pull request #4879 from faucetsdn/renovate/prom-prometheus-3.x
+    </title>
+    <updated>2026-11-12T04:02:14Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4879 from faucetsdn/renovate/prom-prometheus-3.x
+
+Update prom/prometheus Docker tag to v3.16.0&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/409792a14d973a27d4f312cef8b4f06c6e5197e7</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/409792a14d973a27d4f312cef8b4f06c6e5197e7"/>
+    <title>
+        Merge pull request #4878 from faucetsdn/dependabot/pip/flake8-7.5.0
+    </title>
+    <updated>2026-11-12T04:01:18Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4878 from faucetsdn/dependabot/pip/flake8-7.5.0
+
+build(deps): bump flake8 from 7.4.1 to 7.5.0&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/bd67a4eaa785719ee723ffba5b42dc788f6e8c89</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/bd67a4eaa785719ee723ffba5b42dc788f6e8c89"/>
+    <title>
+        build(deps): bump flake8 from 7.4.1 to 7.5.0
+    </title>
+    <updated>2026-11-12T03:07:37Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/29110?s=30&amp;v=4"/>
+    <author>
+      <name>dependabot</name>
+      <uri>https://github.com/dependabot</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;build(deps): bump flake8 from 7.4.1 to 7.5.0
+
+Bumps [flake8](https://github.com/pycqa/flake8) from 7.4.1 to 7.5.0.
+- [Commits](https://github.com/pycqa/flake8/compare/7.4.1...7.5.0)
+
+---
+updated-dependencies:
+- dependency-name: flake8
+  dependency-version: 7.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] &amp;lt;support@github.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/a100618ca361aa3d2d3d5791624f0ca1785f8f51</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/a100618ca361aa3d2d3d5791624f0ca1785f8f51"/>
+    <title>
+        Update prom/prometheus Docker tag to v3.16.0
+    </title>
+    <updated>2026-11-12T03:07:29Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/2740?s=30&amp;v=4"/>
+    <author>
+      <name>renovate</name>
+      <uri>https://github.com/renovate</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update prom/prometheus Docker tag to v3.16.0&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/b079ce5f6de0e68b6ae4fc37bc990e388a0a2992</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/b079ce5f6de0e68b6ae4fc37bc990e388a0a2992"/>
+    <title>
+        Merge pull request #4881 from faucetsdn/dependabot/docker/faucet/test…
+    </title>
+    <updated>2026-11-12T03:05:28Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4881 from faucetsdn/dependabot/docker/faucet/test-base-24.0.9
+
+build(deps): bump faucet/test-base from 24.0.8 to 24.0.9&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/97b7fd9fd5a2046f600ad29f40385c8e1cb8ad50</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/97b7fd9fd5a2046f600ad29f40385c8e1cb8ad50"/>
+    <title>
+        build(deps): bump faucet/test-base from 24.0.8 to 24.0.9
+    </title>
+    <updated>2026-11-12T02:38:41Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/29110?s=30&amp;v=4"/>
+    <author>
+      <name>dependabot</name>
+      <uri>https://github.com/dependabot</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;build(deps): bump faucet/test-base from 24.0.8 to 24.0.9
+
+Bumps faucet/test-base from 24.0.8 to 24.0.9.
+
+---
+updated-dependencies:
+- dependency-name: faucet/test-base
+  dependency-version: 24.0.9
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] &amp;lt;support@github.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/3c9071fa9a184778ab2983d2fc8e43852d6face0</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/3c9071fa9a184778ab2983d2fc8e43852d6face0"/>
+    <title>
+        Merge pull request #4880 from gizmoguy/ubuntu-26.04-runner
+    </title>
+    <updated>2026-11-11T20:44:39Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4880 from gizmoguy/ubuntu-26.04-runner
+
+Fix integration tests on 26.04 runners by disabling apparmor profiles&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/479cd68baa190580bb23df13f0e50cb4c255b46d</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/479cd68baa190580bb23df13f0e50cb4c255b46d"/>
+    <title>
+        Update docs and local test script for ubuntu 26.04
+    </title>
+    <updated>2026-11-05T22:59:34Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update docs and local test script for ubuntu 26.04&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f99ba076a72758c5f729e907d9ab16d9a5875f2c</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/f99ba076a72758c5f729e907d9ab16d9a5875f2c"/>
+    <title>
+        Fix integration tests on 26.04 runners by disabling apparmor profiles
+    </title>
+    <updated>2026-11-05T22:41:01Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Fix integration tests on 26.04 runners by disabling apparmor profiles&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/2dd5896ee2d3bc88fa190e98fe6e5943c4c5926f</id>
+    <link type="text/html" rel="alternate" href="https://github.com/faucetsdn/faucet/commit/2dd5896ee2d3bc88fa190e98fe6e5943c4c5926f"/>
+    <title>
+        Merge pull request #4876 from faucetsdn/renovate/grafana-monorepo
+    </title>
+    <updated>2026-10-28T20:49:04Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/383287?s=30&amp;v=4"/>
+    <author>
+      <name>gizmoguy</name>
+      <uri>https://github.com/gizmoguy</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge pull request #4876 from faucetsdn/renovate/grafana-monorepo
+
+Update grafana/grafana Docker tag to v13.3.0&lt;/pre&gt;
+    </content>
+  </entry>
+</feed>

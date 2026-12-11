@@ -1,0 +1,21 @@
+analysis_plan.md firma recalculada: e6032657c8fab48215fb29a6e98a99eca68e4ffd85b47d0feb6e92168bab2f83
+INTACTO vs ciclo 1 (e6032657…b2f83): True
+hash completo: 164eb9fc40dfaacc5fd48a864fe4c54a28030b599c3a25b26834968d80da3ebd
+OK  analysis_plan.md
+OK  claims.csv
+OK  commands.log
+OK  evidence/logs/pytest_output.txt
+OK  evidence/logs/skpost_check.txt
+OK  evidence/logs/validator_output.txt
+OK  inputs.json
+OK  references.bib
+OK  report.md
+OK  schema_expected.md
+OK  scripts/build_manifest.py
+OK  scripts/figures.py
+OK  scripts/requirements.txt
+OK  scripts/stats.py
+OK  scripts/test_stats.py
+entradas: 15 discrepancias: ninguna
+en dir sin listar: ninguno
+listado sin archivo: ninguno

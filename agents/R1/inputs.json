@@ -1,0 +1,122 @@
+[
+ {
+  "from": "M0",
+  "path": "tasks/X1.md",
+  "sha256": "faf7bb301c25ab11581727593a032513897e32ca89398f5bd59739d1e049a052"
+ },
+ {
+  "from": "M0",
+  "path": "tasks/X2.md",
+  "sha256": "12b395f7307a112cfe6129fb009b9f3c62079446381d71b00b58591b371839c5"
+ },
+ {
+  "from": "M0",
+  "path": "shared/plan_v1.md",
+  "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"
+ },
+ {
+  "from": "M0",
+  "path": "shared/plan_v2.md",
+  "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"
+ },
+ {
+  "from": "M0",
+  "path": "shared/decisions.md",
+  "sha256": "07896f7ca66cc99658d50b6c592a8ab6cdb78389308f8d50470d3f89f8987bbb"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/report.md",
+  "sha256": "acd82d2e2bb16ba576b9a79e7da5e73b1f3feeafed5535c9347e3ba3ce3c53b1"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/references.bib",
+  "sha256": "f781fd2859e268f4c189470c30605e27aa2a1c7e77c8a2b81bc89a7b3a67bd49"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/claims.csv",
+  "sha256": "f44cf46b3e6412d942669093fdec8190990c279cccaeb90a131e46a38681234c"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/gap_statement.md",
+  "sha256": "7917414abdd53c708f2413408ab83174185750da3af7ca1ec84f1ceeb4fc85d0"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/related_work_matrix.csv",
+  "sha256": "e53567d48714730753aed7f5e8359345b83672e65660c4db60463207597a1450"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/search_log.csv",
+  "sha256": "ce7753ca5a83d2219dfdc1f90ff4f9047211f3eb4c5a44420bfb741916faffbb"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/manifest.json",
+  "sha256": "9d775f6d85bbdf6ff05af60ea5b4ca53a0d3844869eb0e05b41a4579819d04ac"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/STATUS.json",
+  "sha256": "10741b84fd5f15f23abe60fc1e7023c290a9330ef2fff94ff1466cbfd21cddf7"
+ },
+ {
+  "from": "X1",
+  "path": "agents/X1/data/processed/corrections_v1.1.json",
+  "sha256": "d71fc838485620fa2d553b72396d6741f21b72e885a91007cd38140d3baa4589"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/report.md",
+  "sha256": "34397865458b11427669bd701c8ad77151f0c6767e30ffd9a63e37e612f59c45"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/projects_audit.csv",
+  "sha256": "678ca8cc8e104e74f61eb5a31e620c508ee534afe60064998472da544de0c6b3"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/claims.csv",
+  "sha256": "a1ee8cbd1fc20b5f8e136e0e4715442d1c62b66fa1ee992b3171b61c5d711ae9"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/versions.lock.yaml.propuesta",
+  "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/protocols_matrix.csv",
+  "sha256": "46375fdb1fbd55e7bca941104bcf5b29ddcff828d6885faa9beb435a504077f6"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/manifest.json",
+  "sha256": "7bca8c391c88f4629a9a1e43c1c214265860cc906933b1752957d9b36f78465a"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/STATUS.json",
+  "sha256": "1b5c05752afbcd504e50ffe96ee5ea218027db7bf4a3056dd1bad16fb209eda7"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/evidence/tfs_author_emails.json",
+  "sha256": "130d99849f58e9aed3d8ebeec915c7a0db4e619b2ef25478afedc6ddcaade2c6"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/data/raw/commits_tfs_clean.json",
+  "sha256": "58a2ff57fe1dee8ef1439ce9ad19613def77e46f4fab4d5f5ebe2b202b0c7537"
+ },
+ {
+  "from": "X2",
+  "path": "agents/X2/scripts/audit.py",
+  "sha256": "198010a7568c54bb31ac1b1213547c8edd995c55f5cd3898bf49588c15798923"
+ }
+]

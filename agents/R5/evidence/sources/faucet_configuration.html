@@ -1,0 +1,1940 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration &mdash; Faucet  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/responsive-tables.css?v=0c24fe83" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Monitoring" href="monitoring.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="faucet" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/configuration.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Faucet
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction to Faucet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#faucet-configuration">Faucet configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-options">Configuration options</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#top-level">Top Level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dp">DP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stacking-dp">Stacking (DP)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lldp-dp">LLDP (DP)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#x-dp">802.1X (DP)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interfaces">Interfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stacking-interfaces">Stacking (Interfaces)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lldp-interfaces">LLDP (Interfaces)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lldp-organisational-tlvs-interfaces">LLDP Organisational TLVs (Interfaces)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#router">Router</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bgp">BGP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vlan">VLAN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#static-routes">Static Routes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#meters">Meters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#acls">ACLs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#gauge-configuration">Gauge configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#verifying-configuration">Verifying configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-examples">Configuration examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#applying-configuration-updates">Applying configuration updates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-in-separate-files">Configuration in separate files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#environment-variables">Environment variables</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="monitoring.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipe_book/index.html">Configuration Recipe Book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vendors/index.html">Vendor-specific Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="external_resources.html">External Resources</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer_guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/index.html">Source Code</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Faucet</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/configuration.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configuration">
+<h1>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h1>
+<section id="faucet-configuration">
+<span id="id1"></span><h2>Faucet configuration<a class="headerlink" href="#faucet-configuration" title="Link to this heading"></a></h2>
+<p>Faucet is configured with a YAML-based configuration file, <code class="docutils literal notranslate"><span class="pre">faucet.yaml</span></code>.
+The following is example demonstrating a few common features:</p>
+<div class="literal-block-wrapper docutils container" id="faucet-yaml">
+<div class="code-block-caption"><span class="caption-text">faucet.yaml</span><a class="headerlink" href="#faucet-yaml" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">include</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acls.yaml</span>
+
+<span class="nt">vlans</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">office</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">vid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"office</span><span class="nv"> </span><span class="s">network"</span>
+<span class="w">        </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">office-vlan-protect</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">faucet_mac</span><span class="p">:</span><span class="w"> </span><span class="s">"0e:00:00:00:10:01"</span>
+<span class="w">        </span><span class="nt">faucet_vips</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'10.0.100.254/24'</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'2001:100::1/64'</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'fe80::c00:00ff:fe00:1001/64'</span>
+<span class="w">        </span><span class="nt">routes</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">route</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">ip_dst</span><span class="p">:</span><span class="w"> </span><span class="s">'192.168.0.0/24'</span>
+<span class="w">                  </span><span class="nt">ip_gw</span><span class="p">:</span><span class="w"> </span><span class="s">'10.0.100.2'</span>
+<span class="w">    </span><span class="nt">guest</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">vid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<span class="w">        </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"guest</span><span class="nv"> </span><span class="s">network"</span>
+<span class="w">        </span><span class="nt">faucet_mac</span><span class="p">:</span><span class="w"> </span><span class="s">"0e:00:00:00:20:01"</span>
+<span class="w">        </span><span class="nt">faucet_vips</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'10.0.200.254/24'</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'2001:200::1/64'</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'fe80::c00:00ff:fe00:2001/64'</span>
+
+<span class="nt">routers</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">router-office-guest</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">vlans</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">office</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">guest</span><span class="p p-Indicator">]</span>
+
+<span class="nt">dps</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">sw1</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">dp_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x1</span>
+<span class="w">        </span><span class="nt">hardware</span><span class="p">:</span><span class="w"> </span><span class="s">"Open</span><span class="nv"> </span><span class="s">vSwitch"</span>
+<span class="w">        </span><span class="nt">interfaces</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">1</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"h1"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"host1</span><span class="nv"> </span><span class="s">container"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">office</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">2</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"h2"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"host2</span><span class="nv"> </span><span class="s">container"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">office</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">3</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"g1"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"guest1</span><span class="nv"> </span><span class="s">container"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guest</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">4</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"s1"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"services</span><span class="nv"> </span><span class="s">container"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">office</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">service-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">5</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"trunk"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"VLAN</span><span class="nv"> </span><span class="s">trunk</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">sw2"</span>
+<span class="w">                </span><span class="nt">tagged_vlans</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">office</span><span class="p p-Indicator">]</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">sw2</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">dp_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x2</span>
+<span class="w">        </span><span class="nt">hardware</span><span class="p">:</span><span class="w"> </span><span class="s">"Allied-Telesis"</span>
+<span class="w">        </span><span class="nt">interfaces</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">1</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"pi"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"raspberry</span><span class="nv"> </span><span class="s">pi"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">office</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">2</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"laptop"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"guest</span><span class="nv"> </span><span class="s">laptop"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guest</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">4</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"s1"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"services</span><span class="nv"> </span><span class="s">Laptop"</span>
+<span class="w">                </span><span class="nt">native_vlan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guest</span>
+<span class="w">                </span><span class="nt">acls_in</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">access-port-protect</span><span class="p p-Indicator">]</span>
+<span class="w">            </span><span class="nt">24</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"trunk"</span>
+<span class="w">                </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"VLAN</span><span class="nv"> </span><span class="s">trunk</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">sw1"</span>
+<span class="w">                </span><span class="nt">tagged_vlans</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">office</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">guest</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="acls-yaml">
+<div class="code-block-caption"><span class="caption-text">acls.yaml</span><a class="headerlink" href="#acls-yaml" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">acls</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">office-vlan-protect</span><span class="p">:</span>
+<span class="w">        </span><span class="c1"># Prevent IPv4 communication betwen Office/Guest networks</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x800</span><span class="w">      </span><span class="c1"># ipv4</span>
+<span class="w">              </span><span class="nt">ipv4_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.100.0/24</span>
+<span class="w">              </span><span class="nt">ipv4_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.200.0/24</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">        </span><span class="c1"># allow</span>
+
+<span class="w">    </span><span class="nt">access-port-protect</span><span class="p">:</span>
+<span class="w">        </span><span class="c1"># Drop dhcp servers</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x800</span><span class="w">      </span><span class="c1"># ipv4</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17</span><span class="w">        </span><span class="c1"># udp</span>
+<span class="w">              </span><span class="nt">udp_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">67</span><span class="w">         </span><span class="c1"># bootps</span>
+<span class="w">              </span><span class="nt">udp_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">68</span><span class="w">         </span><span class="c1"># bootpc</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="c1"># Drop dhcpv6 servers</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x86dd</span><span class="w">     </span><span class="c1"># ipv6</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17</span><span class="w">        </span><span class="c1"># udp</span>
+<span class="w">              </span><span class="nt">udp_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">547</span><span class="w">        </span><span class="c1"># dhcpv6-server</span>
+<span class="w">              </span><span class="nt">udp_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">546</span><span class="w">        </span><span class="c1"># dhcpv6-client</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="c1"># Drop icmpv6 RAs</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x86dd</span><span class="w">     </span><span class="c1"># ipv6</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">58</span><span class="w">        </span><span class="c1"># icmpv6</span>
+<span class="w">              </span><span class="nt">icmpv6_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">134</span><span class="w">    </span><span class="c1"># router advertisement</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="c1"># Drop SMTP</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x800</span><span class="w">      </span><span class="c1"># ipv4</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span><span class="w">         </span><span class="c1"># tcp</span>
+<span class="w">              </span><span class="nt">tcp_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span><span class="w">         </span><span class="c1"># smtp</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="c1"># Force DNS to our DNS server</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x800</span><span class="w">      </span><span class="c1"># ipv4</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">17</span><span class="w">        </span><span class="c1"># udp</span>
+<span class="w">              </span><span class="nt">udp_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">53</span><span class="w">         </span><span class="c1"># dns</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">output</span><span class="p">:</span>
+<span class="w">                      </span><span class="nt">set_fields</span><span class="p">:</span>
+<span class="w">                          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">eth_dst</span><span class="p">:</span><span class="w"> </span><span class="s">"72:b8:3c:4c:dc:4d"</span>
+<span class="w">                      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="s">"s1"</span><span class="w">  </span><span class="c1"># s1 container</span>
+<span class="w">        </span><span class="c1"># Force DNS to our DNS server</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x800</span><span class="w">      </span><span class="c1"># ipv4</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span><span class="w">         </span><span class="c1"># tcp</span>
+<span class="w">              </span><span class="nt">tcp_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">53</span><span class="w">         </span><span class="c1"># dns</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">output</span><span class="p">:</span>
+<span class="w">                      </span><span class="nt">set_fields</span><span class="p">:</span>
+<span class="w">                          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">eth_dst</span><span class="p">:</span><span class="w"> </span><span class="s">"72:b8:3c:4c:dc:4d"</span>
+<span class="w">                      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="s">"s1"</span><span class="w">  </span><span class="c1"># s1 container</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">        </span><span class="c1"># allow</span>
+
+<span class="w">    </span><span class="nt">service-port-protect</span><span class="p">:</span>
+<span class="w">        </span><span class="c1"># Drop icmpv6 RAs</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x86dd</span><span class="w">     </span><span class="c1"># ipv6</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">58</span><span class="w">        </span><span class="c1"># icmpv6</span>
+<span class="w">              </span><span class="nt">icmpv6_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">134</span><span class="w">    </span><span class="c1"># router advertisement</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="c1"># Drop SMTP</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">dl_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0x800</span><span class="w">      </span><span class="c1"># ipv4</span>
+<span class="w">              </span><span class="nt">nw_proto</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span><span class="w">         </span><span class="c1"># tcp</span>
+<span class="w">              </span><span class="nt">tcp_dst</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span><span class="w">         </span><span class="c1"># smtp</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span><span class="w">        </span><span class="c1"># drop</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">rule</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">actions</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">allow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span><span class="w">        </span><span class="c1"># allow</span>
+</pre></div>
+</div>
+</div>
+<p>The datapath ID may be specified as an integer or hex string (beginning with 0x).</p>
+<p>A port not explicitly defined in the YAML configuration file will be left down and will drop all packets.</p>
+<p><strong>Default Port and Configuration</strong></p>
+<p>Faucet uses port 6653 as the default listening port. You can customize this and other settings in the following configuration files:</p>
+<ul class="simple">
+<li><p><cite>/etc/default/faucet</cite></p></li>
+<li><p><cite>/etc/default/gauge</cite></p></li>
+<li><p><cite>/etc/faucet/ryu.conf</cite></p></li>
+</ul>
+<section id="configuration-options">
+<h3>Configuration options<a class="headerlink" href="#configuration-options" title="Link to this heading"></a></h3>
+<section id="top-level">
+<h4>Top Level<a class="headerlink" href="#top-level" title="Link to this heading"></a></h4>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">Faucet.yaml</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 10.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>acls</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration specific to acls. The keys are names of each acl, and the
+values are config dictionaries holding the acl’s configuration (see
+below).</p></td>
+</tr>
+<tr class="row-odd"><td><p>dps</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration specific to datapaths. The keys are names or dp_ids
+of each datapath, and the values are config dictionaries holding the
+datapath’s configuration (see below).</p></td>
+</tr>
+<tr class="row-even"><td><p>meters</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration specific to meters. The keys are names of each meter,
+and the values are config dictionaries holding the meter’s configuration
+(see below).</p></td>
+</tr>
+<tr class="row-odd"><td><p>routers</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration specific to routers. The keys are names of each router,
+and the values are config dictionaries holding the router’s
+configuration (see below).</p></td>
+</tr>
+<tr class="row-even"><td><p>version</p></td>
+<td><p>integer</p></td>
+<td><p>2</p></td>
+<td><p>The config version. 2 is the only supported version.</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlans</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration specific to vlans. The keys are names or vids of each
+vlan, and the values are config dictionaries holding the
+vlan’s configuration (see below).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dp">
+<h4>DP<a class="headerlink" href="#dp" title="Link to this heading"></a></h4>
+<p>DP configuration is entered in the ‘dps’ configuration block. The ‘dps’
+configuration contains a dictionary of configuration blocks each
+containing the configuration for one datapath. The keys can either be
+string names given to the datapath, or the OFP datapath id.</p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: {}</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>advertise_interval</p></td>
+<td><p>integer</p></td>
+<td><p>30</p></td>
+<td><p>How often to advertise (eg. IPv6 RAs)</p></td>
+</tr>
+<tr class="row-odd"><td><p>arp_neighbor_timeout</p></td>
+<td><p>integer</p></td>
+<td><p>250</p></td>
+<td><p>ARP and neighbour timeout in seconds</p></td>
+</tr>
+<tr class="row-even"><td><p>description</p></td>
+<td><p>string</p></td>
+<td><p>name</p></td>
+<td><p>Description of this datapath, strictly informational</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot1x</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>802.1X configuration (see below)</p></td>
+</tr>
+<tr class="row-even"><td><p>dp_id</p></td>
+<td><p>integer</p></td>
+<td><p>The configuration key</p></td>
+<td><p>The OFP datapath-id of this datapath</p></td>
+</tr>
+<tr class="row-odd"><td><p>drop_broadcast_source_address</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>If True, Faucet will drop any packet from a broadcast source address</p></td>
+</tr>
+<tr class="row-even"><td><p>drop_spoofed_faucet_mac</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>If True, Faucet will drop any packet it receives with an ethernet
+source address equal to a MAC address that Faucet is using.</p></td>
+</tr>
+<tr class="row-odd"><td><p>group_table</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If True, Faucet will use the OpenFlow Group tables to flood packets.
+This is an experimental feature that is not fully supported by all
+devices and may not interoperate with all features of faucet.</p></td>
+</tr>
+<tr class="row-even"><td><p>hardware</p></td>
+<td><p>string</p></td>
+<td><p>“Open vSwitch”</p></td>
+<td><p>The hardware model of the datapath. Defaults to “Open vSwitch”. Other
+options can be seen in the documentation for valve.py</p></td>
+</tr>
+<tr class="row-odd"><td><p>high_priority</p></td>
+<td><p>integer</p></td>
+<td><p>low_priority + 1 (9001)</p></td>
+<td><p>The high priority value.</p></td>
+</tr>
+<tr class="row-even"><td><p>highest_priority</p></td>
+<td><p>integer</p></td>
+<td><p>high_priority + 98 (9099)</p></td>
+<td><p>The highest priority number to use.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ignore_learn_ins</p></td>
+<td><p>integer</p></td>
+<td><p>10</p></td>
+<td><p>Ignore every approx nth packet for learning. 2 will ignore 1 out of 2
+packets; 3 will ignore 1 out of 3 packets. This limits control plane
+activity when learning new hosts rapidly. Flooding will still be done
+by the dataplane even with a packet is ignored for learning purposes.</p></td>
+</tr>
+<tr class="row-even"><td><p>interfaces</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration block for interface specific config (see below)</p></td>
+</tr>
+<tr class="row-odd"><td><p>interface_ranges</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Contains the config blocks for sets of multiple interfaces. The
+configuration entered here will be used as the defaults for these
+interfaces.  The defaults can be overwritten by configuring the
+interfaces individually, which will also inherit all defaults not
+specifically configured.
+For example, if the range specifies tagged_vlans: [1, 2, 3], and the
+individual interface specifies tagged_vlans: [4], the result will be
+tagged_vlans: [4]. The format for the configuration key is a comma
+separated string.  The elements can either be the name or number of
+an interface or a range of port numbers eg: “1-6,8,port9”.</p></td>
+</tr>
+<tr class="row-even"><td><p>learn_ban_timeout</p></td>
+<td><p>integer</p></td>
+<td><p>10</p></td>
+<td><p>When a host is rapidly moving between ports Faucet will stop learning
+mac addresses on one of the ports for this number of seconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p>learn_jitter</p></td>
+<td><p>integer</p></td>
+<td><p>10</p></td>
+<td><p>In order to reduce load on the controller Faucet will randomly vary the
+timeout for learnt mac addresses by up to this number of seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p>lldp_beacon</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration block for LLDP beacons</p></td>
+</tr>
+<tr class="row-odd"><td><p>low_priority</p></td>
+<td><p>integer</p></td>
+<td><p>low_priority + 9000 (9000)</p></td>
+<td><p>The low priority value.</p></td>
+</tr>
+<tr class="row-even"><td><p>lowest_priority</p></td>
+<td><p>integer</p></td>
+<td><p>priority_offset (0)</p></td>
+<td><p>The lowest priority number to use.</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_host_fib_retry_count</p></td>
+<td><p>integer</p></td>
+<td><p>10</p></td>
+<td><p>Limit the number of times Faucet will attempt to resolve a next-hop’s
+l2 address.</p></td>
+</tr>
+<tr class="row-even"><td><p>max_hosts_per_resolve_cycle</p></td>
+<td><p>integer</p></td>
+<td><p>5</p></td>
+<td><p>Limit the number of hosts resolved per cycle.</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_resolve_backoff_time</p></td>
+<td><p>integer</p></td>
+<td><p>32</p></td>
+<td><p>When resolving next hop l2 addresses, Faucet will back off
+exponentially until it reaches this value.</p></td>
+</tr>
+<tr class="row-even"><td><p>metrics_rate_limit_sec</p></td>
+<td><p>integer</p></td>
+<td><p>0</p></td>
+<td><p>Rate limit metric updates - don’t update metrics if last update
+was less than this many seconds ago.</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>string</p></td>
+<td><p>The configuration key</p></td>
+<td><p>A name to reference the datapath by.</p></td>
+</tr>
+<tr class="row-even"><td><p>ofchannel_log</p></td>
+<td><p>string</p></td>
+<td><p>None</p></td>
+<td><p>Name of logfile for openflow logs</p></td>
+</tr>
+<tr class="row-odd"><td><p>packetin_pps</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>Ask switch to rate limit packetin in pps.</p></td>
+</tr>
+<tr class="row-even"><td><p>slowpath_pps</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>Ask switch to rate limit slowpath in pps.</p></td>
+</tr>
+<tr class="row-odd"><td><p>priority_offset</p></td>
+<td><p>integer</p></td>
+<td><p>0</p></td>
+<td><p>Shift all priority values by this number.</p></td>
+</tr>
+<tr class="row-even"><td><p>proactive_learn_v4</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>Whether proactive learning is enabled for IPv4 nexthops</p></td>
+</tr>
+<tr class="row-odd"><td><p>proactive_learn_v6</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>Whether proactive learning is enabled for IPv6 nexthops</p></td>
+</tr>
+<tr class="row-even"><td><p>stack</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration block for stacking config, for loop protection (see
+below)</p></td>
+</tr>
+<tr class="row-odd"><td><p>timeout</p></td>
+<td><p>integer</p></td>
+<td><p>300</p></td>
+<td><p>Timeout for MAC address learning</p></td>
+</tr>
+<tr class="row-even"><td><p>use_idle_timeout</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Turn on/off the use of idle timeout for src_table, default OFF.</p></td>
+</tr>
+<tr class="row-odd"><td><p>table_sizes</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>For TFM based switches, size of each FAUCET table (any may be specified)</p></td>
+</tr>
+<tr class="row-even"><td><p>port_table_scale_factor</p></td>
+<td><p>float</p></td>
+<td><p>1.0</p></td>
+<td><p>For TFM based switches, and for tables that are sized by number of ports, scale size estimate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>global_vlan</p></td>
+<td><p>int</p></td>
+<td><p>2**11-1</p></td>
+<td><p>When global routing is enabled, FIB VID used internally</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stacking-dp">
+<h4>Stacking (DP)<a class="headerlink" href="#stacking-dp" title="Link to this heading"></a></h4>
+<p>Stacking is configured in the dp configuration block and in the interface
+configuration block. At the dp level the following attributes can be configured
+within the configuration block ‘stack’:</p>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: stack: {}</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>priority</p></td>
+<td><p>integer</p></td>
+<td><p>0</p></td>
+<td><p>Setting any value for stack priority indicates that this datapath
+should be the root for the stacking topology. When multiple stack DPs
+have a priority value applied, the root will be chosen as the DP with
+the lowest priority</p></td>
+</tr>
+<tr class="row-odd"><td><p>down_time_multiple</p></td>
+<td><p>integer</p></td>
+<td><p>3</p></td>
+<td><p>The down_time_multiple value determines the number of root update time
+intervals for a stack node to be considered healthy when not running.</p></td>
+</tr>
+<tr class="row-even"><td><p>min_stack_health</p></td>
+<td><p>float</p></td>
+<td><p>1.0</p></td>
+<td><p>Minimum percentage value of required UP stack ports for this stack node to
+be considered healthy. The default value of 1.0 is considered 100%.</p></td>
+</tr>
+<tr class="row-odd"><td><p>min_lacp_health</p></td>
+<td><p>float</p></td>
+<td><p>1.0</p></td>
+<td><p>Minimum percentage value of required UP stack ports for this stack node to
+be considered healthy. The default value of 1.0 is considered 100%.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lldp-dp">
+<h4>LLDP (DP)<a class="headerlink" href="#lldp-dp" title="Link to this heading"></a></h4>
+<p>LLDP beacons are configured in the dp and interface configuration blocks.</p>
+<p>LLDP beacons can be used to, among other things, facilitate physical
+troubleshooting (e.g. so that a standard cable tester can display port
+information), verify FAUCET stacking topology, and cue a phone to use
+the right voice VLAN.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While FAUCET can receive and log LLDP from other devices, FAUCET
+does not do spanning tree. Those LLDP packets will have no influence
+on FAUCET’s forwarding decisions.</p>
+</div>
+<p>The following attributes can be configured within the ‘lldp_beacon’
+configuration block at the dp level:</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: lldp_beacon: {}</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>system_name</p></td>
+<td><p>string</p></td>
+<td><p>The datapath name</p></td>
+<td><p>System name inside LLDP packet</p></td>
+</tr>
+<tr class="row-odd"><td><p>send_interval</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>Seconds between sending beacons</p></td>
+</tr>
+<tr class="row-even"><td><p>max_per_interval</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>The maximum number of beacons, across all ports to send each interval</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When stack ports are enabled FAUCET automatically configures LLDP
+with the default values for send_interval and max_per_interval to 5.</p>
+</div>
+</section>
+<section id="x-dp">
+<h4>802.1X (DP)<a class="headerlink" href="#x-dp" title="Link to this heading"></a></h4>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>802.1X support is experimental, and there may be incomplete features or bugs.
+If you find an issue please email the mailing list or create an Github issue.</p>
+</div>
+<p>Faucet implements 802.1X by forwarding EAPOL packets on the dataplane to a socket it is listening on.
+These packets are then passed through to a RADIUS server which performs the authentication
+and generates the reply message.</p>
+<p>For each instance of Faucet there is only one 802.1X speaker. This 802.1X speaker is configured by
+the options below.
+Except for the ‘nfv_sw_port’ option, the configuration for the speaker is configured using the first
+dp’s dot1x config dictionary. For all other dps only the ‘nfv_sw_port’ option is required with
+the others ignored.</p>
+<p>A basic network and configuration with two hosts may look like:</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="_images/8021X-conf-diagram.svg"><img alt="ACL network diagram" src="_images/8021X-conf-diagram.svg" style="width: 80%;" />
+</a>
+</figure>
+<p>A brief overview of the current state of the implementation:</p>
+<p>Implemented:</p>
+<ul class="simple">
+<li><p>EAP Types: MD5, PEAP, TLS, TTLS.</p></li>
+<li><p>Authentication session expiry default 3600 seconds.
+(configurable (per authentication) via returning the Session-Timeout attribute in the RADIUS Access-Accept message).</p></li>
+<li><p>Faucet connects to a single RADIUS server, and passes through all EAP messages.</p></li>
+<li><p>Client can end session with EAP-Logoff.</p></li>
+<li><p>Dynamic assignment of the native VLAN.
+Use RADIUS attribute Private-Group-Tunnel-ID in Radius Access-Accept with the name of the faucet VLAN.</p></li>
+</ul>
+<p>Not Supported (yet):</p>
+<ul class="simple">
+<li><p>RADIUS Accounting.</p></li>
+<li><p>Multiple RADIUS Servers.</p></li>
+<li><p>Other EAP types. E.g. FAST, …</p></li>
+<li><p>Dynamic assignment of ACL.</p></li>
+</ul>
+<p>802.1X port authentication is configured in the dp configuration block and in the interface
+configuration block. At the dp level the following attributes can be configured
+with the configuration block ‘dot1x’:</p>
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: dot1x: {}</span><a class="headerlink" href="#id8" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>nfv_intf</p></td>
+<td><p>str</p></td>
+<td></td>
+<td><p>The interface for Faucet to listen for EAP packets from the dataplane. - NOTE: Faucet will only use the config from the first dp</p></td>
+</tr>
+<tr class="row-odd"><td><p>nfv_sw_port</p></td>
+<td><p>int</p></td>
+<td></td>
+<td><p>Switch port number that connects to the Faucet server’s nfv_intf</p></td>
+</tr>
+<tr class="row-even"><td><p>radius_ip</p></td>
+<td><p>str</p></td>
+<td></td>
+<td><p>IP address of RADIUS Server the 802.1X speaker will authenticate with. - NOTE: Faucet will only use the config from the first dp</p></td>
+</tr>
+<tr class="row-odd"><td><p>radius_port</p></td>
+<td><p>int</p></td>
+<td><p>1812</p></td>
+<td><p>UDP port of RADIUS Server the 802.1X speaker will authenticate with. - NOTE: Faucet will only use the config from the first dp</p></td>
+</tr>
+<tr class="row-even"><td><p>radius_secret</p></td>
+<td><p>str</p></td>
+<td></td>
+<td><p>Shared secret used by the RADIUS server and the 802.1X speaker. - NOTE: Faucet will only use the config from the first dp</p></td>
+</tr>
+<tr class="row-odd"><td><p>noauth_acl</p></td>
+<td><p>str</p></td>
+<td><p>None</p></td>
+<td><p>The name of the defined ACL [refer to acls.yaml for more information] that will be set to all 802.1X ports by default, that is before any user is authenticated. - NOTE: Faucet will only use the config from the first dp</p></td>
+</tr>
+<tr class="row-even"><td><p>auth_acl</p></td>
+<td><p>str</p></td>
+<td><p>None</p></td>
+<td><p>The name of the defined ACL [refer to acls.yaml for more information] that will be set to an 802.1X port when a user authenticates. - NOTE: Faucet will only use the config from the first dp</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot1x_assigned</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>True, if this ACL can be dynamically assigned by a RADIUS server during 802.1X authentication.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="interfaces">
+<h4>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading"></a></h4>
+<p>Configuration for each interface is entered in the ‘interfaces’ configuration
+block within the config for the datapath. Each interface configuration block
+is a dictionary keyed by the interface name.</p>
+<p>Defaults for groups of interfaces can also be configured under the
+‘interface-ranges’ attribute within the datapath configuration block. These
+provide default values for a number of interfaces which can be overwritten with
+the config block for an individual interface. These are keyed with a string
+containing a comma separated list of OFP port numbers, interface names or with
+OFP port number ranges (eg. 1-6).</p>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: interfaces: &lt;interface name or OFP port number&gt;: {}</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>acl_in</p></td>
+<td><p>integer or string</p></td>
+<td><p>None</p></td>
+<td><p>Deprecated, replaced by acls_in which accepts a list.
+The acl that should be applied to all packets arriving on this port.
+referenced by name or list index</p></td>
+</tr>
+<tr class="row-odd"><td><p>acls_in</p></td>
+<td><p>a list of ACLs, as integers or strings</p></td>
+<td><p>None</p></td>
+<td><p>A list of ACLs that should be applied to all packets arriving on this port.
+referenced by name or list index. ACLs listed first take priority over
+those later in the list.</p></td>
+</tr>
+<tr class="row-even"><td><p>description</p></td>
+<td><p>string</p></td>
+<td><p>Name (which defaults to the configuration key)</p></td>
+<td><p>Description, purely informational</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot1x</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Enable 802.1X port authentication (NOTE: Requires ACL with dot1x_assigned attribute, for 802.1X Per User ACLs)</p></td>
+</tr>
+<tr class="row-even"><td><p>dot1x_acl</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Enable 802.1X ACL functionality on port (NOTE: Requires dot1x attribute)</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot1x_mab</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Enable 802.1X Mac Authentication Bypass on port (NOTE: Requires dot1x attribute)</p></td>
+</tr>
+<tr class="row-even"><td><p>enabled</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>Allow packets to be forwarded through this port.</p></td>
+</tr>
+<tr class="row-odd"><td><p>hairpin</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If True it allows packets arriving on this port to be output to this
+port. This is necessary to allow routing between two vlans on this
+port, or for use with a WIFI radio port.</p></td>
+</tr>
+<tr class="row-even"><td><p>lldp_beacon</p></td>
+<td><p>dictionary</p></td>
+<td><p>{}</p></td>
+<td><p>Configuration block for lldp configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p>loop_protect</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>if True, do simple (host/access port) loop protection on this port.</p></td>
+</tr>
+<tr class="row-even"><td><p>loop_protect_external</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>if True, do external (other switch) loop protection on this port.</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_hosts</p></td>
+<td><p>integer</p></td>
+<td><p>255</p></td>
+<td><p>the maximum number of mac addresses that can be learnt on this port.</p></td>
+</tr>
+<tr class="row-even"><td><p>mirror</p></td>
+<td><p>a list of integers or strings</p></td>
+<td><p>None</p></td>
+<td><p>Mirror all allowed packets recieved from (subject to ACLs),
+and all packets transmitted to, the ports specified
+(by name or by port number), to this port. If mirroring
+of denied by ACL packets is desired, use the ACL rule
+mirror option. The mirrored packets are from the perspective
+of hosts on the mirrored port (for example, a packet with a VLAN
+tag, transmitted to a host on a mirrored and untagged port,
+will be mirrored without its original VLAN tag).
+NOTE: If packets are exchanged between two ports that are both mirrored,
+depending on the OpenFlow switch, only one copy of the mirrored
+traffic may be sent (when a port sends a packet, not when the other
+receives it). This is because some implementations cannot send
+a packet more than once to the same port.</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>string</p></td>
+<td><p>The configuration key.</p></td>
+<td><p>a name to reference this port by.</p></td>
+</tr>
+<tr class="row-even"><td><p>native_vlan</p></td>
+<td><p>integer or string</p></td>
+<td><p>None</p></td>
+<td><p>The vlan associated with untagged packets arriving and leaving this
+interface.</p></td>
+</tr>
+<tr class="row-odd"><td><p>number</p></td>
+<td><p>integer</p></td>
+<td><p>The configuration key.</p></td>
+<td><p>The OFP port number for this port.</p></td>
+</tr>
+<tr class="row-even"><td><p>opstatus_reconf</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>If True, FAUCET will reconfigure the pipeline based on operational status of the port.</p></td>
+</tr>
+<tr class="row-odd"><td><p>output_only</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If True, no packets will be accepted from this port.</p></td>
+</tr>
+<tr class="row-even"><td><p>permanent_learn</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>When True Faucet will only learn the first MAC address on this
+interface. All packets with an ethernet src address not equal to that
+MAC address will be dropped.</p></td>
+</tr>
+<tr class="row-odd"><td><p>stack</p></td>
+<td><p>dictionary</p></td>
+<td><p>None</p></td>
+<td><p>configuration block for interface level stacking configuration</p></td>
+</tr>
+<tr class="row-even"><td><p>tagged_vlans</p></td>
+<td><p>list of integers or strings</p></td>
+<td><p>None</p></td>
+<td><p>The vlans associated with tagged packets arriving and leaving this
+interfaces.</p></td>
+</tr>
+<tr class="row-odd"><td><p>unicast_flood</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>If False unicast packets will not be flooded to this port.</p></td>
+</tr>
+<tr class="row-even"><td><p>restricted_bcast_arpnd</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If True, this port cannot send non-ARP/IPv6 ND broadcasts to other restricted_bcast_arpnd ports.</p></td>
+</tr>
+<tr class="row-odd"><td><p>coprocessor</p></td>
+<td><p>dictionary</p></td>
+<td><p>None</p></td>
+<td><p>When enabled (strategy: vlan_vid), a packet received on this port is injected directly
+into the FAUCET pipeline as if it were received on another port. Additionally, if a packet
+is received with a VLAN corresponding to a port (by default, VID 1001 to port 1 - offset
+is set with vlan_vid_base) the packet will be output to that port popping the outermost
+VLAN header.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stacking-interfaces">
+<h4>Stacking (Interfaces)<a class="headerlink" href="#stacking-interfaces" title="Link to this heading"></a></h4>
+<p>Stacking port configuration indicates how datapaths are connected when using
+stacking. The configuration is found under the ‘stack’ attribute of an
+interface configuration block. The following attributes can be configured:</p>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: interfaces: &lt;interface name or port number: stack: {}</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dp</p></td>
+<td><p>integer or string</p></td>
+<td><p>None</p></td>
+<td><p>The name or dp_id of the dp connected to this port</p></td>
+</tr>
+<tr class="row-odd"><td><p>port</p></td>
+<td><p>integer or string</p></td>
+<td><p>None</p></td>
+<td><p>The name or OFP port number of the interface on the remote dp connected
+to this interface.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lldp-interfaces">
+<h4>LLDP (Interfaces)<a class="headerlink" href="#lldp-interfaces" title="Link to this heading"></a></h4>
+<p>Interface specific configuration for LLDP.</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: interfaces: &lt;interface name or port number: lldp_beacon: {}</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enable</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Enable sending lldp beacons from this interface</p></td>
+</tr>
+<tr class="row-odd"><td><p>org_tlvs</p></td>
+<td><p>list</p></td>
+<td><p>[]</p></td>
+<td><p>Definitions of Organisational TLVs to add to LLDP beacons</p></td>
+</tr>
+<tr class="row-even"><td><p>port_descr</p></td>
+<td><p>string</p></td>
+<td><p>Interface description</p></td>
+<td><p>Port description to use in beacons from this interface</p></td>
+</tr>
+<tr class="row-odd"><td><p>system_name</p></td>
+<td><p>string</p></td>
+<td><p>lldp_beacon (dp) system name</p></td>
+<td><p>The System Name to use in beacons from this interface</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lldp-organisational-tlvs-interfaces">
+<h4>LLDP Organisational TLVs (Interfaces)<a class="headerlink" href="#lldp-organisational-tlvs-interfaces" title="Link to this heading"></a></h4>
+<p>Faucet allows defining organisational TLVs for LLDP beacons. These are configured
+in a list under lldp_beacons/org_tlvs at the interfaces level of configuration.</p>
+<p>Each list element contains a dictionary with the following elements:</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-text">dps: &lt;dp name or id&gt;: interfaces: &lt;interface name or port number: lldp_beacon: org_tlvs: - {}</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>info</p></td>
+<td><p>string</p></td>
+<td><p>None</p></td>
+<td><p>The info field of the tlv, as a hex string</p></td>
+</tr>
+<tr class="row-odd"><td><p>oui</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>The Organisationally Unique Identifier</p></td>
+</tr>
+<tr class="row-even"><td><p>subtype</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>The organizationally defined subtype</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="router">
+<h4>Router<a class="headerlink" href="#router" title="Link to this heading"></a></h4>
+<p>Routers config is used to allow routing between VLANs, and optionally BGP. Routers configuration
+is entered in the ‘routers’ configuration block at the top level of the faucet
+configuration file. Configuration for each router is an entry in the routers
+dictionary and is keyed by a name for the router. The following attributes can
+be configured:</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-text">routers: &lt;router name&gt;: {}</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>vlans</p></td>
+<td><p>list of integers or strings</p></td>
+<td><p>None</p></td>
+<td><p>Enables inter-vlan routing on the given VLANs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bgp</p></td>
+<td><p>BGP configuration.</p></td>
+<td><p>None</p></td>
+<td><p>See below for BGP configuration.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bgp">
+<span id="bgp-configuration"></span><h4>BGP<a class="headerlink" href="#bgp" title="Link to this heading"></a></h4>
+<p>Routers config to enable BGP routing.</p>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-text">routers: &lt;router name&gt;: {}</span><a class="headerlink" href="#id14" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>as</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>The local AS number to used when speaking BGP</p></td>
+</tr>
+<tr class="row-odd"><td><p>connect_mode</p></td>
+<td><p>string</p></td>
+<td><p>“passive”</p></td>
+<td><p>Must be “passive”</p></td>
+</tr>
+<tr class="row-even"><td><p>neighbor_addresses</p></td>
+<td><p>list of strings (IP addresses)</p></td>
+<td><p>None</p></td>
+<td><p>The list of BGP neighbours</p></td>
+</tr>
+<tr class="row-odd"><td><p>neighbor_as</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>The AS Number for the BGP neighbours</p></td>
+</tr>
+<tr class="row-even"><td><p>routerid</p></td>
+<td><p>string (IP address)</p></td>
+<td><p>None</p></td>
+<td><p>BGP router ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p>server_addresses</p></td>
+<td><p>list of strings (IP addresses)</p></td>
+<td><p>None</p></td>
+<td><p>IP addresses for FAUCET to listen for incoming BGP addresses.</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>Port to use for BGP sessions</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlan</p></td>
+<td><p>string</p></td>
+<td><p>None</p></td>
+<td><p>The VLAN to add/remove BGP routes from.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vlan">
+<h4>VLAN<a class="headerlink" href="#vlan" title="Link to this heading"></a></h4>
+<p>VLANs are configured in the ‘vlans’ configuration block at the top level of
+the faucet config file. The config for each vlan is an entry keyed by its vid
+or a name. The following attributes can be configured:</p>
+<table class="docutils align-default" id="id15">
+<caption><span class="caption-text">vlans: &lt;vlan name or vid&gt;: {}</span><a class="headerlink" href="#id15" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>acl_in</p></td>
+<td><p>string or integer</p></td>
+<td><p>None</p></td>
+<td><p>Deprecated, replaced by acls_in which accepts a list.
+The acl to be applied to all packets arriving on this vlan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>acls_in</p></td>
+<td><p>a list of ACLs, as integers or strings</p></td>
+<td><p>None</p></td>
+<td><p>The acl to be applied to all packets arriving on this vlan.
+ACLs listed first take priority over those later in the list.
+NOTE: packets from coprocessor port are not subject to vlan acls,
+because coprocessors intentionally bypass normal input processing
+including vlan acls and switch/route learning.</p></td>
+</tr>
+<tr class="row-even"><td><p>description</p></td>
+<td><p>string</p></td>
+<td><p>None</p></td>
+<td><p>Strictly informational</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot1x_assigned</p></td>
+<td><p>bool</p></td>
+<td><p>False</p></td>
+<td><p>True, if this VLAN can be dynamically assigned by a RADIUS server during 802.1X authentication.
+Otherwise False</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_vips</p></td>
+<td><p>list of strings (IP address prefixes)</p></td>
+<td><p>None</p></td>
+<td><p>The IP Address for Faucet’s routing interface on this vlan</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet_mac</p></td>
+<td><p>string (MAC address)</p></td>
+<td><p>None</p></td>
+<td><p>Set MAC for FAUCET VIPs on this VLAN</p></td>
+</tr>
+<tr class="row-even"><td><p>max_hosts</p></td>
+<td><p>integer</p></td>
+<td><p>255</p></td>
+<td><p>The maximum number of hosts that can be learnt on this vlan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>minimum_ip_size_check</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>If False, don’t check that IP packets have a payload (must be False for OVS trace/tutorial to work)</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>string</p></td>
+<td><p>the configuration key</p></td>
+<td><p>A name that can be used to refer to this vlan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>proactive_arp_limit</p></td>
+<td><p>integer</p></td>
+<td><p>2052</p></td>
+<td><p>Do not proactively ARP for hosts once this value has been reached
+(set to None for unlimited)</p></td>
+</tr>
+<tr class="row-even"><td><p>proactive_nd_limit</p></td>
+<td><p>integer</p></td>
+<td><p>2052</p></td>
+<td><p>Don’t proactively discover IPv6 hosts once this value has been reached
+(set to None for unlimited)</p></td>
+</tr>
+<tr class="row-odd"><td><p>routes</p></td>
+<td><p>list of routes</p></td>
+<td><p>None</p></td>
+<td><p>Static routes configured on this vlan (see below)</p></td>
+</tr>
+<tr class="row-even"><td><p>targeted_gw_resolution</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If True, and a gateway has been resolved, target the first re-resolution attempt to the same port rather than flooding.</p></td>
+</tr>
+<tr class="row-odd"><td><p>unicast_flood</p></td>
+<td><p>boolean</p></td>
+<td><p>True</p></td>
+<td><p>If False packets to unknown ethernet destination MAC addresses will be
+dropped rather than flooded.</p></td>
+</tr>
+<tr class="row-even"><td><p>vid</p></td>
+<td><p>integer</p></td>
+<td><p>the configuration key</p></td>
+<td><p>The vid for the vlan.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="static-routes">
+<h4>Static Routes<a class="headerlink" href="#static-routes" title="Link to this heading"></a></h4>
+<p>Static routes are given as a list. Each entry in the list contains a dictionary
+keyed with the keyword ‘route’ and contains a dictionary configuration block as
+follows:</p>
+<table class="docutils align-default" id="id16">
+<caption><span class="caption-text">vlans: &lt;vlan name or vid&gt;: routes: - route: {}</span><a class="headerlink" href="#id16" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ip_dst</p></td>
+<td><p>string (IP subnet)</p></td>
+<td><p>None</p></td>
+<td><p>The destination subnet.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ip_gw</p></td>
+<td><p>string (IP address)</p></td>
+<td><p>None</p></td>
+<td><p>The next hop for this route</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="meters">
+<span id="configuration-meters"></span><h4>Meters<a class="headerlink" href="#meters" title="Link to this heading"></a></h4>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Meters are platform dependent and not all functions may be available.</p>
+</div>
+<p>Meters are configured under the ‘meters’ configuration block. The meters block
+contains a dictionary of individual meters each keyed by its name.</p>
+<table class="docutils align-default" id="id17">
+<caption><span class="caption-text">meters: &lt;meter name&gt;:</span><a class="headerlink" href="#id17" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>meter_id</p></td>
+<td><p>int</p></td>
+<td></td>
+<td><p>Unique identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p>entry</p></td>
+<td><p>dictionary</p></td>
+<td></td>
+<td><p>Defines the meter actions. Details Below.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id18">
+<caption><span class="caption-text">: meters: &lt;meter name&gt;: entry:</span><a class="headerlink" href="#id18" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Desciption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>flags</p></td>
+<td><p>string or list of strings</p></td>
+<td><p>KBPS</p></td>
+<td><p>Possible values are ‘KBPS’ (Rate value in kb/s (kilo-bit per second).), ‘PKTPS’ (Rate value in packet/sec.), ‘BURST’ (Do burst size), ‘STATS’ (Collect statistics)</p></td>
+</tr>
+<tr class="row-odd"><td><p>bands</p></td>
+<td><p>list of bands (which are dictionaries, see below)</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default" id="id19">
+<caption><span class="caption-text">: meters: &lt;meter name&gt;: entry: bands:</span><a class="headerlink" href="#id19" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Desciption</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>string</p></td>
+<td></td>
+<td><p>‘DROP’ - drop apckets when the band rate is exceeded, or ‘DSCP_REMARK’- use a simple DiffServ policer to remark the DSCP field in the IP header of packets that exceed the band rate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>rate</p></td>
+<td><p>int</p></td>
+<td></td>
+<td><p>Rate for dropping or remarking packets, depending on the above type. Value is in KBPS or PKTPS flag depending on the flag set.</p></td>
+</tr>
+<tr class="row-even"><td><p>burst_size</p></td>
+<td><p>int</p></td>
+<td></td>
+<td><p>Only used if flags includes BURST. Indicates the length of packet or byte burst to consider for applying the meter.</p></td>
+</tr>
+<tr class="row-odd"><td><p>prec_level</p></td>
+<td><p>int</p></td>
+<td></td>
+<td><p>Only used if type is DSCP_REMARK. The amount by which the drop precedence should be increased.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="acls">
+<h4>ACLs<a class="headerlink" href="#acls" title="Link to this heading"></a></h4>
+<p>ACLs are configured under the ‘acls’ configuration block. The acls block
+contains a dictionary of individual acls each keyed by its name.</p>
+<p>Each acl contains a list of rules: a packet will have the first matching rule
+applied to it.</p>
+<p>Each rule is a dictionary containing the single key ‘rule’ with matches
+and actions. Matches are key/values based on the <a class="reference external" href="https://ryu.readthedocs.io/en/latest/app/ofctl_rest.html#reference-description-of-match-and-actions">ryu RESTFul API.</a>
+Actions is a dictionary of actions to apply upon match.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When setting allow to true, the packet will be submitted to the
+next table AFTER having the output actions applied to it.</p>
+</div>
+<table class="docutils align-default" id="id20">
+<caption><span class="caption-text">: acls: &lt;acl name&gt;: - rule: actions: {}</span><a class="headerlink" href="#id20" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allow</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If True allow the packet to continue through the Faucet pipeline, if
+False drop the packet.</p></td>
+</tr>
+<tr class="row-odd"><td><p>force_port_vlan</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>if True, don’t verify VLAN/port association.</p></td>
+</tr>
+<tr class="row-even"><td><p>cookie</p></td>
+<td><p>int, 0-2**16</p></td>
+<td><p>defaults to datapath cookie value</p></td>
+<td><p>If set, cookie on this flow will be set to this value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>meter</p></td>
+<td><p>string</p></td>
+<td><p>None</p></td>
+<td><p>Meter to apply to the packet</p></td>
+</tr>
+<tr class="row-even"><td><p>mirror</p></td>
+<td><p>string or integer</p></td>
+<td><p>None</p></td>
+<td><p>Copy the packet, before any modifications, to the specified port (NOTE: ACL mirroring is done in input direction only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>output</p></td>
+<td><p>dictionary or list</p></td>
+<td><p>None</p></td>
+<td><p>Used to apply more specific output actions for an ACL</p></td>
+</tr>
+<tr class="row-even"><td><p>ct</p></td>
+<td><p>dictionary</p></td>
+<td><p>None</p></td>
+<td><p>Used to apply connection tracking to the specified flow.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The output action contains a dictionary with the following elements:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using the dictionary format, Faucet will
+build the actions in the following order: pop_vlans, vlan_vids, swap_vid,
+vlan_vids, set_fields, port, ports and then failover. The ACL dictionary
+format also restricts using port &amp; ports, vlan_vid &amp; vlan_vids at the same time.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using the list format, the output actions will be applied in the
+user defined order.</p>
+</div>
+<table class="docutils align-default" id="id21">
+<caption><span class="caption-text">: acls: &lt;acl name&gt;: - rule: actions: output: {}</span><a class="headerlink" href="#id21" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>set_fields</p></td>
+<td><p>list of dictionaries</p></td>
+<td><p>None</p></td>
+<td><p>A list of fields to set with values, eg. eth_dst: “1:2:3:4:5:6”</p></td>
+</tr>
+<tr class="row-odd"><td><p>port</p></td>
+<td><p>integer or string</p></td>
+<td><p>None</p></td>
+<td><p>The port to output the packet to.</p></td>
+</tr>
+<tr class="row-even"><td><p>ports</p></td>
+<td><p>list of [ integer or string ]</p></td>
+<td><p>None</p></td>
+<td><p>The list of ports the packet will be output through.</p></td>
+</tr>
+<tr class="row-odd"><td><p>pop_vlans</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>Pop vlan tag before output.</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_vid</p></td>
+<td><p>integer</p></td>
+<td><p>False</p></td>
+<td><p>Push vlan tag before output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>swap_vid</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>Rewrite the vlan vid of the packet when outputting</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_vids</p></td>
+<td><p>list of [ integer or {vid: integer, eth_type: integer} ]</p></td>
+<td><p>None</p></td>
+<td><p>Push vlan tags on output, with optional eth_type.</p></td>
+</tr>
+<tr class="row-odd"><td><p>failover</p></td>
+<td><p>dictionary</p></td>
+<td><p>None</p></td>
+<td><p>Output with a failover port (see below).</p></td>
+</tr>
+<tr class="row-even"><td><p>tunnel</p></td>
+<td><p>dictionary</p></td>
+<td><p>None</p></td>
+<td><p>Generic port output to any port in the stack</p></td>
+</tr>
+</tbody>
+</table>
+<p>Failover is an experimental option, but can be configured as follows:</p>
+<table class="docutils align-default" id="id22">
+<caption><span class="caption-text">: acls: &lt;acl name&gt;: - rule: actions: output: failover: {}</span><a class="headerlink" href="#id22" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>group_id</p></td>
+<td><p>integer</p></td>
+<td><p>None</p></td>
+<td><p>The OFP group id to use for the failover group</p></td>
+</tr>
+<tr class="row-odd"><td><p>ports</p></td>
+<td><p>list</p></td>
+<td><p>None</p></td>
+<td><p>The list of ports the packet can be output through.</p></td>
+</tr>
+</tbody>
+</table>
+<p>A tunnel ACL will encapsulate a packet before sending it through the stack topology.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently tunnel ACLs only support VLAN encapsulation.</p>
+</div>
+<table class="docutils align-default" id="id23">
+<caption><span class="caption-text">: acls: &lt;acl name&gt;: - rule: actions: output: tunnel: {}</span><a class="headerlink" href="#id23" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Attribute</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>str</p></td>
+<td><p>‘vlan’</p></td>
+<td><p>The encapsulation type for the packet. Default is to encapsulate using QinQ.</p></td>
+</tr>
+<tr class="row-odd"><td><p>tunnel_id</p></td>
+<td><p>int/str</p></td>
+<td><p>VID that is greater than the largest configured VID</p></td>
+<td><p>The ID for the encapsulation type</p></td>
+</tr>
+<tr class="row-even"><td><p>dp</p></td>
+<td><p>int/str</p></td>
+<td><p>None</p></td>
+<td><p>The name or dp_id of the dp where the output port belongs</p></td>
+</tr>
+<tr class="row-odd"><td><p>port</p></td>
+<td><p>int/str</p></td>
+<td><p>None</p></td>
+<td><p>The name or port number of the interface on the remote DP to output the packet</p></td>
+</tr>
+<tr class="row-even"><td><p>exit_instructions</p></td>
+<td><p>list</p></td>
+<td><p>None</p></td>
+<td><p>An additional list of output actions to apply to the packet after decapsulating from the tunnel and before outputting to the destination. This is in the form of the ordered ACL output actions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>maintain_encapsulation</p></td>
+<td><p>bool</p></td>
+<td><p>False</p></td>
+<td><p>Forces the tunnel encapsulation to be kept on the packet upon exiting the tunnel</p></td>
+</tr>
+<tr class="row-even"><td><p>bi_directional</p></td>
+<td><p>bool</p></td>
+<td><p>False</p></td>
+<td><p>If true, configures a reverse path (from the destination to the source) indicated by a different VLAN_PCP using the same tunnel ID</p></td>
+</tr>
+<tr class="row-odd"><td><p>reverse</p></td>
+<td><p>bool</p></td>
+<td><p>False</p></td>
+<td><p>If true, configures the tunnel to be solely a ‘reverse’ tunnel. Indicated by a different VLAN_PCP, potentially using a used tunnel ID. This provides a more general reverse tunnel output that can go to a different destination.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="gauge-configuration">
+<span id="id2"></span><h2>Gauge configuration<a class="headerlink" href="#gauge-configuration" title="Link to this heading"></a></h2>
+<p>Gauge is configured similarly with, <code class="docutils literal notranslate"><span class="pre">gauge.yaml</span></code>.
+The following is an example demonstrating a few common features:</p>
+<div class="literal-block-wrapper docutils container" id="gauge-yaml">
+<div class="code-block-caption"><span class="caption-text">gauge.yaml</span><a class="headerlink" href="#gauge-yaml" title="Link to this code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="c1"># Recommended configuration is Prometheus for all monitoring, with all_dps: true</span>
+<span class="nt">faucet_configs</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'/etc/faucet/faucet.yaml'</span>
+<span class="nt">watchers</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">port_status_poller</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">'port_state'</span>
+<span class="w">        </span><span class="nt">all_dps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="c1"># dps: ['sw1', 'sw2']</span>
+<span class="w">        </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="s">'prometheus'</span>
+<span class="w">    </span><span class="nt">port_stats_poller</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">'port_stats'</span>
+<span class="w">        </span><span class="nt">all_dps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="c1"># dps: ['sw1', 'sw2']</span>
+<span class="w">        </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">        </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="s">'prometheus'</span>
+<span class="w">    </span><span class="nt">flow_table_poller</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">'flow_table'</span>
+<span class="w">        </span><span class="nt">all_dps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
+<span class="w">        </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="s">'prometheus'</span>
+<span class="nt">dbs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">prometheus</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">'prometheus'</span>
+<span class="w">        </span><span class="nt">prometheus_addr</span><span class="p">:</span><span class="w"> </span><span class="s">'0.0.0.0'</span>
+<span class="w">        </span><span class="nt">prometheus_port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9303</span>
+<span class="w">    </span><span class="nt">ft_file</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">'text'</span>
+<span class="w">        </span><span class="nt">compress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">'flow_tables'</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="verifying-configuration">
+<h2>Verifying configuration<a class="headerlink" href="#verifying-configuration" title="Link to this heading"></a></h2>
+<p>You can verify that your configuration is correct with the <code class="docutils literal notranslate"><span class="pre">check_faucet_config</span></code> script:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">check_faucet_config /etc/faucet/faucet.yaml</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-examples">
+<h2>Configuration examples<a class="headerlink" href="#configuration-examples" title="Link to this heading"></a></h2>
+<p>For complete working examples of configuration features, see the unit tests, <code class="docutils literal notranslate"><span class="pre">tests/faucet_mininet_test.py</span></code>.
+For example, <code class="docutils literal notranslate"><span class="pre">FaucetUntaggedACLTest</span></code> shows how to configure an ACL to block a TCP port,
+<code class="docutils literal notranslate"><span class="pre">FaucetTaggedIPv4RouteTest</span></code> shows how to configure static IPv4 routing.</p>
+</section>
+<section id="applying-configuration-updates">
+<h2>Applying configuration updates<a class="headerlink" href="#applying-configuration-updates" title="Link to this heading"></a></h2>
+<p>You can update FAUCET’s configuration by sending it a HUP signal.
+This will cause it to apply the minimum number of flow changes to the switch(es), to implement the change.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pkill -HUP -f faucet.faucet</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-in-separate-files">
+<h2>Configuration in separate files<a class="headerlink" href="#configuration-in-separate-files" title="Link to this heading"></a></h2>
+<p>Extra DP, VLAN or ACL data can also be separated into different files and included into the main configuration file, as shown below. The <code class="docutils literal notranslate"><span class="pre">include</span></code> field is used for configuration files which are required to be loaded, and Faucet will log an error if there was a problem while loading a file. Files listed on <code class="docutils literal notranslate"><span class="pre">include-optional</span></code> will simply be skipped and a warning will be logged instead.</p>
+<p>Files are parsed in order, and both absolute and relative (to the configuration file) paths are allowed. DPs, VLANs or ACLs defined in subsequent files overwrite previously defined ones with the same name.</p>
+<p><code class="docutils literal notranslate"><span class="pre">faucet.yaml</span></code></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">include</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/etc/faucet/dps.yaml</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/etc/faucet/vlans.yaml</span>
+
+<span class="nt">include-optional</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">acls.yaml</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dps.yaml</span></code></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Recursive include is allowed, if needed.</span>
+<span class="c1"># Again, relative paths are relative to this configuration file.</span>
+<span class="nt">include-optional</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">override.yaml</span>
+
+<span class="nt">dps</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">test-switch-1</span><span class="p">:</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<span class="w">    </span><span class="nt">test-switch-2</span><span class="p">:</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</pre></div>
+</div>
+</section>
+<section id="environment-variables">
+<span id="env-vars"></span><h2>Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
+<p>You can use environment variables to override default behaviour of faucet
+such as paths for configuration files and port numbers.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 10.0%" />
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment Variable</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FAUCET_CONFIG</p></td>
+<td><p>Colon-separated list of file paths</p></td>
+<td><div class="line-block">
+<div class="line">/etc/faucet/faucet.yaml:</div>
+<div class="line">/etc/ryu/faucet/faucet.yaml</div>
+</div>
+</td>
+<td><p>Faucet will load its configuration from the first valid file in list</p></td>
+</tr>
+<tr class="row-odd"><td><p>FAUCET_STACK_ROOT_STATE_UPDATE_TIME</p></td>
+<td><p>int</p></td>
+<td><p>10</p></td>
+<td><p>Configures the number of seconds to wait before checking stack root health. If the current root is unhealthy, a new root will be nominated.
+If set to 0, Faucet will not check root node health.</p></td>
+</tr>
+<tr class="row-even"><td><p>FAUCET_CONFIG_AUTO_REVERT</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If true, Faucet will attempt to revert a bad config file back to the last known good version.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FAUCET_CONFIG_STAT_RELOAD</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If true, faucet will automatically reload itself and apply new configuration when FAUCET_CONFIG changes</p></td>
+</tr>
+<tr class="row-even"><td><p>FAUCET_LOG_LEVEL</p></td>
+<td><p><a class="reference external" href="https://docs.python.org/3/library/logging.html#levels">Python log level</a></p></td>
+<td><p>INFO</p></td>
+<td><p>Log verbosity</p></td>
+</tr>
+<tr class="row-odd"><td><p>FAUCET_LOG</p></td>
+<td><p>File path or STDOUT or STDERR</p></td>
+<td><div class="line-block">
+<div class="line">/var/log/faucet/</div>
+<div class="line">faucet.log</div>
+</div>
+</td>
+<td><p>Location for faucet to log messages to, can be special values STDOUT or STDERR</p></td>
+</tr>
+<tr class="row-even"><td><p>FAUCET_EXCEPTION_LOG</p></td>
+<td><p>File path  or STDOUT or STDERR</p></td>
+<td><div class="line-block">
+<div class="line">/var/log/faucet/</div>
+<div class="line">faucet_exception.log</div>
+</div>
+</td>
+<td><p>Location for faucet log to log exceptions to, can be special values STDOUT or STDERR</p></td>
+</tr>
+<tr class="row-odd"><td><p>FAUCET_EVENT_SOCK</p></td>
+<td><p>Socket path</p></td>
+<td></td>
+<td><p>Location to a UNIX socket where faucet will write events to, or empty to disable events</p></td>
+</tr>
+<tr class="row-even"><td><p>FAUCET_EVENT_SOCK_HEARTBEAT</p></td>
+<td><p>seconds</p></td>
+<td><p>0</p></td>
+<td><p>If set to a value greater than 0, it emits a dummy event every n seconds so that faucet knows if the event socket connection is broken and closes the connection on it’s side.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FAUCET_PROMETHEUS_PORT</p></td>
+<td><p>Port</p></td>
+<td><p>9302</p></td>
+<td><p>TCP port to listen on for faucet prometheus client</p></td>
+</tr>
+<tr class="row-even"><td><p>FAUCET_PROMETHEUS_ADDR</p></td>
+<td><p>IP address</p></td>
+<td><p>0.0.0.0</p></td>
+<td><p>IP address to listen on for faucet prometheus client</p></td>
+</tr>
+<tr class="row-odd"><td><p>GAUGE_CONFIG</p></td>
+<td><p>Colon-separated list of file paths</p></td>
+<td><div class="line-block">
+<div class="line">/etc/faucet/gauge.yaml:</div>
+<div class="line">/etc/ryu/faucet/gauge.yaml</div>
+</div>
+</td>
+<td><p>Guage will load it’s configuration from the first valid file in list</p></td>
+</tr>
+<tr class="row-even"><td><p>GAUGE_CONFIG_STAT_RELOAD</p></td>
+<td><p>boolean</p></td>
+<td><p>False</p></td>
+<td><p>If true, gauge will automatically reload itself and apply new configuration when GAUGE_CONFIG changes</p></td>
+</tr>
+<tr class="row-odd"><td><p>GAUGE_LOG_LEVEL</p></td>
+<td><p><a class="reference external" href="https://docs.python.org/3/library/logging.html#levels">Python log level</a></p></td>
+<td><p>INFO</p></td>
+<td><p>Log verbosity</p></td>
+</tr>
+<tr class="row-even"><td><p>GAUGE_LOG</p></td>
+<td><p>File path or STDOUT or STDERR</p></td>
+<td><div class="line-block">
+<div class="line">/var/log/faucet/</div>
+<div class="line">gauge.log</div>
+</div>
+</td>
+<td><p>Location for gauge to log messages to, can be special values STDOUT or STDERR</p></td>
+</tr>
+<tr class="row-odd"><td><p>GAUGE_EXCEPTION_LOG</p></td>
+<td><p>File path or STDOUT or STDERR</p></td>
+<td><div class="line-block">
+<div class="line">/var/log/faucet/</div>
+<div class="line">gauge_exception.log</div>
+</div>
+</td>
+<td><p>Location for faucet log to log exceptions to, can be special values STDOUT or STDERR</p></td>
+</tr>
+<tr class="row-even"><td><p>GAUGE_PROMETHEUS_ADDR</p></td>
+<td><p>IP address</p></td>
+<td><p>0.0.0.0</p></td>
+<td><p>IP address to listen on for gauge prometheus client</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="monitoring.html" class="btn btn-neutral float-right" title="Monitoring" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, Faucet Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

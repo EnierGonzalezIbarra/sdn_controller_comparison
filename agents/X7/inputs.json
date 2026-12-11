@@ -1,0 +1,7 @@
+[
+  {"from": "M0", "path": "tasks/X7.md", "sha256": "eee644a9cd418fe00ad73043db6fba0d2b8bdaa380e0e9a70c6f7c57bb11b677"},
+  {"from": "M0", "path": "shared/plan_v1.md", "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"},
+  {"from": "M0", "path": "shared/plan_v2.md", "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"},
+  {"from": "X2/M0", "path": "shared/versions.lock.yaml", "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537"},
+  {"from": "M0", "path": "shared/decisions.md", "sha256": "26aa5b016d9f69246bb2fcb67c66d104e4679c919360841461e869645f841f7d"}
+]

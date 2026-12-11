@@ -1,0 +1,10 @@
+id,statement,type,evidence_path,reference_key,confidence,status
+C-M0-001,Las puertas G0 y G1 fueron cruzadas conforme a las condiciones del plan v2, fact,../../shared/decisions.md,,high,verified
+C-M0-002,X1 quedó APPROVED tras dos ciclos de revisión (v1 APROBADO CON CAMBIOS; v1.1 APROBADO), fact,evidence/logs/validator_output.txt,,high,verified
+C-M0-003,X2 quedó APPROVED tras dos ciclos de revisión (v1 APROBADO CON CAMBIOS; v1.1 APROBADO), fact,evidence/logs/validator_output.txt,,high,verified
+C-M0-004,shared/versions.lock.yaml se publicó desde la propuesta aprobada de X2 v1.1 congelando 2026-12-10, fact,../../shared/versions.lock.yaml,,high,verified
+C-M0-005,El entorno no dispone de docker Mininet Open vSwitch ni tshark por lo que las fases de medición quedan bloqueadas (D-001), fact,evidence/logs/validator_output.txt,,high,verified
+C-M0-006,Dos actualizaciones del plan v1: os-ken 5.0.0 con eventlet eliminado en release y TFS v8.0.0 confirmada como tag en GitLab, fact,../../shared/versions.lock.yaml,,high,verified
+C-M0-007,X7 entregó y firmó el pre-registro analysis_plan.md con firma sha256 e6032657c8fab48215fb29a6e98a99eca68e4ffd85b47d0feb6e92168bab2f83 verificada por R4 en dos ciclos, fact,../X7/analysis_plan.md,,high,verified
+C-M0-008,X8 cubrió la parte documental de H e I con 74 CVEs incluidos bajo criterio pre-escrito y muestra de R5 15/15 coincidente con NVD, fact,../X8/cve_history.csv,,high,verified
+C-M0-009,La rúbrica de desarrollabilidad quedó APROBADA por R3 en v1.1 liberando a X9a y X9b, fact,../R3/reviews/R3-on-rubric-v2.md,,high,verified

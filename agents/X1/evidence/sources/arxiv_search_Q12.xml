@@ -1,0 +1,266 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/aOS41VjZMdmzjdMnVSkcVEnpyqA</id>
+  <title>arXiv Query: search_query=all:SDN AND all:controller AND all:benchmarking&amp;id_list=&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-10T20:51:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:SDN+AND+(all:controller+AND+all:benchmarking)&amp;start=0&amp;max_results=10&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>24</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35585v1</id>
+    <title>Resource versus Responsiveness: Benchmarking SDN Controller Runtimes for a Moving-Target-Defense Control Plane at Scale</title>
+    <updated>2026-09-28T16:38:30Z</updated>
+    <link href="https://arxiv.org/abs/2609.35585v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35585v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Network Moving Target Defense (MTD) built on Software-Defined Networking (SDN) continuously rotates host-facing addresses to invalidate an attacker's reconnaissance. Each rotation creates a burst of control-plane mutations, while new connections may simultaneously require reactive flow installation. Yet SDN controller runtime is usually treated as an implementation detail in the MTD literature. We show that it materially affects performance. We port the same Continuity-Preserving Address Mutation (CPAM) logic to three widely used controllers: Ryu (single-threaded cooperative Python), OpenDaylight, and ONOS (both multi-threaded JVM), and evaluate them on an identical 500-host campus fabric using an RFC 8456-aligned methodology with ten runs per controller. All three provide near-zero loss, sub-millisecond jitter, and preserve established sessions, but their control-plane behavior differs sharply. OpenDaylight and ONOS keep reactive latency low and stable, whereas Ryu serializes reactive flow installation behind periodic rotation work, increasing reactive RTT by about 100x and causing a small number of setup-time failures. Ryu uses far less memory, while ONOS achieves OpenDaylight-class reactive latency with the lowest CPU utilization of the three and a smaller live heap than OpenDaylight. These results expose distinct resource-versus-responsiveness operating points and show that controller selection should be treated as a first-class design decision in SDN-based MTD.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T16:38:30Z</published>
+    <arxiv:comment>Preprint. 8 figures, 3 tables. Extends our preliminary DSN-S 2026 work on CPAM with a three-controller evaluation of Ryu, OpenDaylight, and ONOS on a 500-host SDN testbed</arxiv:comment>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Souhail Chakkour</name>
+    </author>
+    <author>
+      <name>Umesh Biswas</name>
+    </author>
+    <author>
+      <name>Charan Gudla</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1902.04491v1</id>
+    <title>SDN Controllers: Benchmarking &amp; Performance Evaluation</title>
+    <updated>2019-02-12T16:54:09Z</updated>
+    <link href="https://arxiv.org/abs/1902.04491v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1902.04491v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Software Defined Networks offer flexible and intelligent network operations by splitting a traditional network into a centralized control plane and a programmable data plane. The intelligent control plane is responsible for providing flow paths to switches and optimizes network performance. The controller in the control plane is the fundamental element used for all operations of data plane management. Hence, the performance and capabilities of the controller itself are extremely important. Furthermore, the tools used to benchmark their performance must be accurate and effective in measuring different evaluation parameters. There are dozens of controller proposals available in existing literature. However, there is no quantitative comparative analysis for them. In this article, we present a comprehensive qualitative comparison of different SDN controllers, along with a quantitative analysis of their performance in different network scenarios. More specifically, we categorize and classify 34 controllers based on their capabilities, and present a qualitative comparison of their properties. We also discuss in-depth capabilities of benchmarking tools used for SDN controllers, along with best practices for quantitative controller evaluation. This work uses three benchmarking tools to compare nine controllers against multiple criteria. Finally, we discuss detailed research findings on the performance, benchmarking criteria, and evaluation testbeds for SDN controllers.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-02-12T16:54:09Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Liehuang Zhu</name>
+    </author>
+    <author>
+      <name>Md Monjurul Karim</name>
+    </author>
+    <author>
+      <name>Kashif Sharif</name>
+    </author>
+    <author>
+      <name>Fan Li</name>
+    </author>
+    <author>
+      <name>Xiaojiang Du</name>
+    </author>
+    <author>
+      <name>Mohsen Guizani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.23816v1</id>
+    <title>SDNator is Not Another SDN Controller: Enabling Extensible Data-Driven Control in Cyber-Physical Systems</title>
+    <updated>2026-05-22T16:16:59Z</updated>
+    <link href="https://arxiv.org/abs/2605.23816v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.23816v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An SDN-like centralized control architecture is increasingly popular and has been widely explored in cyber-physical systems (CPS) such as manufacturing, internet-of-things, and autonomous vehicle systems for higher flexibility, programmability and scalability. However, no existing frameworks can offer domain-agnostic, easily extensible support for data-driven CPS applications. In this work, we design, implement, and open-source \textit{SDNator}, the first framework to enable extensible, data-driven control in CPS. SDNator embraces an application- and data-driven design where applications function as data consumers and producers to collectively define the workflows of the controller. SDNator also incorporates two data store backends to support both event-driven and data-driven programming patterns. Benchmarks show that SDNator is highly scalable, and delivers comparable performance to Ryu, a widely used SDN controller.
+  Moreover, we demonstrate the capabilities and usability of SDNator through our case studies of manufacturing and networking systems. By integrating applications from respective domains, we build different ``controllers'' for different scenarios. Most notably, we leverage SDNator to implement the first digital-twin-equipped central controller for additive manufacturing fleets. We show through extensive and realistic simulations that SDNator-based scheduling can (1) significantly shorten production time and improve reliability in the presence of anomalies compared to decentralized approaches, and (2) flexibly adjust and optimize production plans upon urgent requests such as producing Personal Protective Equipment during the COVID-19 pandemic.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-22T16:16:59Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Y. Lin</name>
+    </author>
+    <author>
+      <name>R. Zhang</name>
+    </author>
+    <author>
+      <name>E. Balta</name>
+    </author>
+    <author>
+      <name>X. Zhu</name>
+    </author>
+    <author>
+      <name>J. Zhang</name>
+    </author>
+    <author>
+      <name>K. Barton</name>
+    </author>
+    <author>
+      <name>D. Tilbury</name>
+    </author>
+    <author>
+      <name>Z. Mao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2001.10022v1</id>
+    <title>Actor-Based Model Checking for SDN Networks</title>
+    <updated>2020-01-27T19:06:29Z</updated>
+    <link href="https://arxiv.org/abs/2001.10022v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2001.10022v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Software-Defined Networking (SDN) is a networking paradigm that has become increasingly popular in the last decade. The unprecedented control over the global behavior of the network it provides opens a range of new opportunities for formal methods and much work has appeared in the last few years on providing bridges between SDN and verification. This article advances this research line and provides a link between SDN and traditional work on formal methods for verification of concurrent and distributed software---actor-based modelling. We show how SDN programs can be seamlessly modelled using \emph{actors}, and thus existing advanced model checking techniques developed for actors can be directly applied to verify a range of properties of SDN networks, including consistency of flow tables, violation of safety policies, and forwarding loops. Our model checker for SDN networks is available through an online web interface, that also provides the SDN actor-models for a number of well-known SDN benchmarks.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-01-27T19:06:29Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Elvira Albert</name>
+    </author>
+    <author>
+      <name>Miguel Gómez-Zamalloa</name>
+    </author>
+    <author>
+      <name>Miguel Isabel</name>
+    </author>
+    <author>
+      <name>Albert Rubio</name>
+    </author>
+    <author>
+      <name>Matteo Sammartino</name>
+    </author>
+    <author>
+      <name>Alexandra Silva</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.05888v1</id>
+    <title>Sdn Intrusion Detection Using Machine Learning Method</title>
+    <updated>2024-11-08T12:19:50Z</updated>
+    <link href="https://arxiv.org/abs/2411.05888v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.05888v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Software-defined network (SDN) is a new approach that allows network control to become directly programmable, and the underlying infrastructure can be abstracted from applications and network services. Control plane). When it comes to security, the centralization that this demands is ripe for a variety of cyber threats that are not typically seen in other network architectures. The authors in this research developed a novel machine-learning method to capture infections in networks. We applied the classifier to the UNSW-NB 15 intrusion detection benchmark and trained a model with this data. Random Forest and Decision Tree are classifiers used to assess with Gradient Boosting and AdaBoost. Out of these best-performing models was Gradient Boosting with an accuracy, recall, and F1 score of 99.87%,100%, and 99.85%, respectively, which makes it reliable in the detection of intrusions for SDN networks. The second best-performing classifier was also a Random Forest with 99.38% of accuracy, followed by Ada Boost and Decision Tree. The research shows that the reason that Gradient Boosting is so effective in this task is that it combines weak learners and creates a strong ensemble model that can predict if traffic belongs to a normal or malicious one with high accuracy. This paper indicates that the GBDT-IDS model is able to improve network security significantly and has better features in terms of both real-time detection accuracy and low false positive rates. In future work, we will integrate this model into live SDN space to observe its application and scalability. This research serves as an initial base on which one can make further strides forward to enhance security in SDN using ML techniques and have more secure, resilient networks.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-08T12:19:50Z</published>
+    <arxiv:comment>15 Pages, 14 Figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Muhammad Zawad Mahmud</name>
+    </author>
+    <author>
+      <name>Shahran Rahman Alve</name>
+    </author>
+    <author>
+      <name>Samiha Islam</name>
+    </author>
+    <author>
+      <name>Mohammad Monirujjaman Khan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.05701v1</id>
+    <title>XAI-SDN: An Explainable Entropy-Guided Machine Learning Framework for Real-Time DDoS Detection in Software Defined Networks</title>
+    <updated>2026-09-04T20:14:19Z</updated>
+    <link href="https://arxiv.org/abs/2609.05701v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.05701v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>One of the biggest risks faced by Software Defined Networks (SDN) is the Distributed Denial of Service (DDoS) attack in which a compromised controller can make an entire network unusable. To address these challenges, we suggest an entropy-guided machine learning framework, called XAI-SDN, for real-time DDoS detection in SDN environments which is lightweight and explainable. The framework extends the flow features extracted by CICFlowMeter with eight Shannon entropy metrics obtained by an $\mathcal{O}(1)$ rolling algorithm and uses a Random Forest classifier with SHAP TreeExplainer for providing transparency at the prediction level. On a fixed temporal split, XAI-SDN achieves an accuracy of 99.9987\%, a macro F1-score of 99.9621\%, and an AUC-ROC of 1.0000 on the full 3.59 million flows of the CIC-DDoS2019 SYN benchmark. The pipeline sustains 0.0165~ms per flow (60{,}606 flows/s) without the use of SHAP and 0.5122~ms per flow (1{,}953 flows/s) with full support of SHAP under the 99.14\% prevalence of DDoS traffic, which is a step towards achieving a balance between the detection performance and operational transparency in next-generation SDN security.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-04T20:14:19Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Adeel Ahmad</name>
+    </author>
+    <author>
+      <name>Ali Akarma</name>
+    </author>
+    <author>
+      <name>Ahmad Ali</name>
+    </author>
+    <author>
+      <name>Hammad Muneer</name>
+    </author>
+    <author>
+      <name>Toqeer Ali Syed</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2507.14398v1</id>
+    <title>NetIntent: Leveraging Large Language Models for End-to-End Intent-Based SDN Automation</title>
+    <updated>2025-07-18T23:01:40Z</updated>
+    <link href="https://arxiv.org/abs/2507.14398v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.14398v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Intent-Based Networking (IBN) often leverages the programmability of Software-Defined Networking (SDN) to simplify network management. However, significant challenges remain in automating the entire pipeline, from user-specified high-level intents to device-specific low-level configurations. Existing solutions often rely on rigid, rule-based translators and fixed APIs, limiting extensibility and adaptability. By contrast, recent advances in large language models (LLMs) offer a promising pathway that leverages natural language understanding and flexible reasoning. However, it is unclear to what extent LLMs can perform IBN tasks. To address this, we introduce IBNBench, a first-of-its-kind benchmarking suite comprising four novel datasets: Intent2Flow-ODL, Intent2Flow-ONOS, FlowConflict-ODL, and FlowConflict-ONOS. These datasets are specifically designed for evaluating LLMs performance in intent translation and conflict detection tasks within the industry-grade SDN controllers ODL and ONOS. Our results provide the first comprehensive comparison of 33 open-source LLMs on IBNBench and related datasets, revealing a wide range of performance outcomes. However, while these results demonstrate the potential of LLMs for isolated IBN tasks, integrating LLMs into a fully autonomous IBN pipeline remains unexplored. Thus, our second contribution is NetIntent, a unified and adaptable framework that leverages LLMs to automate the full IBN lifecycle, including translation, activation, and assurance within SDN systems. NetIntent orchestrates both LLM and non-LLM agents, supporting dynamic re-prompting and contextual feedback to robustly execute user-defined intents with minimal human intervention. Our implementation of NetIntent across both ODL and ONOS SDN controllers achieves a consistent and adaptive end-to-end IBN realization.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-18T23:01:40Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <arxiv:journal_ref>IEEE Open Journal of the Communications Society, vol. 6, pp. 10512-10541, 2025</arxiv:journal_ref>
+    <author>
+      <name>Md. Kamrul Hossain</name>
+    </author>
+    <author>
+      <name>Walid Aljoby</name>
+    </author>
+    <arxiv:doi>10.1109/OJCOMS.2025.3642642</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/OJCOMS.2025.3642642" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.03544v1</id>
+    <title>CTMBIDS: Convolutional Tsetlin Machine Based Intrusion Detection System for DDoS attacks in an SDN environment</title>
+    <updated>2024-09-05T14:06:57Z</updated>
+    <link href="https://arxiv.org/abs/2409.03544v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.03544v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Software Defined Networks (SDN) face many security challenges today. A great deal of research has been done within the field of Intrusion Detection Systems (IDS) in these networks. Yet, numerous approaches still rely on deep learning algorithms. These algorithms suffer from complexity in implementation, high processing power and high memory consumption. In addition to security issues, firstly, the number of datasets that are based on SDN protocols are very small. Secondly, the ones that are available encompass numerous attacks in the network and do not focus on a single attack. For this reason, to introduce an SDN-based IDS with a focus on Distributed Denial of Service (DDoS) attacks, it is necessary to generate a DDoS-oriented dataset whose features can train a high-quality IDS. In this work, in order to address two important challenges in SDNs, initially, we generate three DDoS attack datasets based on three common and different network topologies. In the second step, using the Convolutional Tsetlin Machine (CTM), we introduce a lightweight IDS for DDoS attack dubbed CTMBIDS. The lightweight nature of the CTMBIDS stems from its low memory consumption and also its interpretability compared to the existing complex deep learning models. The low usage of system resources for the CTMBIDS makes it an ideal choice for an optimal software that consumes the SDN controllers least amount of memory. Also, in order to ascertain the quality of the generated datasets, we compare the CTMBIDS empirical results with the DDoS attacks of the KDDCup99 benchmark dataset as well. Since the main focus of this work is on a lightweight IDS, the results show the CTMBIDS performs much more efficiently than deep learning based approaches. Furthermore, the results also show in most datasets, the proposed method has relatively equal or better accuracy and also consumes much less memory than the existing methods.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-05T14:06:57Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Rasoul Jafari Gohari</name>
+    </author>
+    <author>
+      <name>Laya Aliahmadipour</name>
+    </author>
+    <author>
+      <name>Marjan Kuchaki Rafsanjani</name>
+    </author>
+    <arxiv:doi>10.1007/s00521-025-10976-2</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00521-025-10976-2" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.26350v1</id>
+    <title>SoK: Systematic analysis of adversarial threats against deep learning approaches for autonomous anomaly detection systems in SDN-IoT networks</title>
+    <updated>2025-09-30T14:54:42Z</updated>
+    <link href="https://arxiv.org/abs/2509.26350v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.26350v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Integrating SDN and the IoT enhances network control and flexibility. DL-based AAD systems improve security by enabling real-time threat detection in SDN-IoT networks. However, these systems remain vulnerable to adversarial attacks that manipulate input data or exploit model weaknesses, significantly degrading detection accuracy. Existing research lacks a systematic analysis of adversarial vulnerabilities specific to DL-based AAD systems in SDN-IoT environments. This SoK study introduces a structured adversarial threat model and a comprehensive taxonomy of attacks, categorising them into data, model, and hybrid-level threats. Unlike previous studies, we systematically evaluate white, black, and grey-box attack strategies across popular benchmark datasets. Our findings reveal that adversarial attacks can reduce detection accuracy by up to 48.4%, with Membership Inference causing the most significant drop. C&amp;W and DeepFool achieve high evasion success rates. However, adversarial training enhances robustness, and its high computational overhead limits the real-time deployment of SDN-IoT applications. We propose adaptive countermeasures, including real-time adversarial mitigation, enhanced retraining mechanisms, and explainable AI-driven security frameworks. By integrating structured threat models, this study offers a more comprehensive approach to attack categorisation, impact assessment, and defence evaluation than previous research. Our work highlights critical vulnerabilities in existing DL-based AAD models and provides practical recommendations for improving resilience, interpretability, and computational efficiency. This study serves as a foundational reference for researchers and practitioners seeking to enhance DL-based AAD security in SDN-IoT networks, offering a systematic adversarial threat model and conceptual defence evaluation based on prior empirical studies.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-30T14:54:42Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Tharindu Lakshan Yasarathna</name>
+    </author>
+    <author>
+      <name>Nhien-An Le-Khac</name>
+    </author>
+    <arxiv:doi>10.1016/j.jisa.2025.104220</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.jisa.2025.104220" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2202.06435v1</id>
+    <title>Dynamic SDN-based Radio Access Network Slicing with Deep Reinforcement Learning for URLLC and eMBB Services</title>
+    <updated>2022-02-13T23:23:26Z</updated>
+    <link href="https://arxiv.org/abs/2202.06435v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2202.06435v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Radio access network (RAN) slicing is a key technology that enables 5G network to support heterogeneous requirements of generic services, namely ultra-reliable low-latency communication (URLLC) and enhanced mobile broadband (eMBB). In this paper, we propose a two time-scales RAN slicing mechanism to optimize the performance of URLLC and eMBB services. In a large time-scale, an SDN controller allocates radio resources to gNodeBs according to the requirements of the eMBB and URLLC services. In a short time-scale, each gNodeB allocates its available resources to its end-users and requests, if needed, additional resources from adjacent gNodeBs. We formulate this problem as a non-linear binary program and prove its NP-hardness. Next, for each time-scale, we model the problem as a Markov decision process (MDP), where the large-time scale is modeled as a single agent MDP whereas the shorter time-scale is modeled as a multi-agent MDP. We leverage the exponential-weight algorithm for exploration and exploitation (EXP3) to solve the single-agent MDP of the large time-scale MDP and the multi-agent deep Q-learning (DQL) algorithm to solve the multi-agent MDP of the short time-scale resource allocation. Extensive simulations show that our approach is efficient under different network parameters configuration and it outperforms recent benchmark solutions.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-02-13T23:23:26Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Abderrahime Filali</name>
+    </author>
+    <author>
+      <name>Zoubeir Mlika</name>
+    </author>
+    <author>
+      <name>Soumaya Cherkaoui</name>
+    </author>
+    <author>
+      <name>Abdellatif Kobbane</name>
+    </author>
+  </entry>
+</feed>

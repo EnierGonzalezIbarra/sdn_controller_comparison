@@ -1,0 +1,18 @@
+# Dockerfile.osken — os-ken 5.0.0 (versions.lock.yaml, PyPI 2026-11-18, Python >= 3.10).
+# 5.0.0 ya NO conserva eventlet en release (decisión G1); para el contraste H1 con hub
+# eventlet se necesita una comparación secundaria con os-ken 4.2.2 — construir con:
+#   docker build -f Dockerfile.osken --build-arg OSKEN_VERSION=4.2.2 -t osken-422 .
+FROM python:3.12-slim@sha256:REEMPLAZAR_EN_RB01
+
+ARG OSKEN_VERSION=5.0.0
+RUN pip install --no-cache-dir "os-ken==${OSKEN_VERSION}"
+
+# os-ken no expone __version__ uniformemente; verificar por metadatos del paquete
+RUN pip show os-ken | grep -q "Version: ${OSKEN_VERSION}"
+
+COPY osken_app/ /apps/osken_app/
+# Hub: desde 3.0.0 «native» por defecto (OSKEN_HUB_TYPE=native); docker-compose lo exporta.
+# NOTA 5.0.0: las CLI `osken`/`osken-manager` fueron eliminadas en la serie 2026.1;
+# se lanza por módulo (verificado en RB-06 §3 y registrado en install_log).
+EXPOSE 6653
+CMD ["python3", "-m", "osken.cmd.manager", "--verbose", "/apps/osken_app/simple_switch_13.py"]

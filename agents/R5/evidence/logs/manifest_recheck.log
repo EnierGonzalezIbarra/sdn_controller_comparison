@@ -1,0 +1,4 @@
+# R5: recálculo independiente de hashes del manifest.json de X8 + claims
+python3 -I scripts/verify_x8_manifest.py
+manifest X8: OK=61 MISMATCH=0 MISSING=0 de 61 archivos
+claims con evidencia inexistente: ninguna

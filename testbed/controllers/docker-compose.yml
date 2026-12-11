@@ -1,0 +1,73 @@
+# docker-compose.yml — Un controlador a la vez, aislado por cpuset y con límites idénticos
+# (plan v1 §«Preparación del testbed»: «un contenedor por controlador con imagen fijada por
+#  digest, límites de cgroup idénticos (p. ej. 2 CPU y 4 GB) y red host»).
+#
+# Uso (solo UN perfil activo a la vez — el arnés lo impone vía hw.lease):
+#   RYU=digest ONOS=digest docker compose --profile ryu up
+# Los DIGEST se fijan en RB-01 §7 (paso humano): `docker pull <imagen> && docker images --digests`.
+#
+# NOTA TFS: TeraFlowSDN NO corre aquí — es una VM aparte con MicroK8s (RB-04); este archivo
+# solo cubre los cinco controladores containerizables.
+
+name: sdn-bench
+
+x-limits-base: &limits   # idénticos para todos: 2 CPU en los núcleos 0–1, 4 GB (plan v1)
+  cpuset: "0-1"
+  cpus: 2.0
+  memory: 4g
+  memswap_limit: 4g      # sin swap adicional: el host ya tiene swap desactivado
+  network_mode: host     # canal OpenFlow en la interfaz del host; tshark captura en el mismo reloj
+  restart: "no"
+
+services:
+
+  # ------------------------------------------------- Frameworks Python (RYU / os-ken / Faucet)
+  ryu:
+    <<: *limits
+    image: "${RYU_IMAGE:?fija RYU_IMAGE=repo/tag y RYU_DIGEST=@sha256:... en .env (RB-01 §7)}"
+    profiles: ["ryu"]
+    command: ["ryu-manager", "--verbose", "/apps/ryu_app/simple_switch_13.py"]
+    environment: [RYU_HUB_TYPE=eventlet]          # hub por defecto de Ryu 4.34, variable controlada (H1)
+    volumes:
+      - ./ryu_app:/apps/ryu_app:ro
+
+  osken:
+    <<: *limits
+    image: "${OSKEN_IMAGE:?fija OSKEN_IMAGE y OSKEN_DIGEST en .env}"
+    profiles: ["osken"]
+    # os-ken 5.0.0 eliminó las CLI `osken`/`osken-manager` (release notes 2026.1):
+    # se lanza por módulo. Verificar la entrada correcta en RB-06 §3 y registrarlo en install_log.
+    command: ["python3", "-m", "osken.cmd.manager", "--verbose", "/apps/osken_app/simple_switch_13.py"]
+    environment: [OSKEN_HUB_TYPE=native]          # hub «native» por defecto desde 3.0.0 (H1: contraste)
+    volumes:
+      - ./osken_app:/apps/osken_app:ro
+
+  faucet:
+    <<: *limits
+    image: "${FAUCET_IMAGE:?fija FAUCET_IMAGE y FAUCET_DIGEST en .env}"
+    profiles: ["faucet"]
+    volumes:
+      - ./faucet:/etc/faucet:ro                   # configuración declarativa de referencia (1 VLAN)
+    # Faucet no recibe app externa: la lógica es del controlador (plan v1, matriz de aplicabilidad).
+
+  # ------------------------------------------------- Plataformas Java (heap fijo: -Xms = -Xmx)
+  onos:
+    <<: *limits
+    image: "${ONOS_IMAGE:?fija ONOS_IMAGE y ONOS_DIGEST en .env}"
+    profiles: ["onos"]
+    environment:
+      ONOS_APPS: "org.onosproject.openflow-base,org.onosproject.host,org.onosproject.lldp,org.onosproject.fwd"
+    command: >
+      /bin/bash -c "exec java -Xms2g -Xmx2g -XX:+UseG1GC
+      -Dkaraf.startLocalConsole=false -Dkaraf.startRemoteShell=true
+      /opt/onos/apache-karaf-*/bin/karaf server"    # heap fijo para no medir el redimensionado (plan v1)
+
+  opendaylight:
+    <<: *limits
+    image: "${ODL_IMAGE:?fija ODL_IMAGE y ODL_DIGEST en .env}"
+    profiles: ["opendaylight"]
+    environment:
+      JAVA_OPTS: "-Xms2g -Xmx2g"                  # Chromium exige Java 21 (versions.lock.yaml)
+    volumes:
+      - ./odl/04-l2switch.xml:/opt/opendaylight/etc/opendaylight/datastore/initial/config/04-l2switch.xml:ro
+    command: ["/opt/opendaylight/bin/karaf", "server"]

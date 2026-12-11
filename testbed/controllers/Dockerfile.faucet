@@ -1,0 +1,12 @@
+# Dockerfile.faucet — Faucet 1.10.12 (versions.lock.yaml, tag ligero 29b167bd…).
+# Python >= 3.11 (python_requires en setup.py de main); requirements de main fija os_ken==3.1.0.
+FROM python:3.11-slim@sha256:REEMPLAZAR_EN_RB01
+
+ARG FAUCET_VERSION=1.10.12
+RUN pip install --no-cache-dir "faucet==${FAUCET_VERSION}"
+RUN pip show faucet | grep -q "Version: ${FAUCET_VERSION}"
+
+COPY faucet/ /etc/faucet/
+EXPOSE 6653 9497
+# La lógica de reenvío es la del controlador (config declarativa); no recibe app externa (plan v1).
+CMD ["faucet", "--config", "/etc/faucet/faucet.yaml"]

@@ -1,0 +1,12 @@
+# Dockerfile.opendaylight — OpenDaylight Chromium (GA 29-jul-2026; SR1 24-oct-2026; karaf 0.24.1).
+# Chromium exige Java 21 (versions.lock.yaml). Heap fijo (-Xms = -Xmx) según plan v1.
+FROM opendaylight/opendaylight@sha256:REEMPLAZAR_EN_RB01
+# El digest exacto de la distribución Chromium/SR1 se fija en RB-01 §7 tras inspeccionar
+# docker.io/opendaylight/opendaylight y dejarlo anotado con su fecha de consulta.
+
+# Aplicación de referencia (plan v1): proyecto L2Switch — CONFIRMAR que funciona en la versión
+# elegida (X5-OD debe verificarlo con una prueba de humo y anotar el resultado en install_log):
+#   feature:install odl-l2switch-switch
+# Config inicial empaquetada por compose (ver odl/README.md).
+EXPOSE 6653 8181 8101
+CMD ["/opt/opendaylight/bin/karaf", "server"]

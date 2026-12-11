@@ -1,0 +1,192 @@
+[
+  {
+    "doi": "10.1145/3012426.3015763",
+    "source": "crossref",
+    "status": 200,
+    "title": "Faucet: Deploying SDN in the Enterprise",
+    "container": "Queue",
+    "authors": [
+      "Josh Bailey",
+      "Stephen Stuart"
+    ],
+    "year": 2016,
+    "type": "journal-article",
+    "evidence": "crossref_10.1145_3012426.3015763.json",
+    "note": "Bailey y Stuart, Faucet: Deploying SDN in the Enterprise (ACM Queue)"
+  },
+  {
+    "doi": "10.1145/3009828",
+    "source": "crossref",
+    "status": 200,
+    "title": "Faucet",
+    "container": "Communications of the ACM",
+    "authors": [
+      "Josh Bailey",
+      "Stephen Stuart"
+    ],
+    "year": 2016,
+    "type": "journal-article",
+    "evidence": "crossref_10.1145_3009828.json",
+    "note": "Bailey y Stuart, Faucet (CACM)"
+  },
+  {
+    "doi": "10.1109/netsoft48620.2020.9165377",
+    "source": "crossref",
+    "status": 200,
+    "title": "Cloud-native SDN Controller Based on Micro-Services for Transport Networks",
+    "container": "2020 6th IEEE Conference on Network Softwarization (NetSoft)",
+    "authors": [
+      "Carlos Manso",
+      "Ricard Vilalta",
+      "Ramon Casellas",
+      "Ricardo Martinez",
+      "Raul Munoz"
+    ],
+    "year": 2020,
+    "type": "proceedings-article",
+    "evidence": "crossref_10.1109_netsoft48620.2020.9165377.json",
+    "note": "Manso et al., controlador cloud-native TeraFlowSDN (NetSoft 2020)"
+  },
+  {
+    "doi": "10.1109/padsw.2014.7097868",
+    "source": "crossref",
+    "status": 200,
+    "title": "Performance evaluation of OpenDaylight SDN controller",
+    "container": "2014 20th IEEE International Conference on Parallel and Distributed Systems (ICPADS)",
+    "authors": [
+      "Zuhran Khan Khattak",
+      "Muhammad Awais",
+      "Adnan Iqbal"
+    ],
+    "year": 2014,
+    "type": "proceedings-article",
+    "evidence": "crossref_10.1109_padsw.2014.7097868.json",
+    "note": "Khattak et al., Performance evaluation of OpenDaylight (2014)"
+  },
+  {
+    "doi": "10.1016/j.micpro.2022.104715",
+    "source": "crossref",
+    "status": 200,
+    "title": "Extensive performance analysis of OpenDayLight (ODL) and Open Network Operating System (ONOS) SDN controllers",
+    "container": "Microprocessors and Microsystems",
+    "authors": [
+      "Avtar Singh",
+      "Navjot Kaur",
+      "Harpreet Kaur"
+    ],
+    "year": 2022,
+    "type": "journal-article",
+    "evidence": "crossref_10.1016_j.micpro.2022.104715.json",
+    "note": "Singh y Kaur, análisis extenso ODL vs ONOS (2022)"
+  },
+  {
+    "doi": "10.17487/rfc7047",
+    "source": "crossref",
+    "status": 200,
+    "title": "The Open vSwitch Database Management Protocol",
+    "container": "",
+    "authors": [
+      "B. Pfaff"
+    ],
+    "year": 2013,
+    "type": "report",
+    "evidence": "crossref_10.17487_rfc7047.json",
+    "note": "Pfaff y Davie, RFC 7047 (protocolo OVSDB de Open vSwitch)"
+  },
+  {
+    "doi": "10.2139/ssrn.5271868",
+    "source": "crossref",
+    "status": 200,
+    "title": "Evaluation and Performance Analysis of the Ryu Controller in Various Network Scenarios",
+    "container": "",
+    "authors": [
+      "Ahmadreza Montazerolghaem",
+      "Somaye Imanpour"
+    ],
+    "year": 2025,
+    "type": "posted-content",
+    "evidence": "crossref_10.2139_ssrn.5271868.json",
+    "note": "Montazerolghaem e Imanpour, evaluación de Ryu (SSRN preprint)"
+  },
+  {
+    "url": "https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/pfaff",
+    "source": "usenix",
+    "status": 200,
+    "title": "The Design and Implementation of Open vSwitch | USENIX",
+    "authors": [
+      "Ben Pfaff",
+      "Justin Pettit",
+      "Teemu Koponen",
+      "Ethan Jackson",
+      "Andy Zhou",
+      "Jarno Rajahalme",
+      "Jesse Gross",
+      "Alex Wang",
+      "Joe Stringer",
+      "Pravin Shelar",
+      "Keith Amidon",
+      "Martín Casado"
+    ],
+    "conference": "12th USENIX Symposium on Networked Systems Design and Implementation (NSDI 15)",
+    "year": "2015"
+  },
+  {
+    "id": "arXiv:2104.00296",
+    "source": "arxiv",
+    "status": 200,
+    "title": "Securing Smart Homes via Software-Defined Networking and Low-Cost Traffic Classification",
+    "authors": [
+      "Holden Gordon",
+      "Christopher Batula",
+      "Bhagyashri Tushir",
+      "Behnam Dezfouli",
+      "Yuhong Liu"
+    ],
+    "published": "2021-04-01T07:05:39Z",
+    "summary": "IoT devices have become popular targets for various network attacks due to their lack of industry-wide security standards. In this work, we focus on smart home IoT device identification and defending them against Distributed Denial of Service (DDoS) attacks. The proposed framework protects smart homes by using VLAN-based network isolation. This architecture has two VLANs: one with non-verified devices and the other with verified devices, both of which are managed by the SDN controller. Lightweight stateless flow-based features, including ICMP, TCP, and UDP protocol percentage, packet count and size, and IP diversity ratio, are proposed for efficient feature collections. Further analysis is performed to minimize training data to run on resource-constrained edge devices in smart home networks. Three popular machine learning algorithms, including K-Nearest-Neighbors, Random Forest, and Support Vector Machines, are used to classify IoT devices and detect different types of DDoS attacks, including TCP-SYN, UDP, and ICMP. The system's effectiveness and efficiency are evaluated by emulating a network consisting of an Open vSwitch, Faucet SDN controller, and several IoT device traces from two different testbeds.",
+    "evidence": "arxiv_api_2104.00296.xml"
+  },
+  {
+    "doi": "10.1186/s43067-026-00343-z",
+    "source": "crossref",
+    "status": 200,
+    "title": "Performance-based evaluation of SDN controllers: OpenDayLight and RYU",
+    "container": "Journal of Electrical Systems and Information Technology",
+    "authors": [
+      "Ahmed Gaber Abuabdallah"
+    ],
+    "year": 2026,
+    "type": "journal-article",
+    "evidence": "crossref_10.1186_s43067-026-00343-z.json",
+    "note": "Performance-based evaluation of SDN controllers: OpenDayLight and RYU (2026)"
+  },
+  {
+    "doi": "10.54361/ajmas.269112",
+    "source": "crossref",
+    "status": 200,
+    "title": "Comparative Performance Evaluation of Ryu and OpenDaylight SDN Controllers Using Mininet",
+    "container": "AlQalam Journal of Medical and Applied Sciences",
+    "authors": [
+      "Nuredin Ahmed"
+    ],
+    "year": 2026,
+    "type": "journal-article",
+    "evidence": "crossref_10.54361_ajmas.269112.json",
+    "note": "Comparative Performance Evaluation of Ryu and OpenDaylight Using Mininet (2026)"
+  },
+  {
+    "doi": "10.1007/978-981-96-6938-7_5",
+    "source": "crossref",
+    "status": 200,
+    "title": "Performance Analysis of Floodlight, ONOS, OpenDaylight and Ryu Controllers in Software-Defined Network",
+    "container": "Lecture Notes in Networks and Systems",
+    "authors": [
+      "Rolph Abraham Yao",
+      "Ferdinand Tonguim Guinko"
+    ],
+    "year": 2025,
+    "type": "book-chapter",
+    "evidence": "crossref_10.1007_978-981-96-6938-7_5.json",
+    "note": "Performance Analysis of Floodlight, ONOS, OpenDaylight and Ryu (2025)"
+  }
+]

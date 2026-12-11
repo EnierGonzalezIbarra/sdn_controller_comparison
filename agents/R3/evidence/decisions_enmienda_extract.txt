@@ -1,0 +1,4 @@
+64:## 2026-12-11T00:05Z — Enmienda de la rúbrica a v1.1 (aplicación de la revisión R3)
+65-
+66-R3 emitió «APROBADO CON CAMBIOS» sobre `shared/rubric.md` v1.0 (0 bloqueantes, 3 mayores, 4 menores; revisión en agents/R3/reviews/R3-on-rubric-v1.md). M0 aplica el texto exacto propuesto por R3: F-1 (nota de equidad de C2 extendida a ONOS/OpenDaylight), F-2 (conteo único con cloc sobre todos los archivos que la app añade/modifica), F-3 (anclas 2–4 de C1 redefinidas para eliminar solapamientos), F-4 (kappa con pesos lineales, solo parejas completas), F-5 (ruta agents/X5-<C>/), F-6 (caso 0 incidencias en C4), F-7 (título de la nota). La rúbrica queda en v1.1 y R3 re-verificará puntualmente antes de liberar X9a/X9b. Condición de R3 registrada: tras el primer X5-C con evidencia, R3 re-leerá la rúbrica contra esa evidencia (sin cambiar descriptores salvo enmienda).
+67-

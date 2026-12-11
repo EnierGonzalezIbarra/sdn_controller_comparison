@@ -1,0 +1,168 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGPCEP Documentation &mdash; BGPCEP master documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=30d551ce"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="BGP Developer Guide" href="bgp-developer-guide.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="odl-bgpcep" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/index.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            BGPCEP
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="bgp-developer-guide.html">BGP Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bgp-monitoring-protocol-developer-guide.html">BGP Monitoring Protocol Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pcep-developer-guide.html">PCEP Developer Guide</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bgp/index.html">BGP User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bmp/index.html">BGP Monitoring Protocol User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pcep/index.html">PCEP User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph/index.html">GRAPH Model User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/index.html">Path Computation Algorithms User Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">BGPCEP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">BGPCEP Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bgpcep-documentation">
+<span id="bgpcep"></span><h1>BGPCEP Documentation<a class="headerlink" href="#bgpcep-documentation" title="Link to this heading"></a></h1>
+<p>This documentation provides critical information needed to help you write
+code for the BGPCEP project.</p>
+<section id="restconf-endpoint">
+<span id="bgpcep-restconf-endpoint"></span><h2>RESTCONF endpoint<a class="headerlink" href="#restconf-endpoint" title="Link to this heading"></a></h2>
+<p>The examples in these guides use the default Netty RESTCONF endpoint.
+Install the <code class="docutils literal notranslate"><span class="pre">odl-restconf-nb</span></code> Karaf feature to enable it.</p>
+<p>The default base URL is <code class="docutils literal notranslate"><span class="pre">http://&lt;controller-ip&gt;:8182/restconf</span></code>.
+Replace <code class="docutils literal notranslate"><span class="pre">&lt;controller-ip&gt;</span></code> with your controller’s address. Data and
+RPC requests use the following URL prefixes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">http://&lt;controller-ip&gt;:8182/restconf/data/...</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">http://&lt;controller-ip&gt;:8182/restconf/operations/...</span></code></p></li>
+</ul>
+<p>Relative URLs starting with <code class="docutils literal notranslate"><span class="pre">/restconf/</span></code> use the same controller
+address and port <code class="docutils literal notranslate"><span class="pre">8182</span></code>. If you configure a different endpoint,
+adjust the examples accordingly.</p>
+<p>The JAX-RS RESTCONF endpoint at <code class="docutils literal notranslate"><span class="pre">http://&lt;controller-ip&gt;:8181/rests</span></code>
+is deprecated and retained for legacy deployments. It requires the
+<code class="docutils literal notranslate"><span class="pre">odl-restconf-nb-jaxrs</span></code> feature. When using that endpoint, replace
+the port and RESTCONF root in the examples with <code class="docutils literal notranslate"><span class="pre">8181</span></code> and
+<code class="docutils literal notranslate"><span class="pre">/rests</span></code>, respectively.</p>
+</section>
+<section id="developer-guides">
+<h2>Developer Guides<a class="headerlink" href="#developer-guides" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bgp-developer-guide.html">BGP Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bgp-monitoring-protocol-developer-guide.html">BGP Monitoring Protocol Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pcep-developer-guide.html">PCEP Developer Guide</a></li>
+</ul>
+</div>
+</section>
+<section id="user-guides">
+<h2>User Guides<a class="headerlink" href="#user-guides" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bgp/index.html">BGP User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bmp/index.html">BGP Monitoring Protocol User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pcep/index.html">PCEP User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="graph/index.html">GRAPH Model User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/index.html">Path Computation Algorithms User Guide</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bgp-developer-guide.html" class="btn btn-neutral float-right" title="BGP Developer Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026, OpenDaylight Project.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

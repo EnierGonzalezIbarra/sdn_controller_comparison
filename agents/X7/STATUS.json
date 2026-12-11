@@ -1,0 +1,9 @@
+{
+  "agent": "X7",
+  "state": "APPROVED",
+  "version": "1.1",
+  "updated": "2026-12-11T00:18:22Z",
+  "blockers": [],
+  "scope": "pre-registro completo; análisis pendiente de datos (X6 bloqueadas por entorno, ver shared/decisions.md D-001); v1.1 aplica las 5 correcciones de R4-on-X7-v1 (M-1, M-2, m-1, m-2, m-3) sin tocar analysis_plan.md",
+  "review": "R4-on-X7-v1.md (APROBADO CON CAMBIOS)"
+}

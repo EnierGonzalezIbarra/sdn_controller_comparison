@@ -1,0 +1,68 @@
+CVE-2024-34486 http=200
+  published=2024-05-05T03:15:07.120 status=Analyzed sev=7.5 (HIGH) via=cvssMetricV31/Secondary
+  desc=OFPPacketQueue in parser.py in Faucet SDN Ryu 4.34 allows attackers to cause a denial of service (infinite loop) via OFPQueueProp.len=0.
+  X8[faucet] pub=2024-05-05T03:15:07.120 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+  X8[ryu] pub=2024-05-05T03:15:07.120 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+CVE-2023-41591 http=200
+  published=2025-05-29T18:15:23.040 status=Analyzed sev=9.8 (CRITICAL) via=cvssMetricV31/Secondary
+  desc=An issue in Open Network Foundation ONOS v2.7.0 allows attackers to create fake IP/MAC addresses and potentially execute a man-in-the-middle attack on communications between fake a
+  X8[onos] pub=2025-05-29T18:15:23.040 estado=Analyzed sev=9.8 (CRITICAL) [Secondary/cvssMetricV31, source=13
+CVE-2024-46943 http=200
+  published=2024-09-15T23:15:11.100 status=Modified sev=7.5 (HIGH) via=cvssMetricV31/Primary
+  desc=An issue was discovered in OpenDaylight Authentication, Authorization and Accounting (AAA) through 0.19.3. A rogue controller can join a cluster to impersonate an offline peer, eve
+  X8[opendaylight] pub=2024-09-15T23:15:11.100 estado=Modified sev=7.5 (HIGH) [Primary/cvssMetricV31, source=nvd@nist
+CVE-2024-46942 http=200
+  published=2024-09-15T23:15:11.033 status=Modified sev=6.5 (MEDIUM) via=cvssMetricV31/Primary
+  desc=In OpenDaylight Model-Driven Service Abstraction Layer (MD-SAL) through 13.0.1, a controller with a follower role can configure flow entries in an OpenDaylight clustering deploymen
+  X8[opendaylight] pub=2024-09-15T23:15:11.033 estado=Modified sev=6.5 (MEDIUM) [Primary/cvssMetricV31, source=nvd@ni
+CVE-2022-29608 http=200
+  published=2023-04-20T13:15:07.567 status=Modified sev=7.5 (HIGH) via=cvssMetricV31/Primary
+  desc=An issue was discovered in ONOS 2.5.1. An intent with a port that is an intermediate point of its path installs an invalid flow rule, causing a network loop.
+  X8[onos] pub=2023-04-20T13:15:07.567 estado=Modified sev=7.5 (HIGH) [Primary/cvssMetricV31, source=nvd@nist
+CVE-2019-11189 http=200
+  published=2020-02-20T22:15:11.350 status=Modified sev=7.5 (HIGH) via=cvssMetricV31/Primary
+  desc=Authentication Bypass by Spoofing in org.onosproject.acl (access control) and org.onosproject.mobility (host mobility) in ONOS v2.0 and earlier allows attackers to bypass network a
+  X8[onos] pub=2020-02-20T22:15:11.350 estado=Modified sev=7.5 (HIGH) [Primary/cvssMetricV31, source=nvd@nist
+CVE-2018-1078 http=200
+  published=2018-03-16T20:29:00.383 status=Modified sev=9.8 (CRITICAL) via=cvssMetricV30/Primary
+  desc=OpenDayLight version Carbon SR3 and earlier contain a vulnerability during node reconciliation that can result in traffic flows that should be expired or should expire shortly bein
+  X8[opendaylight] pub=2018-03-16T20:29:00.383 estado=Modified sev=9.8 (CRITICAL) [Primary/cvssMetricV30, source=nvd@
+CVE-2024-53423 http=200
+  published=2025-05-29T18:15:23.530 status=Analyzed sev=5.6 (MEDIUM) via=cvssMetricV31/Secondary
+  desc=An issue in Open Network Foundation ONOS v2.7.0 allows attackers to cause a Denial of Service (DoS) via supplying crafted packets.
+  X8[onos] pub=2025-05-29T18:15:23.530 estado=Analyzed sev=5.6 (MEDIUM) [Secondary/cvssMetricV31, source=134c
+CVE-2024-28732 http=200
+  published=2024-04-08T14:15:07.600 status=Analyzed sev=7.5 (HIGH) via=cvssMetricV31/Secondary
+  desc=An issue was discovered in OFPMatch in parser.py in Faucet SDN Ryu version 4.34, allows remote attackers to cause a denial of service (DoS) (infinite loop).
+  X8[faucet] pub=2024-04-08T14:15:07.600 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+  X8[ryu] pub=2024-04-08T14:15:07.600 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+CVE-2024-34489 http=200
+  published=2024-05-05T03:15:07.250 status=Analyzed sev=7.5 (HIGH) via=cvssMetricV31/Secondary
+  desc=OFPHello in parser.py in Faucet SDN Ryu 4.34 allows attackers to cause a denial of service (infinite loop) via length=0.
+  X8[faucet] pub=2024-05-05T03:15:07.250 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+  X8[ryu] pub=2024-05-05T03:15:07.250 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+CVE-2024-34483 http=200
+  published=2024-05-05T02:15:06.613 status=Analyzed sev=7.5 (HIGH) via=cvssMetricV31/Secondary
+  desc=OFPGroupDescStats in parser.py in Faucet SDN Ryu 4.34 allows attackers to cause a denial of service (infinite loop) via OFPBucket.len=0.
+  X8[faucet] pub=2024-05-05T02:15:06.613 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+  X8[ryu] pub=2024-05-05T02:15:06.613 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+CVE-2024-34487 http=200
+  published=2024-05-05T03:15:07.167 status=Analyzed sev=7.5 (HIGH) via=cvssMetricV31/Secondary
+  desc=OFPFlowStats in parser.py in Faucet SDN Ryu 4.34 allows attackers to cause a denial of service (infinite loop) via inst.length=0.
+  X8[faucet] pub=2024-05-05T03:15:07.167 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+  X8[ryu] pub=2024-05-05T03:15:07.167 estado=Analyzed sev=7.5 (HIGH) [Secondary/cvssMetricV31, source=134c70
+CVE-2020-35139 http=200
+  published=2023-08-11T14:15:11.297 status=Modified sev=7.5 (HIGH) via=cvssMetricV31/Primary
+  desc=An issue was discovered in OFPBundleCtrlMsg in parser.py in Faucet SDN Ryu version 4.34, allows remote attackers to cause a denial of service (DoS) (infinite loop).
+  X8[faucet] pub=2023-08-11T14:15:11.297 estado=Modified sev=7.5 (HIGH) [Primary/cvssMetricV31, source=nvd@nist
+  X8[ryu] pub=2023-08-11T14:15:11.297 estado=Modified sev=7.5 (HIGH) [Primary/cvssMetricV31, source=nvd@nist
+CVE-2026-92862 http=200
+  published=2026-10-08T03:16:37.683 status=Deferred sev=3.3 (LOW) via=cvssMetricV30/Secondary
+  desc=The Android application "Ticket Ryutsu Center" improperly handles custom URL schemes, allowing a malicious application to cause access to an arbitrary website via a crafted Intent.
+  X8[ryu] pub=2026-10-08T03:16:37.683 estado=Deferred sev=3.3 (LOW) [Secondary/cvssMetricV30, source=vulture
+CVE-2024-48809 http=200
+  published=2024-11-04T17:15:07.880 status=Analyzed sev=7.5 (HIGH) via=cvssMetricV31/Primary
+  desc=An issue in Open Networking Foundations sdran-in-a-box v.1.4.3 and onos-a1t v.0.2.3 allows a remote attacker to cause a denial of service via the onos-a1t component of the sdran-in
+  X8[onos] pub=2024-11-04T17:15:07.880 estado=Analyzed sev=7.5 (HIGH) [Primary/cvssMetricV31, source=nvd@nist
+15 CVEs re-verificados -> /home/z/my-project/download/workspace/agents/R5/data/processed/nvd_recheck_summary.csv
+No coinciden: ninguno

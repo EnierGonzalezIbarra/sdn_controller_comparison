@@ -1,0 +1,161 @@
+{
+ "window_start": "2025-12-10T22:01:24Z",
+ "result": {
+  "os-ken": {
+   "entries_in_file": 47,
+   "entries_in_window": 47,
+   "authors": 12,
+   "bus_factor": 2,
+   "top_author": "brianphaley",
+   "top_commits": 24,
+   "detail": [
+    [
+     "Zuul",
+     17
+    ],
+    [
+     "brianphaley",
+     7
+    ],
+    [
+     "arnaudmorin",
+     5
+    ],
+    [
+     "openstackadmin",
+     3
+    ],
+    [
+     "kajinamit",
+     3
+    ],
+    [
+     "anfimovir",
+     3
+    ]
+   ],
+   "no_bots": {
+    "commits": 30,
+    "authors": 11,
+    "bus_factor": 3,
+    "top": "openstackadmin"
+   }
+  },
+  "faucet": {
+   "entries_in_file": 214,
+   "entries_in_window": 214,
+   "authors": 5,
+   "bus_factor": 1,
+   "top_author": "gizmoguy",
+   "top_commits": 130,
+   "detail": [
+    [
+     "gizmoguy",
+     130
+    ],
+    [
+     "dependabot[bot]",
+     41
+    ],
+    [
+     "renovate[bot]",
+     36
+    ],
+    [
+     "anarkiwi",
+     5
+    ],
+    [
+     "hieunt79",
+     2
+    ]
+   ],
+   "no_bots": {
+    "commits": 137,
+    "authors": 3,
+    "bus_factor": 1,
+    "top": "gizmoguy"
+   }
+  },
+  "tfs": {
+   "entries_in_file": 1111,
+   "entries_in_window": 1111,
+   "authors": 15,
+   "bus_factor": 1,
+   "top_author": "gifrerenom",
+   "top_commits": 624,
+   "detail": [
+    [
+     "gifrerenom",
+     624
+    ],
+    [
+     "Waleed Akbar",
+     106
+    ],
+    [
+     "Lluis Gifre Renom",
+     90
+    ],
+    [
+     "armingol",
+     85
+    ],
+    [
+     "wakbar",
+     51
+    ],
+    [
+     "Georgios P. Katsikas",
+     47
+    ]
+   ],
+   "no_bots": {
+    "commits": 1111,
+    "authors": 15,
+    "bus_factor": 1,
+    "top": "gifrerenom"
+   }
+  },
+  "odl": {
+   "entries_in_file": 3352,
+   "entries_in_window": 3352,
+   "authors": 17,
+   "bus_factor": 1,
+   "top_author": "rovarga",
+   "top_commits": 2451,
+   "detail": [
+    [
+     "rovarga",
+     2451
+    ],
+    [
+     "dependabot[bot]",
+     236
+    ],
+    [
+     "askb",
+     215
+    ],
+    [
+     "Sramcik",
+     118
+    ],
+    [
+     "Martin Balaz",
+     100
+    ],
+    [
+     "ihrasko",
+     84
+    ]
+   ],
+   "no_bots": {
+    "commits": 3116,
+    "authors": 16,
+    "bus_factor": 1,
+    "top": "rovarga"
+   }
+  }
+ }
+}

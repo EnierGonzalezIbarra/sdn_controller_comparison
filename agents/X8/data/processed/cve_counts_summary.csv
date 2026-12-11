@@ -1,0 +1,7 @@
+proyecto,totalResults_nvd,incluidos,excluidos,fecha_consulta_utc,json_crudo
+ryu,15,9,6,2026-12-10T23:34:53Z,evidence/nvd/ryu.json
+os-ken,0,0,0,2026-12-10T23:35:06Z,evidence/nvd/os-ken.json
+faucet,12,0,12,2026-12-10T23:35:18Z,evidence/nvd/faucet.json
+onos,47,40,7,2026-12-10T23:35:31Z,evidence/nvd/onos.json
+opendaylight,26,25,1,2026-12-10T23:35:44Z,evidence/nvd/opendaylight.json
+teraflowsdn,0,0,0,2026-12-10T23:35:57Z,evidence/nvd/teraflowsdn.json

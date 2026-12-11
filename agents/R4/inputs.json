@@ -1,0 +1,156 @@
+[
+  {
+    "from": "M0",
+    "path": "tasks/X7.md",
+    "sha256": "eee644a9cd418fe00ad73043db6fba0d2b8bdaa380e0e9a70c6f7c57bb11b677",
+    "bytes": 5880,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v1.md",
+    "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71",
+    "bytes": 25207,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v2.md",
+    "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee",
+    "bytes": 45922,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "M0",
+    "path": "shared/versions.lock.yaml",
+    "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537",
+    "bytes": 6362,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "26aa5b016d9f69246bb2fcb67c66d104e4679c919360841461e869645f841f7d",
+    "bytes": 7816,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/analysis_plan.md",
+    "sha256": "164eb9fc40dfaacc5fd48a864fe4c54a28030b599c3a25b26834968d80da3ebd",
+    "bytes": 19821,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/schema_expected.md",
+    "sha256": "5c21f83ac5ea3992bb47968f46059bac2cf8dda93fbc13dfece4d03622fab946",
+    "bytes": 7790,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/report.md",
+    "sha256": "040a2df6cf06c4265573731103f56f64b34f2592707740e0b7cd848d71957011",
+    "bytes": 9592,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/claims.csv",
+    "sha256": "74fbcf1d02d6a3241a570dd17b1b7cc0334b7f7eebb4e9b04375129c514890ae",
+    "bytes": 4720,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/references.bib",
+    "sha256": "ac67d5ba453f4813fc95ce0ff91e4260cdd25e1895aa6eea7b564ba3d939150b",
+    "bytes": 3189,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/inputs.json",
+    "sha256": "9e6253f444252445850e8ab32e7727091f597dbbb079372fae139523c9fc8e2c",
+    "bytes": 635,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/manifest.json",
+    "sha256": "77aed1abca256c248664dc8529858cd7051006029c0bce6c3861c2a6af30f9d3",
+    "bytes": 3371,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/STATUS.json",
+    "sha256": "bd460a4669d98ea6b474a0383c668b6b580653c8d7fb4dd76206df7dd7572021",
+    "bytes": 397,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/commands.log",
+    "sha256": "76ca0ac669c65c67ad9a428ed083f439ca8fc9e88c731b47f4db648f5a602d7d",
+    "bytes": 5233,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/scripts/stats.py",
+    "sha256": "1b6b4b711db58e16c374083e2638cb7d70c3ecd5960dc8f2be9e71f61bd9bb0a",
+    "bytes": 14769,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/scripts/figures.py",
+    "sha256": "c2e344c2eaa4f23dfc0fbff290efe0ca32195bf45bf2e73dd3506c2ea23f9be7",
+    "bytes": 11113,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/scripts/test_stats.py",
+    "sha256": "b0807dae3027104e56136f859663299e7db24a1213864eed08f522e4cbf22088",
+    "bytes": 14676,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/scripts/requirements.txt",
+    "sha256": "2e53da2f03ba0dcf8c8baf3cad1f99f59310dce66c3c36cab784e5f93e23491f",
+    "bytes": 606,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/scripts/build_manifest.py",
+    "sha256": "dac4728052bb17ef36a1678bbe247516a22675299f416f2a133a9536c44bead2",
+    "bytes": 2365,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/evidence/logs/pytest_output.txt",
+    "sha256": "712845aec6fc3297df13565913f9ee97b1709f8c4319d1fd422474ed008688bd",
+    "bytes": 4958,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/evidence/logs/validator_output.txt",
+    "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+    "bytes": 3,
+    "cycle": "v1.1 (re-verificación 2)"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/evidence/logs/skpost_check.txt",
+    "sha256": "0e239250cf967adb9afcb697a61e3793c23cc0ca253085b0e6970fb7b6ab212e",
+    "bytes": 415,
+    "cycle": "v1.1 (re-verificación 2)"
+  }
+]

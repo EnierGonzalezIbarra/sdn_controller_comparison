@@ -1,0 +1,156 @@
+{
+ "khattak2014": {
+  "doi": "10.1109/padsw.2014.7097868",
+  "title": "Performance evaluation of OpenDaylight SDN controller",
+  "authors": [
+   "Khattak, Zuhran Khan",
+   "Awais, Muhammad",
+   "Iqbal, Adnan"
+  ],
+  "issued": [
+   [
+    2014,
+    12
+   ]
+  ],
+  "container": "2014 20th IEEE International Conference on Parallel and Distributed Systems (ICPADS)"
+ },
+ "bailey2016b": {
+  "doi": "10.1145/3009828",
+  "title": "Faucet",
+  "authors": [
+   "Bailey, Josh",
+   "Stuart, Stephen"
+  ],
+  "issued": [
+   [
+    2016,
+    12,
+    20
+   ]
+  ],
+  "container": "Communications of the ACM"
+ },
+ "vilchez2018": {
+  "doi": "10.1109/netsoft.2018.8460099",
+  "title": "Fault Tolerance Comparison of ONOS and OpenDaylight SDN Controllers",
+  "authors": [
+   "Vilchez, Jose Manuel Sanchez",
+   "Sarmiento, David Espinel"
+  ],
+  "issued": [
+   [
+    2018,
+    6
+   ]
+  ],
+  "container": "2018 4th IEEE Conference on Network Softwarization and Workshops (NetSoft)"
+ },
+ "gifre2022": {
+  "doi": "10.1364/ofc.2022.m3z.15",
+  "title": "Demonstration of Zero-touch Device and L3-VPN Service Management using the TeraFlow Cloud-native SDN Controller",
+  "authors": [
+   "Gifre, Ll.",
+   "Natalino, C.",
+   "Gonzalez-Diaz, S.",
+   "Soldatos, F.",
+   "Barguil, S.",
+   "Aslanoglou, C.",
+   "Moreno-Muro, F. J.",
+   "Quispe Cornelio, A. N.",
+   "Cepeda, L.",
+   "Martinez, R.",
+   "Manso, C.",
+   "Apostolopoulos, V.",
+   "Valiviita, S. Petteri",
+   "de Dios, O. Gonzalez",
+   "Rodriguez, J.",
+   "Casellas, R.",
+   "Monti, P.",
+   "Katsikas, G. P.",
+   "Mu\u00f1oz, R.",
+   "Vilalta, R."
+  ],
+  "issued": [
+   [
+    2022
+   ]
+  ],
+  "container": "Optical Fiber Communication Conference (OFC) 2022"
+ },
+ "rfc7047": {
+  "doi": "10.17487/RFC7047",
+  "title": "The Open vSwitch Database Management Protocol",
+  "authors": [
+   "Pfaff, B."
+  ],
+  "issued": [
+   [
+    2013,
+    12
+   ]
+  ],
+  "container": ""
+ },
+ "singh2022": {
+  "doi": "10.1016/j.micpro.2022.104715",
+  "title": "Extensive performance analysis of OpenDayLight (ODL) and Open Network Operating System (ONOS) SDN controllers",
+  "authors": [
+   "Singh, Avtar",
+   "Kaur, Navjot",
+   "Kaur, Harpreet"
+  ],
+  "issued": [
+   [
+    2022,
+    11
+   ]
+  ],
+  "container": "Microprocessors and Microsystems"
+ },
+ "montazerolghaem2025": {
+  "doi": "10.2139/ssrn.5271868",
+  "title": "Evaluation and Performance Analysis of the Ryu Controller in Various Network Scenarios",
+  "authors": [
+   "Montazerolghaem, Ahmadreza",
+   "Imanpour, Somaye"
+  ],
+  "issued": [
+   [
+    2025
+   ]
+  ],
+  "container": ""
+ },
+ "springer2025": {
+  "doi": "10.1007/978-981-96-6938-7_5",
+  "title": "Performance Analysis of Floodlight, ONOS, OpenDaylight and Ryu Controllers in Software-Defined Network",
+  "authors": [
+   "Yao, Rolph Abraham",
+   "Guinko, Ferdinand Tonguim"
+  ],
+  "issued": [
+   [
+    2025
+   ]
+  ],
+  "container": "Lecture Notes in Networks and Systems"
+ },
+ "arbettu2016": {
+  "doi": "10.1109/netwks.2016.7751150",
+  "title": "Security analysis of OpenDaylight, ONOS, Rosemary and Ryu SDN controllers",
+  "authors": [
+   "Arbettu, Ramachandra Kamath",
+   "Khondoker, Rahamatullah",
+   "Bayarou, Kpatcha",
+   "Weber, Frank"
+  ],
+  "issued": [
+   [
+    2016,
+    9
+   ]
+  ],
+  "container": "2016 17th International Telecommunications Network Strategy and Planning Symposium (Networks)"
+ }
+}

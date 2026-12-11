@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2QXhNXjkf6ym7jFqh+LIH5Vx4/8</id>
+  <title>arXiv Query: search_query=&amp;id_list=2104.00296&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-10T22:12:53Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2104.00296" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2104.00296v2</id>
+    <title>Securing Smart Homes via Software-Defined Networking and Low-Cost Traffic Classification</title>
+    <updated>2021-06-16T21:27:10Z</updated>
+    <link href="https://arxiv.org/abs/2104.00296v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.00296v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>IoT devices have become popular targets for various network attacks due to their lack of industry-wide security standards. In this work, we focus on smart home IoT device identification and defending them against Distributed Denial of Service (DDoS) attacks. The proposed framework protects smart homes by using VLAN-based network isolation. This architecture has two VLANs: one with non-verified devices and the other with verified devices, both of which are managed by the SDN controller. Lightweight stateless flow-based features, including ICMP, TCP, and UDP protocol percentage, packet count and size, and IP diversity ratio, are proposed for efficient feature collections. Further analysis is performed to minimize training data to run on resource-constrained edge devices in smart home networks. Three popular machine learning algorithms, including K-Nearest-Neighbors, Random Forest, and Support Vector Machines, are used to classify IoT devices and detect different types of DDoS attacks, including TCP-SYN, UDP, and ICMP. The system's effectiveness and efficiency are evaluated by emulating a network consisting of an Open vSwitch, Faucet SDN controller, and several IoT device traces from two different testbeds.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-01T07:05:39Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Holden Gordon</name>
+    </author>
+    <author>
+      <name>Christopher Batula</name>
+    </author>
+    <author>
+      <name>Bhagyashri Tushir</name>
+    </author>
+    <author>
+      <name>Behnam Dezfouli</name>
+    </author>
+    <author>
+      <name>Yuhong Liu</name>
+    </author>
+  </entry>
+</feed>

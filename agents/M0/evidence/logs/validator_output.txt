@@ -1,0 +1,12 @@
+=== X1 ===
+OK
+exit: 0
+=== X2 ===
+OK
+exit: 0
+=== R1 ===
+OK
+exit: 0
+=== M0 ===
+sin listar en manifest: evidence/logs/validator_output.txt
+exit: 1

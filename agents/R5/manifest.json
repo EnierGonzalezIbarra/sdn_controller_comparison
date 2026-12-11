@@ -1,0 +1,234 @@
+{
+  "agent": "R5",
+  "generated_at": "2026-12-11T00:15:00Z",
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "c3e5ffe6e9f5e518c768c7ad5e90e5b92c9da691dc3a65bfbee81267e3077815",
+      "bytes": 4279,
+      "description": "comprobaciones C-R5-001..014 con evidencia"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "14d66b3f6e080d31fc9b3976c02148a45e4ed0627032915e0f595ffc9ee40191",
+      "bytes": 3544,
+      "description": "bit\u00e1cora de comandos de R5"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "186e7c8e828f33071fd35824050aa78a48f359988ed35f09d7697d7f89bd2b2b",
+      "bytes": 3059,
+      "description": "hashes reales de lo revisado (18 archivos)"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "b35a47255b6c2bd2f447bbb89e11eff55f97ce3a7ded68df66040ad783dd0f64",
+      "bytes": 3869,
+      "description": "fuentes re-abiertas por R5"
+    },
+    {
+      "path": "report.md",
+      "sha256": "bc5623cb4882c5446ec9d616f7e2b82aa63a05ee726dfb0e505fb251a7e1fa0d",
+      "bytes": 9028,
+      "description": "informe del revisor (10 secciones, incl. Desviaciones)"
+    },
+    {
+      "path": "scripts/recheck_nvd.py",
+      "sha256": "9fa26ef5ca07cbbd4c1ff96cf075e8d98ac645ad2eb53570b079cc3a496808ed",
+      "bytes": 3688,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "scripts/verify_x8_manifest.py",
+      "sha256": "bc4a2c959904689c4081e839382bd40743cf4469faa804fe2a072f1d2f213119",
+      "bytes": 1037,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "reviews/R5-on-X8-v1.md",
+      "sha256": "49515ba683da44726ee1874f2d2ed5dffecf58623329b3f4cd23f3c5d0fef083",
+      "bytes": 6267,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/clean_rebuild.log",
+      "sha256": "f533102b0217e19321123f605f0f6cd705d8b2ffe4f7029b7973c0fe132aff1e",
+      "bytes": 916,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/manifest_recheck.log",
+      "sha256": "36717be0468a7a31add975e687101f77841a48be8ff17426ed30176fc01c3610",
+      "bytes": 212,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/nvd_cve_recheck.log",
+      "sha256": "761826b3fbe0db28e3a737ffac075ed6d4bb9fb6244cc9cef56142543937d4eb",
+      "bytes": 6763,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/sample_selection.txt",
+      "sha256": "bd3e56e42999c8c4acb1969b1be170e3e32ea4ea8f3113730f044992a1e4fc93",
+      "bytes": 1590,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/url_recheck.txt",
+      "sha256": "ae4e98d64849b7e00c122e0da21971ac0383412f52a0006f7fe6f92599eb379c",
+      "bytes": 1949,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/validator_X8_output.txt",
+      "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+      "bytes": 3,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/logs/validator_output.txt",
+      "sha256": "16102091744a46d56cf6d8df03eb302743e958adbcfae7f489f84db45cbb3dfa",
+      "bytes": 62,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/sources/faucet_configuration.html",
+      "sha256": "38dd6dea545b151fe77094398d8ca376406cb993b7499a7f240629636039a2f0",
+      "bytes": 103867,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/sources/odl_aaa_userguide.html",
+      "sha256": "b638df35453e07756736a5ad24a5a989ea079d456243c63a51cd86a16f242201",
+      "bytes": 140775,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/sources/odl_ofp_operation.html",
+      "sha256": "c12b3e36322d707fcefe5717174b46ae76c0a7b0548b3cdd2704c2a0ab1d92ed",
+      "bytes": 118787,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/sources/onos_Controller.java",
+      "sha256": "340b53304ef86de1672b71ed93b838a091dfcbb4a3c2a49e1cf1b8876605e06d",
+      "bytes": 25865,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/sources/ryu_tls.html",
+      "sha256": "e0d919c7296bac9d30b43e43fba739dafb42cb14d272d6efaa77cd395c8a89da",
+      "bytes": 16964,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/sources/tfs_nbis.html",
+      "sha256": "f634f39a25f2a4a0cb5c964138610eba6d3407b0f550b98289d73471c2695c3a",
+      "bytes": 45859,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2018-1078.json",
+      "sha256": "dfe5f390f95e20bbf9721d3e6d0a81be677ffb7a064b18abab051c1d96e854b7",
+      "bytes": 3616,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2019-11189.json",
+      "sha256": "1b866817599b76ee6c92794c60b6acca6a5dec67c4f3d945699193e2439bc801",
+      "bytes": 3369,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2020-35139.json",
+      "sha256": "f3c3b69d3c3510aea620e7fa3dfff4066992e4a58f27a1f2c57852e08bd1d883",
+      "bytes": 2185,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2022-29608.json",
+      "sha256": "d9565bed63d93f91be503fe1997ea4f810816326e072bd48c55c1f03dd459039",
+      "bytes": 2803,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2023-41591.json",
+      "sha256": "8c09c444fbfa569b728a0fb7f39db576c15db27dfe3a51ee2f1449375b0198c0",
+      "bytes": 2307,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-28732.json",
+      "sha256": "22d2ed9d6233b63900b78eee21bb347e8e158229f7de7847d41eadd65ef72d2f",
+      "bytes": 2812,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-34483.json",
+      "sha256": "cc67593fff4337bee1d4859570b051742ac5d6f887df29f160dee99acac478f9",
+      "bytes": 2463,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-34486.json",
+      "sha256": "0fcb7aaa72fde92c800c143cdabbbbc08a93ab285aa73bc837e0a921007a79e8",
+      "bytes": 2462,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-34487.json",
+      "sha256": "95175395501dbbc30b28b19a96083eb386c71549caa5069fafe837c8aa89554d",
+      "bytes": 2448,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-34489.json",
+      "sha256": "57b7d657c35a3094200491a086dafb95d40d335eff1840eed2d2a114d4e61ab2",
+      "bytes": 2430,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-46942.json",
+      "sha256": "807a59bae03ec5065a1cec60c3d0ce453327adb598eb54f178695a56789b39a0",
+      "bytes": 3299,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-46943.json",
+      "sha256": "9f94ba63c54fce67ca05d09c8a796b734f2dbd7a306a6a48179ae26b5d835ad1",
+      "bytes": 3501,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-48809.json",
+      "sha256": "9a979f63a6b7564e49fa918abc23edd08d21fa060ce584c60d047ceb02becee3",
+      "bytes": 3322,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2024-53423.json",
+      "sha256": "a35dd2dbbec524fa81d60c1b0e95a5a8c14e0eaa2ceec65a4c96ccf1b333243d",
+      "bytes": 2198,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/CVE-2026-92862.json",
+      "sha256": "cfe5f76ee22e5c7d62c04b4eb1970ac6e4ebaccd95db5b8966fb04f037b121a7",
+      "bytes": 3331,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "evidence/nvd/reeval_ryu.json",
+      "sha256": "4e2f12f9dd01aab518a1e433acab14ba68f9e611a5446af0aa8959ea9840660d",
+      "bytes": 38795,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    },
+    {
+      "path": "data/processed/nvd_recheck_summary.csv",
+      "sha256": "f97aeec3307a2e95befdf6fd9eb2dd700586fd27486232720413eeb3c237c011",
+      "bytes": 7247,
+      "description": "evidencia de la revisi\u00f3n (log/JSON/fuente/script)"
+    }
+  ]
+}

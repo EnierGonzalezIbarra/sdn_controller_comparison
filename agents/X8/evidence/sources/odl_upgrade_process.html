@@ -1,0 +1,602 @@
+
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026.03 Chromium Platform Upgrade &mdash; OpenDaylight Documentation Manganese documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.2/css/jquery.dataTables.min.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/ribbon.css?v=cb953b18" />
+      <link rel="stylesheet" href="../_static/css/warning-header.css" type="text/css" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=0ba17f59"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="https://cdn.datatables.net/1.11.2/js/jquery.dataTables.min.js"></script>
+      <script class="init" type="text/javascript">$(document).ready( function () { $('table.datatable').DataTable(); } );</script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="AAA" href="projects/aaa.html" />
+    <link rel="prev" title="Release Notes" href="index.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="opendaylight" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/release-notes/upgrade-process.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            OpenDaylight Documentation
+              <img src="../_static/odl_small.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../downloads.html">OpenDaylight Downloads</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Release Notes</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#execution">Execution</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#development">Development</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#platform-release-notes">Platform Release Notes</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">2026.03 Chromium Platform Upgrade</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#project-release-notes">Project Release Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#service-release-notes">Service Release Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started-guide/index.html">Getting Started Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guides/index.html">Developer Guides</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../documentation.html">Documentation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-process/index.html">OpenDaylight Release Process Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../javadoc.html">Java API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/index.html">OpenDaylight User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guides/index.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributor-guides/index.html">Contributor Guides</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">OpenDaylight Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+  <div class="ribbon">
+    <a href="https://jira.opendaylight.org/secure/CreateIssueDetails!init.jspa
+?pid=10121
+&issuetype=10104
+&components=10228
+&priority=2
+&description=version:+Manganese%0Apage:+release-notes/upgrade-process%0A%0A" target="_blank">
+      Report Issue
+    </a>
+  </div>
+  
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Release Notes</a></li>
+      <li class="breadcrumb-item active">2026.03 Chromium Platform Upgrade</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/release-notes/upgrade-process.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="chromium-platform-upgrade">
+<h1><a class="toc-backref" href="#id1" role="doc-backlink">2026.03 Chromium Platform Upgrade</a><a class="headerlink" href="#chromium-platform-upgrade" title="Link to this heading"></a></h1>
+<p>This document describes the steps to help users upgrade from Vanadium
+to Chromium platform. Refer to <a class="reference external" href="https://git.opendaylight.org/gerrit/q/topic:chromium-mri">Managed Snapshot Integrated (MSI)
+project</a>
+upgrade patches for more information and hints for solutions to common
+problems not explicitly listed here.</p>
+<nav class="contents" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#chromium-platform-upgrade" id="id1">2026.03 Chromium Platform Upgrade</a></p>
+<ul>
+<li><p><a class="reference internal" href="#preparation" id="id2">Preparation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#jdk-21-version" id="id3">JDK 21 Version</a></p></li>
+<li><p><a class="reference internal" href="#version-bump" id="id4">Version Bump</a></p></li>
+<li><p><a class="reference internal" href="#install-dependent-projects" id="id5">Install Dependent Projects</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#upgrade-the-odl-parent" id="id6">Upgrade the ODL Parent</a></p>
+<ul>
+<li><p><a class="reference internal" href="#features" id="id7">Features</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#odl-parent-impacts" id="id8">ODL Parent Impacts</a></p></li>
+<li><p><a class="reference internal" href="#yang-tools-impacts" id="id9">YANG Tools Impacts</a></p>
+<ul>
+<li><p><a class="reference internal" href="#remove-yangmoduleinfoimpl-getinstance" id="id10">Remove YangModuleInfoImpl.getInstance():</a></p></li>
+<li><p><a class="reference internal" href="#defaultyangparserfactory-does-not-require-yangxpathparser" id="id11">DefaultYangParserFactory does not require YangXPathParser:</a></p></li>
+<li><p><a class="reference internal" href="#add-yangtexttoirsourcetransformer-to-moduleinfosnapshotresolver-and-schemaresourcemanager" id="id12">Add YangTextToIRSourceTransformer to ModuleInfoSnapshotResolver and SchemaResourceManager</a></p></li>
+<li><p><a class="reference internal" href="#add-yang-xpath-impl-and-yin-source-dom-dependencies-if-required" id="id13">Add yang-xpath-impl and yin-source-dom dependencies if required</a></p></li>
+<li><p><a class="reference internal" href="#antlr-parser-and-lexer-refactoring" id="id14">ANTLR Parser and Lexer Refactoring</a></p></li>
+<li><p><a class="reference internal" href="#update-databindcontext-import" id="id15">Update DatabindContext import</a></p></li>
+<li><p><a class="reference internal" href="#split-out-model-api-meta-builtintype" id="id16">Split out model.api.meta.BuiltInType</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#md-sal-impacts" id="id17">MD-SAL Impacts</a></p></li>
+<li><p><a class="reference internal" href="#ietf-liaison-project-impacts" id="id18">IETF Liaison Project Impacts</a></p></li>
+<li><p><a class="reference internal" href="#netconf-impacts" id="id19">Netconf Impacts</a></p>
+<ul>
+<li><p><a class="reference internal" href="#openapi-separate-out-jax-rs-and-netty" id="id20">OpenAPI: separate out JAX-RS and Netty</a></p></li>
+<li><p><a class="reference internal" href="#change-openapi-base-path-handling" id="id21">Change OpenAPI base path handling</a></p></li>
+<li><p><a class="reference internal" href="#restconf-http-3-support-and-nettyendpointconfiguration-impacts" id="id22">RESTCONF HTTP/3 Support and NettyEndpointConfiguration Impacts</a></p></li>
+<li><p><a class="reference internal" href="#remove-configutils-servertransport-tcp-tls" id="id23">Remove ConfigUtils.serverTransport{Tcp,Tls}</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#aaa-impacts" id="id24">AAA Impacts</a></p>
+<ul>
+<li><p><a class="reference internal" href="#refactor-initial-domain-creation" id="id25">Refactor initial domain creation</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#gnmi-impacts" id="id26">GNMI Impacts</a></p>
+<ul>
+<li><p><a class="reference internal" href="#rework-gnmisouthboundmodule-initialization" id="id27">Rework GnmiSouthboundModule initialization</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="preparation">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Preparation</a><a class="headerlink" href="#preparation" title="Link to this heading"></a></h2>
+<section id="jdk-21-version">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">JDK 21 Version</a><a class="headerlink" href="#jdk-21-version" title="Link to this heading"></a></h3>
+<p>2026.03 Chromium, requires Java 21, both during compile-time and run-time.
+Make sure to install JDK 21 corresponding to at least <code class="docutils literal notranslate"><span class="pre">openjdk-21.0.8</span></code>,
+and that the <code class="docutils literal notranslate"><span class="pre">JAVA_HOME</span></code> environment variable points to the JDK directory.</p>
+</section>
+<section id="version-bump">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Version Bump</a><a class="headerlink" href="#version-bump" title="Link to this heading"></a></h3>
+<p>Before performing platform upgrade, do the following to bump the odlparent
+versions (for example, <a class="reference external" href="https://github.com/skitt/odl-tools/blob/master/bump-odl-version">bump-odl-version</a>):</p>
+<ol class="arabic simple">
+<li><p>Update the odlparent version from 14.1.6 to 14.3.1. There should
+not be any reference to <strong>org.opendaylight.odlparent</strong>, except
+for 14.3.1. This includes custom <code class="docutils literal notranslate"><span class="pre">feature.xml</span></code> templates
+(<code class="docutils literal notranslate"><span class="pre">src/main/feature/feature.xml</span></code>), the version range should
+be “[14,15)”.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>odlparent<span class="w"> </span><span class="m">14</span>.1.6<span class="w"> </span><span class="m">14</span>.3.1
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>Update the direct yangtools version references from 14.0.20 to 15.0.2,
+There should not be any reference to <strong>org.opendaylight.yangtools</strong>,
+except for 15.0.2. This includes custom <code class="docutils literal notranslate"><span class="pre">feature.xml</span></code> templates
+(<code class="docutils literal notranslate"><span class="pre">src/main/feature/feature.xml</span></code>), the version range should
+be “[15,16)” instead of “[14,15)”.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>yangtools<span class="w"> </span><span class="m">14</span>.0.20<span class="w"> </span><span class="m">15</span>.0.2
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>Update the MD-SAL version from 15.0.2 to 16.0.3. There should not be
+any reference to <strong>org.opendaylight.mdsal</strong>, except for 16.0.3.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>mdsal<span class="w"> </span><span class="m">15</span>.0.2<span class="w"> </span><span class="m">16</span>.0.3
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li><p>Update the Controller version from 12.0.3 to 13.0.2. There should not be
+any reference to <strong>org.opendaylight.controller</strong>, except for 13.0.2.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>controller<span class="w"> </span><span class="m">12</span>.0.3<span class="w"> </span><span class="m">13</span>.0.2
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li><p>Update the InfraUtils version from 7.1.9 to 7.1.12. There should not be
+any reference to <strong>org.opendaylight.infrautils</strong>, except for 7.1.12.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>infrautils<span class="w"> </span><span class="m">7</span>.1.9<span class="w"> </span><span class="m">7</span>.1.12
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="6">
+<li><p>Update the AAA version from 0.22.3 to 0.23.2. There should not be
+any reference to <strong>org.opendaylight.aaa</strong>, except for 0.23.2.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>aaa<span class="w"> </span><span class="m">0</span>.22.3<span class="w"> </span><span class="m">0</span>.23.2
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="7">
+<li><p>Update the NETCONF version from 10.0.2 to 11.0.0. There should not be
+any reference to <strong>org.opendaylight.netconf</strong>, except for 11.0.0.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>netconf<span class="w"> </span><span class="m">10</span>.0.2<span class="w"> </span><span class="m">11</span>.0.0
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="8">
+<li><p>Update the IETF version from 1.0.2 to 2.0.2. There should not be
+any reference to <strong>org.opendaylight.ietf</strong>, except for 2.0.2.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>ietf<span class="w"> </span><span class="m">1</span>.0.2<span class="w"> </span><span class="m">2</span>.0.2
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="9">
+<li><p>Update the gNMI version from 2.0.0 to 3.0.0. There should not be
+any reference to <strong>org.opendaylight.gnmi</strong>, except for 3.0.0.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bump-odl-version<span class="w"> </span>gnmi<span class="w"> </span><span class="m">2</span>.0.0<span class="w"> </span><span class="m">3</span>.0.0
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="install-dependent-projects">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Install Dependent Projects</a><a class="headerlink" href="#install-dependent-projects" title="Link to this heading"></a></h3>
+<p>Before performing platform upgrade, users must also install
+any dependent project. To locally install a dependent project,
+pull and install the respective
+<a class="reference external" href="https://git.opendaylight.org/gerrit/q/topic:chromium-mri">chromium-mri</a>
+changes for any dependent project.</p>
+<p>Perform the following steps to save time when locally installing
+any dependent project:</p>
+<ul class="simple">
+<li><p>For quick install:</p></li>
+</ul>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>-Pq<span class="w"> </span>clean<span class="w"> </span>install
+</pre></div>
+</div>
+</div></blockquote>
+<ul class="simple">
+<li><p>If previously installed, go offline and/or use the
+no-snapshot-update option.</p></li>
+</ul>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mvn<span class="w"> </span>-Pq<span class="w"> </span>-o<span class="w"> </span>-nsu<span class="w"> </span>clean<span class="w"> </span>install
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="upgrade-the-odl-parent">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Upgrade the ODL Parent</a><a class="headerlink" href="#upgrade-the-odl-parent" title="Link to this heading"></a></h2>
+<p>The following sub-section describes how to upgrade to
+the ODL Parent version 14. Refer to the <a class="reference external" href="https://github.com/opendaylight/odlparent/blob/master/docs/NEWS.rst#version-1431">ODL Parent Release Notes</a>
+for more information.</p>
+<section id="features">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Features</a><a class="headerlink" href="#features" title="Link to this heading"></a></h3>
+<p>Any version range referencing version of ODL Parent must be “[14,15)” for ODL Parent 14.</p>
+<blockquote>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">name=</span><span class="s">"odl-infrautils-caches"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">version=</span><span class="s">"[14,15)"</span><span class="nt">&gt;</span>odl-guava<span class="nt">&lt;/feature&gt;</span>
+<span class="nt">&lt;/feature&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="odl-parent-impacts">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">ODL Parent Impacts</a><a class="headerlink" href="#odl-parent-impacts" title="Link to this heading"></a></h2>
+<p>None. Just make sure to sync up with odlparent dependencies <a class="reference external" href="https://github.com/opendaylight/odlparent/compare/v14.1.6...v14.3.1">as seen here.</a></p>
+</section>
+<section id="yang-tools-impacts">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">YANG Tools Impacts</a><a class="headerlink" href="#yang-tools-impacts" title="Link to this heading"></a></h2>
+<section id="remove-yangmoduleinfoimpl-getinstance">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Remove YangModuleInfoImpl.getInstance():</a><a class="headerlink" href="#remove-yangmoduleinfoimpl-getinstance" title="Link to this heading"></a></h3>
+<p>Since YANG Tools version 15 the <code class="docutils literal notranslate"><span class="pre">getInstance()</span></code> method has been removed and needs to be replaced using <code class="docutils literal notranslate"><span class="pre">INSTANCE</span></code>.
+See <a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/YANGTOOLS-1780">YANGTOOLS-1780</a> for more details.</p>
+</section>
+<section id="defaultyangparserfactory-does-not-require-yangxpathparser">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">DefaultYangParserFactory does not require YangXPathParser:</a><a class="headerlink" href="#defaultyangparserfactory-does-not-require-yangxpathparser" title="Link to this heading"></a></h3>
+<p>Remove this parameter as it is not required.
+The example of new approach follows:</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span><span class="w"> </span><span class="n">DefaultYangParserFactory</span><span class="w"> </span><span class="n">defaultYangParserFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DefaultYangParserFactory</span><span class="p">();</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="add-yangtexttoirsourcetransformer-to-moduleinfosnapshotresolver-and-schemaresourcemanager">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Add YangTextToIRSourceTransformer to ModuleInfoSnapshotResolver and SchemaResourceManager</a><a class="headerlink" href="#add-yangtexttoirsourcetransformer-to-moduleinfosnapshotresolver-and-schemaresourcemanager" title="Link to this heading"></a></h3>
+<p>Add this parameter into initialization of these classes.
+For example:</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="k">this</span><span class="p">.</span><span class="na">snapshotResolver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ModuleInfoSnapshotResolver</span><span class="p">(</span><span class="s">"binding-dom-codec"</span><span class="p">,</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">DefaultYangTextToIRSourceTransformer</span><span class="p">(),</span><span class="w"> </span><span class="n">yangParserFactory</span><span class="p">);</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="add-yang-xpath-impl-and-yin-source-dom-dependencies-if-required">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Add yang-xpath-impl and yin-source-dom dependencies if required</a><a class="headerlink" href="#add-yang-xpath-impl-and-yin-source-dom-dependencies-if-required" title="Link to this heading"></a></h3>
+<p>Depending on your implementation, add these dependencies to resolve <code class="docutils literal notranslate"><span class="pre">IllegalStateException:</span> <span class="pre">No</span> <span class="pre">YangXPathParserFactory</span> <span class="pre">found</span></code> or
+<code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">YinTextToDOMSourceTransformer</span> <span class="pre">found</span></code>. This Exception is thrown because <code class="docutils literal notranslate"><span class="pre">DefaultYangParserFactory</span></code> uses <code class="docutils literal notranslate"><span class="pre">ServiceLoader</span></code> to
+try to lookup <code class="docutils literal notranslate"><span class="pre">YangXPathParserFactory</span></code>, and the <code class="docutils literal notranslate"><span class="pre">YangXPathParserFactory</span></code> was moved in:
+<a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/YANGTOOLS-1699">YANGTOOLS-1699</a>
+and
+<a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/YANGTOOLS-1707">YANGTOOLS-1707</a></p>
+<blockquote>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.opendaylight.yangtools<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>yang-xpath-impl<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.opendaylight.yangtools<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>yin-source-dom<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="antlr-parser-and-lexer-refactoring">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">ANTLR Parser and Lexer Refactoring</a><a class="headerlink" href="#antlr-parser-and-lexer-refactoring" title="Link to this heading"></a></h3>
+<p>The YANG parsing infrastructure has been significantly refactored to prevent leaking ANTLR dependencies to downstream
+consumers. The original <code class="docutils literal notranslate"><span class="pre">yang.parser.antlr</span></code> implementation—which historically handled the YANG grammar,
+<code class="docutils literal notranslate"><span class="pre">if-feature-expr</span></code>, and <code class="docutils literal notranslate"><span class="pre">path-arg</span></code> with fragmented exception handling—has been cleanly split.
+See <a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/YANGTOOLS-1707">YANGTOOLS-1707</a> for more details.</p>
+<ul class="simple">
+<li><p><strong>YANG Lexer API:</strong> The base lexing functionality (which compiles files into an immutable object model without
+dealing with string un-escaping or <code class="docutils literal notranslate"><span class="pre">yang-version</span></code> semantics) is now formally defined by <code class="docutils literal notranslate"><span class="pre">parser.spi.YangLexer</span></code>.
+The reference ANTLR-based implementation is provided by the new <code class="docutils literal notranslate"><span class="pre">yang-lexer-ri</span></code> artifact.</p></li>
+<li><p><strong>Relocated Grammars:</strong> The <code class="docutils literal notranslate"><span class="pre">if-feature-expr</span></code> and <code class="docutils literal notranslate"><span class="pre">path-arg</span></code> parsing logic has been moved out of the core lexer
+and relocated to <code class="docutils literal notranslate"><span class="pre">yang-parser-rfc7950</span></code> (specifically alongside <code class="docutils literal notranslate"><span class="pre">IfFeatureStatementSupport</span></code> and
+<code class="docutils literal notranslate"><span class="pre">PathStatementSupport</span></code> in <code class="docutils literal notranslate"><span class="pre">rfc7950-parser-support</span></code>), as these are strictly tied to RFC6020/RFC7950 semantics.</p></li>
+<li><p><strong>Unified Exception Handling:</strong> The parsing infrastructure now strictly operates on the checked
+<code class="docutils literal notranslate"><span class="pre">yang.parser.api.YangParserException</span></code>. This replaces the previous convoluted approach (where the main parser threw
+<code class="docutils literal notranslate"><span class="pre">YangSyntaxErrorException</span></code> and the others threw <code class="docutils literal notranslate"><span class="pre">SourceException</span></code>). The unified exception natively includes explicit
+references to the <code class="docutils literal notranslate"><span class="pre">SourceIdentifier</span></code> and positional error data (line/row).</p></li>
+</ul>
+<p><strong>Migration Steps:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Update Dependencies:</strong> If your project directly depended on the old <code class="docutils literal notranslate"><span class="pre">yang.parser.antlr</span></code> artifact or explicitly
+referenced OpenDaylight’s ANTLR classes, you must migrate to the new <code class="docutils literal notranslate"><span class="pre">parser.spi.YangLexer</span></code> API. Ensure you include
+the <code class="docutils literal notranslate"><span class="pre">yang-lexer-ri</span></code> artifact at runtime.</p></li>
+<li><p><strong>Update Exception Handling:</strong> Update your <code class="docutils literal notranslate"><span class="pre">try-catch</span></code> blocks to catch <code class="docutils literal notranslate"><span class="pre">YangParserException</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">YangSyntaxErrorException</span></code> or <code class="docutils literal notranslate"><span class="pre">SourceException</span></code> when interacting with the parser.</p></li>
+<li><p><strong>Statement Parsing:</strong> If your code explicitly parses <code class="docutils literal notranslate"><span class="pre">if-feature</span></code> or <code class="docutils literal notranslate"><span class="pre">path</span></code> arguments, ensure your module
+depends on the correct RFC7950 parser support artifacts, as these are no longer bundled in the base lexer.</p></li>
+</ol>
+<p>An example of the refactor can be found in <a class="reference external" href="https://github.com/opendaylight/gnmi/commit/659725225488248fb2a4e2eaf1e8751c767cbff4">commit 6597252</a>.</p>
+</section>
+<section id="update-databindcontext-import">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Update DatabindContext import</a><a class="headerlink" href="#update-databindcontext-import" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">DatabindContext</span></code> was migrated to <code class="docutils literal notranslate"><span class="pre">yangtools</span></code> in <a class="reference external" href="https://github.com/opendaylight/yangtools/commit/2265500b3adbc7945f8ebd355e27b80e919bb046">commit 2265500</a>.</p>
+<p>Just update the import of this class to:</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">org.opendaylight.yangtools.databind.DatabindContext</span><span class="p">;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="split-out-model-api-meta-builtintype">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Split out model.api.meta.BuiltInType</a><a class="headerlink" href="#split-out-model-api-meta-builtintype" title="Link to this heading"></a></h3>
+<p>The constants previously found in <code class="docutils literal notranslate"><span class="pre">TypeDefinitions</span></code> have been migrated to the <code class="docutils literal notranslate"><span class="pre">BuiltInType</span></code> enumeration. When
+checking against built-in type QNames, you must now use <code class="docutils literal notranslate"><span class="pre">BuiltInType.&lt;TYPE&gt;.typeName()</span></code>.</p>
+<p>Additionally, the <code class="docutils literal notranslate"><span class="pre">getType()</span></code> method in <code class="docutils literal notranslate"><span class="pre">TypedDataSchemaNode</span></code> has been renamed to <code class="docutils literal notranslate"><span class="pre">typeDefinition()</span></code> to better
+align with the overall YANG model API naming conventions.</p>
+<p>The example of the new approach follows:</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1. Getting the type definition from a TypedDataSchemaNode</span>
+<span class="kd">final</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="n">dataSchemaType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">TypedDataSchemaNode</span><span class="p">)</span><span class="w"> </span><span class="n">dataSchemaNode</span><span class="p">).</span><span class="na">typeDefinition</span><span class="p">();</span>
+
+<span class="c1">// 2. Comparing against built-in types</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">qname</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">BuiltInType</span><span class="p">.</span><span class="na">BOOLEAN</span><span class="p">.</span><span class="na">typeName</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Boolean</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">qname</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">BuiltInType</span><span class="p">.</span><span class="na">UINT32</span><span class="p">.</span><span class="na">typeName</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Uint32</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="md-sal-impacts">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">MD-SAL Impacts</a><a class="headerlink" href="#md-sal-impacts" title="Link to this heading"></a></h2>
+<p>None.</p>
+</section>
+<section id="ietf-liaison-project-impacts">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">IETF Liaison Project Impacts</a><a class="headerlink" href="#ietf-liaison-project-impacts" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Please take into account that since Vanadium YANG models related artifacts have been moved from
+<code class="docutils literal notranslate"><span class="pre">MD-SAL</span></code> to the new <code class="docutils literal notranslate"><span class="pre">ietf</span></code> project. Update your dependencies accordingly. The new group-id is <code class="docutils literal notranslate"><span class="pre">org.opendaylight.ietf</span></code>.</p></li>
+<li><p>See the <a class="reference external" href="https://lf-opendaylight.atlassian.net/wiki/spaces/ODL/pages/282525740/IETF+Liaison+Project">project proposal</a>.</p></li>
+</ul>
+</section>
+<section id="netconf-impacts">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">Netconf Impacts</a><a class="headerlink" href="#netconf-impacts" title="Link to this heading"></a></h2>
+<section id="openapi-separate-out-jax-rs-and-netty">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">OpenAPI: separate out JAX-RS and Netty</a><a class="headerlink" href="#openapi-separate-out-jax-rs-and-netty" title="Link to this heading"></a></h3>
+<p>This module was separated and depending on your implementation, you might need to add this dependency to use it.</p>
+<blockquote>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.opendaylight.netconf<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>restconf-openapi-jaxrs<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>For more info, follow: <a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/NETCONF-1605">NETCONF-1605</a>.</p>
+</section>
+<section id="change-openapi-base-path-handling">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink">Change OpenAPI base path handling</a><a class="headerlink" href="#change-openapi-base-path-handling" title="Link to this heading"></a></h3>
+<p>OpenAPI now gets its base path from a string instead of <code class="docutils literal notranslate"><span class="pre">JaxRsEndpoint</span></code>, so there is no need to rely on <code class="docutils literal notranslate"><span class="pre">JaxRsEndpoint</span></code>.
+For more info, follow: <a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/NETCONF-1560">NETCONF-1560</a>.</p>
+</section>
+<section id="restconf-http-3-support-and-nettyendpointconfiguration-impacts">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">RESTCONF HTTP/3 Support and NettyEndpointConfiguration Impacts</a><a class="headerlink" href="#restconf-http-3-support-and-nettyendpointconfiguration-impacts" title="Link to this heading"></a></h3>
+<p>RESTCONF now natively supports an HTTP/3 (QUIC) listener. This listener bootstraps automatically when TLS
+(certificate and private key) and a bind address/port are configured.</p>
+<p>Because of this addition, the <code class="docutils literal notranslate"><span class="pre">NettyEndpointConfiguration</span></code> class constructors have been significantly expanded to
+include binding, TLS, and HTTP/3 QUIC transport tuning parameters. If your code instantiates
+<code class="docutils literal notranslate"><span class="pre">NettyEndpointConfiguration</span></code> directly (such as in custom endpoints or integration tests), you must update your
+constructor calls to include these new parameters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bindAddress</span></code> (String, nullable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bindPort</span></code> (int)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tlsCertificate</span></code> (X509Certificate, nullable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tlsPrivateKey</span></code> (PrivateKey, nullable)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">http3AltSvcMaxAgeSeconds</span></code> (Uint32)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">http3InitialMaxData</span></code> (Uint64)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">http3InitialMaxStreamDataBidirectionalRemote</span></code> (Uint64)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">http3InitialMaxStreamsBidirectional</span></code> (Uint32)</p></li>
+</ul>
+<p>The example of the new approach follows:</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="n">configuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NettyEndpointConfiguration</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ERROR_TAG_MAPPING</span><span class="p">,</span><span class="w"> </span><span class="n">PrettyPrintParam</span><span class="p">.</span><span class="na">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">Uint16</span><span class="p">.</span><span class="na">ZERO</span><span class="p">,</span><span class="w"> </span><span class="n">Uint32</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span>
+<span class="w">    </span><span class="s">"rests"</span><span class="p">,</span><span class="w"> </span><span class="n">MessageEncoding</span><span class="p">.</span><span class="na">JSON</span><span class="p">,</span><span class="w"> </span><span class="n">serverStackGrouping</span><span class="p">,</span><span class="w"> </span><span class="n">CHUNK_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">FRAME_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">ALT_SVC_HEADER</span><span class="p">,</span>
+<span class="w">    </span><span class="n">bindAddress</span><span class="p">,</span><span class="w"> </span><span class="n">bindPort</span><span class="p">,</span><span class="w"> </span><span class="n">tlsCertificate</span><span class="p">,</span><span class="w"> </span><span class="n">tlsPrivateKey</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Uint32</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">3600</span><span class="p">),</span><span class="w"> </span><span class="c1">// http3AltSvcMaxAgeSeconds</span>
+<span class="w">    </span><span class="n">Uint64</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">4L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">),</span><span class="w"> </span><span class="c1">// http3InitialMaxData</span>
+<span class="w">    </span><span class="n">Uint64</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">256L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">),</span><span class="w"> </span><span class="c1">// http3InitialMaxStreamDataBidirectionalRemote</span>
+<span class="w">    </span><span class="n">Uint32</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">100</span><span class="p">));</span><span class="w"> </span><span class="c1">// http3InitialMaxStreamsBidirectional</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>Additionally, if you maintain custom Karaf features that package RESTCONF, you must add the new HTTP/3 dependencies
+to your <code class="docutils literal notranslate"><span class="pre">feature.xml</span></code>:</p>
+<blockquote>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">version=</span><span class="s">"[14,15)"</span><span class="nt">&gt;</span>odl-netty-http3<span class="nt">&lt;/feature&gt;</span>
+<span class="nt">&lt;feature</span><span class="w"> </span><span class="na">version=</span><span class="s">"[14,15)"</span><span class="nt">&gt;</span>odl-netty-quic<span class="nt">&lt;/feature&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="remove-configutils-servertransport-tcp-tls">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">Remove ConfigUtils.serverTransport{Tcp,Tls}</a><a class="headerlink" href="#remove-configutils-servertransport-tcp-tls" title="Link to this heading"></a></h3>
+<p>Some previously-deprecated methods were removed. Their replacements live in
+<code class="docutils literal notranslate"><span class="pre">HTTPServerOver{Tcp,Tls}</span></code>.</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="n">serverTransport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HTTPServerOverTcp</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">localAddress</span><span class="p">,</span><span class="w"> </span><span class="n">CONTROLLER_PORT</span><span class="p">);</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="aaa-impacts">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">AAA Impacts</a><a class="headerlink" href="#aaa-impacts" title="Link to this heading"></a></h2>
+<section id="refactor-initial-domain-creation">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">Refactor initial domain creation</a><a class="headerlink" href="#refactor-initial-domain-creation" title="Link to this heading"></a></h3>
+<p>There is no longer a need to add a default domain into <code class="docutils literal notranslate"><span class="pre">StoreBuilder</span></code>.
+For more info, follow: <a class="reference external" href="https://lf-opendaylight.atlassian.net/browse/AAA-295">AAA-295</a>.</p>
+</section>
+</section>
+<section id="gnmi-impacts">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">GNMI Impacts</a><a class="headerlink" href="#gnmi-impacts" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <strong>gNMI (gRPC Network Management Interface)</strong> project is now officially
+included as a MRI Project starting with the Chromium release.
+See the <a class="reference external" href="https://github.com/opendaylight/gnmi">gNMI GitHub repository</a> for more details.</p>
+</div>
+<section id="rework-gnmisouthboundmodule-initialization">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">Rework GnmiSouthboundModule initialization</a><a class="headerlink" href="#rework-gnmisouthboundmodule-initialization" title="Link to this heading"></a></h3>
+<p>Due to changes made in the latest Chromium gNMI release, we will no longer be
+providing <code class="docutils literal notranslate"><span class="pre">CrossSourceStatementReactor</span></code> to <code class="docutils literal notranslate"><span class="pre">GnmiSouthboundProvider</span></code> as it
+is no longer used, and was replaced with <code class="docutils literal notranslate"><span class="pre">YangParserFactory</span></code> and
+<code class="docutils literal notranslate"><span class="pre">YangTextToIRSourceTransformer</span></code>.</p>
+<p>New usage:</p>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="n">gnmiProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">GnmiSouthboundProvider</span><span class="p">(</span>
+<span class="w">            </span><span class="n">domMountPointService</span><span class="p">,</span>
+<span class="w">            </span><span class="n">dataBroker</span><span class="p">,</span>
+<span class="w">            </span><span class="n">rpcProviderService</span><span class="p">,</span>
+<span class="w">            </span><span class="n">gnmiExecutor</span><span class="p">,</span>
+<span class="w">            </span><span class="n">prepareByPathLoaders</span><span class="p">(</span><span class="n">gnmiConfiguration</span><span class="p">),</span>
+<span class="w">            </span><span class="n">encryptionService</span><span class="p">,</span>
+<span class="w">            </span><span class="n">parserFactory</span><span class="p">,</span>
+<span class="w">            </span><span class="n">textToIrTransformer</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">gnmiProvider</span><span class="p">.</span><span class="na">init</span><span class="p">();</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Release Notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="projects/aaa.html" class="btn btn-neutral float-right" title="AAA" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026, OpenDaylight Project.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

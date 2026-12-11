@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/AGn5ZSPefDLNwj8qeveGRA1UPjs</id>
+  <title>arXiv Query: search_query=&amp;id_list=2609.35585&amp;start=0&amp;max_results=10</title>
+  <updated>2026-12-10T20:43:42Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2609.35585" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35585v1</id>
+    <title>Resource versus Responsiveness: Benchmarking SDN Controller Runtimes for a Moving-Target-Defense Control Plane at Scale</title>
+    <updated>2026-09-28T16:38:30Z</updated>
+    <link href="https://arxiv.org/abs/2609.35585v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35585v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Network Moving Target Defense (MTD) built on Software-Defined Networking (SDN) continuously rotates host-facing addresses to invalidate an attacker's reconnaissance. Each rotation creates a burst of control-plane mutations, while new connections may simultaneously require reactive flow installation. Yet SDN controller runtime is usually treated as an implementation detail in the MTD literature. We show that it materially affects performance. We port the same Continuity-Preserving Address Mutation (CPAM) logic to three widely used controllers: Ryu (single-threaded cooperative Python), OpenDaylight, and ONOS (both multi-threaded JVM), and evaluate them on an identical 500-host campus fabric using an RFC 8456-aligned methodology with ten runs per controller. All three provide near-zero loss, sub-millisecond jitter, and preserve established sessions, but their control-plane behavior differs sharply. OpenDaylight and ONOS keep reactive latency low and stable, whereas Ryu serializes reactive flow installation behind periodic rotation work, increasing reactive RTT by about 100x and causing a small number of setup-time failures. Ryu uses far less memory, while ONOS achieves OpenDaylight-class reactive latency with the lowest CPU utilization of the three and a smaller live heap than OpenDaylight. These results expose distinct resource-versus-responsiveness operating points and show that controller selection should be treated as a first-class design decision in SDN-based MTD.</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T16:38:30Z</published>
+    <arxiv:comment>Preprint. 8 figures, 3 tables. Extends our preliminary DSN-S 2026 work on CPAM with a three-controller evaluation of Ryu, OpenDaylight, and ONOS on a 500-host SDN testbed</arxiv:comment>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Souhail Chakkour</name>
+    </author>
+    <author>
+      <name>Umesh Biswas</name>
+    </author>
+    <author>
+      <name>Charan Gudla</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,425 @@
+% Fuentes primarias consultadas por el agente X2 (todas de nivel 3: repositorios y documentación oficial).
+% Cada entrada incluye x-retrieved (fecha de consulta UTC) y x-method (cómo se comprobó).
+
+@misc{ryu_repo_github,
+  url = {https://api.github.com/repos/faucetsdn/ryu},
+  title = {Ryu — GitHub REST API, repositorio faucetsdn/ryu},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub sin autenticar; JSON crudo en evidence/ryu_repo.json},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_pypi,
+  url = {https://pypi.org/pypi/ryu/json},
+  title = {Ryu — PyPI JSON API (versión 4.34, classifiers de Python)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET del endpoint JSON de PyPI; JSON crudo en evidence/ryu_pypi.json},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_setup_cfg,
+  url = {https://raw.githubusercontent.com/faucetsdn/ryu/master/setup.cfg},
+  title = {Ryu — setup.cfg de master (clasificadores Python 3.5–3.9; usa pbr, sin python\_requires explícito)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/ryu_setup.cfg},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_tags_lsremote,
+  url = {https://github.com/faucetsdn/ryu (git ls-remote --tags)},
+  title = {Ryu — tags del repositorio vía git ls-remote (refs/tags/v4.34 presente; 120 refs)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {git ls-remote --tags https://github.com/faucetsdn/ryu; salida cruda en evidence/ryu_tags_lsremote.txt},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_readme,
+  url = {https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst},
+  title = {Ryu — README de master («NOT CURRENTLY MAINTAINED», OpenFlow 1.0/1.2/1.3/1.4/1.5 + Nicira, Netconf, OF-config, BGP)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/ryu_readme.rst},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_docs_apps,
+  url = {https://ryu.readthedocs.io/en/latest/app.html},
+  title = {Ryu — documentación oficial, aplicaciones integradas (ryu.app.ofctl_rest, rest_vtep, BGP)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de ryu.readthedocs.io; copia en evidence/sources/ryu_app.html},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_docs_bgp,
+  url = {https://ryu.readthedocs.io/en/latest/app/bgp_application.html},
+  title = {Ryu — documentación oficial, aplicación BGP},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de ryu.readthedocs.io; copia en evidence/sources/ryu_bgp_app.html},
+  x-verified-by = {X2}
+}
+
+@misc{ryu_docs_vtep,
+  url = {https://ryu.readthedocs.io/en/latest/app/rest_vtep.html},
+  title = {Ryu — documentación oficial, rest_vtep (invoca peticiones OVSDB)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de ryu.readthedocs.io; copia en evidence/sources/ryu_rest_vtep.html},
+  x-verified-by = {X2}
+}
+
+@misc{osken_pypi,
+  url = {https://pypi.org/pypi/os-ken/json},
+  title = {os-ken — PyPI JSON API (versión 5.0.0, requires\_python >=3.10)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET del endpoint JSON de PyPI; JSON crudo en evidence/os-ken_pypi.json},
+  x-verified-by = {X2}
+}
+
+@misc{osken_repo_github,
+  url = {https://api.github.com/repos/openstack/os-ken},
+  title = {os-ken — espejo oficial en GitHub del repositorio canónico opendev.org/openstack/os-ken},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub; JSON crudo en evidence/osken_repo.json},
+  x-verified-by = {X2}
+}
+
+@misc{osken_readme,
+  url = {https://raw.githubusercontent.com/openstack/os-ken/master/README.rst},
+  title = {os-ken — README de master (fork de Ryu para OpenStack Neutron)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/osken_readme.rst},
+  x-verified-by = {X2}
+}
+
+@misc{osken_docs,
+  url = {https://docs.openstack.org/os-ken/latest/},
+  title = {os-ken — documentación oficial de OpenStack (construida como 5.0.1.dev3)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.openstack.org; copia en evidence/sources/osken_docs_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_repo_github,
+  url = {https://api.github.com/repos/faucetsdn/faucet},
+  title = {Faucet — GitHub REST API, repositorio faucetsdn/faucet},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub; JSON crudo en evidence/faucet_repo.json},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_releases_api,
+  url = {https://api.github.com/repos/faucetsdn/faucet/releases?per_page=100},
+  title = {Faucet — GitHub REST API, releases (última release publicada)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub; JSON crudo en evidence/faucet_releases.json},
+  x-verified-by = {X2}
+}
+
+@misc{osken_tags_lsremote,
+  url = {https://github.com/openstack/os-ken (git ls-remote --tags)},
+  title = {os-ken — tags del repositorio vía git ls-remote (refs/tags/5.0.0 presente → commit 1f6cf5221c69)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {git ls-remote --tags https://github.com/openstack/os-ken; salida cruda en evidence/osken_tags_lsremote.txt},
+  x-verified-by = {X2}
+}
+
+@misc{osken_eventlet_removal,
+  url = {https://github.com/openstack/os-ken/commits/master (mensajes «Remove eventlet support»)},
+  title = {os-ken — commits de eliminación de eventlet en master (parche 2026-10-21, merge Gerrit 2026-11-18T07:59:46Z)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub (commits de master, 12 meses); extracto en evidence/osken_eventlet_commits.txt},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_readme,
+  url = {https://raw.githubusercontent.com/faucetsdn/faucet/main/README.rst},
+  title = {Faucet — README de main (OpenFlow 1.3 multi-tabla, BGP)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/faucet_readme.rst},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_requirements,
+  url = {https://raw.githubusercontent.com/faucetsdn/faucet/main/requirements.txt},
+  title = {Faucet — requirements.txt de main (fija os\_ken==3.1.0)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/faucet_requirements.txt},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_setup_py,
+  url = {https://raw.githubusercontent.com/faucetsdn/faucet/main/setup.py},
+  title = {Faucet — setup.py de main (python\_requires >=3.11)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/faucet_setup.py},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_docs_config,
+  url = {https://docs.faucet.nz/en/latest/configuration.html},
+  title = {Faucet — documentación oficial de configuración (YAML declarativa, Prometheus, API RESTful de ryu para ACL)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.faucet.nz; copia en evidence/sources/faucet_configuration.html},
+  x-verified-by = {X2}
+}
+
+@misc{onos_repo_github,
+  url = {https://api.github.com/repos/opennetworkinglab/onos},
+  title = {ONOS — GitHub REST API, repositorio opennetworkinglab/onos (espejo de Gerrit)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub; JSON crudo en evidence/onos_repo.json},
+  x-verified-by = {X2}
+}
+
+@misc{onos_tags_api,
+  url = {https://api.github.com/repos/opennetworkinglab/onos/tags?per_page=100},
+  title = {ONOS — GitHub REST API, tags (más reciente: 2.7.0)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub; JSON crudo en evidence/onos_tags.json},
+  x-verified-by = {X2}
+}
+
+@misc{onos_maven,
+  url = {https://repo1.maven.org/maven2/org/onosproject/onos-api/maven-metadata.xml},
+  title = {ONOS — Maven Central, metadatos de onos-api (release 2.7.0)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {repo1.maven.org devolvió 429; metadatos idénticos obtenidos del espejo https://repo.maven.apache.org/maven2/org/onosproject/onos-api/maven-metadata.xml; XML crudo en evidence/onos_maven_metadata.xml},
+  x-verified-by = {X2}
+}
+
+@misc{onos_readme,
+  url = {https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md},
+  title = {ONOS — README de master (southbound OpenFlow/P4Runtime, REST, CLI, BGP/SDN-IP; repositorio canónico gerrit.onosproject.org/onos)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de raw.githubusercontent.com; copia en evidence/sources/onos_readme.md},
+  x-verified-by = {X2}
+}
+
+@misc{onos_blog_270,
+  url = {https://opennetworking.org/news-and-events/blog/onos-v2-7-0-lts-release-adds-features-and-optimization-enhancements/},
+  title = {ONOS — anuncio oficial de la 2.7.0 LTS (P4RT, BGP monitoring APIs, Karaf 4.2.14)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de opennetworking.org; copia en evidence/sources/onos_270_blog.html},
+  x-verified-by = {X2}
+}
+
+@misc{faucet_tags_lsremote,
+  url = {https://github.com/faucetsdn/faucet (git ls-remote --tags)},
+  title = {Faucet — tags del repositorio vía git ls-remote (refs/tags/1.10.12 → commit 29b167bd92b3)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {git ls-remote --tags https://github.com/faucetsdn/faucet; salida cruda en evidence/faucet_tags_lsremote.txt},
+  x-verified-by = {X2}
+}
+
+@misc{onos_master_atom,
+  url = {https://github.com/opennetworkinglab/onos/commits/master.atom},
+  title = {ONOS — feed Atom de commits de master (HEAD: dd5172e5a6e1, 2022-08-23T00:19:05Z)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET del feed Atom de GitHub como respaldo ante el agotamiento del rate limit de la API; XML crudo en evidence/onos_master.atom},
+  x-verified-by = {X2}
+}
+
+@misc{onos_pom_api_270,
+  url = {https://repo1.maven.org/maven2/org/onosproject/onos-api/2.7.0/onos-api-2.7.0.pom},
+  title = {ONOS — pom de onos-api 2.7.0 en Maven Central (no declara versión de Java)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de repo1.maven.org; XML crudo en evidence/onos-api-2.7.0.pom},
+  x-verified-by = {X2}
+}
+
+@misc{odl_downloads,
+  url = {https://docs.opendaylight.org/en/latest/downloads.html},
+  title = {OpenDaylight — página oficial de descargas (Chromium GA 29-jul-2026, SR1 24-oct-2026, Titanium-SR3 LTS hasta marzo 2028)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_downloads.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_release_notes,
+  url = {https://docs.opendaylight.org/en/latest/release-notes/index.html},
+  title = {OpenDaylight — release notes de la plataforma (Java 21, JDK 21 + Maven 3.9.5; proyectos AAA, BGP-PCEP, Controller, gNMI, L2Switch, NETCONF, OpenFlow Plugin, OVSDB)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_release_notes_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_ofplugin_docs,
+  url = {https://docs.opendaylight.org/projects/openflowplugin/en/latest/index.html},
+  title = {OpenDaylight — documentación del proyecto OpenFlow Plugin},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_ofplugin_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_ovsdb_docs,
+  url = {https://docs.opendaylight.org/projects/ovsdb/en/latest/index.html},
+  title = {OpenDaylight — documentación del proyecto OVSDB (southbound plugin)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_ovsdb_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_netconf_docs,
+  url = {https://docs.opendaylight.org/projects/netconf/en/latest/index.html},
+  title = {OpenDaylight — documentación del proyecto NETCONF/RESTCONF},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_netconf_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_bgpcep_docs,
+  url = {https://docs.opendaylight.org/projects/bgpcep/en/latest/index.html},
+  title = {OpenDaylight — documentación del proyecto BGP-PCEP},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_bgpcep_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_gnmi_docs,
+  url = {https://docs.opendaylight.org/projects/gnmi/en/latest/index.html},
+  title = {OpenDaylight — documentación del proyecto gNMI},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de docs.opendaylight.org; copia en evidence/sources/odl_gnmi_index.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_mirror_github,
+  url = {https://api.github.com/repos/opendaylight/openflowplugin/commits},
+  title = {OpenDaylight — espejos Gerrit→GitHub de la organización github.com/opendaylight (estadísticas de commits)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub con parámetro since; JSON crudo en data/raw/commits_odl_*.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_gitlab_project,
+  url = {https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller},
+  title = {TeraFlowSDN — API GitLab de ETSI, proyecto tfs/controller (rama por defecto master)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API v4 de GitLab sin autenticar; JSON crudo en evidence/tfs_project.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_tags_api,
+  url = {https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/tags},
+  title = {TeraFlowSDN — API GitLab de ETSI, tags del controlador (v8.0.0 creado el 2026-11-11)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API v4 de GitLab; JSON crudo en evidence/tfs_tags.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_commits_api,
+  url = {https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/commits},
+  title = {TeraFlowSDN — API GitLab de ETSI, commits de master y develop},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API v4 de GitLab con since y paginación; JSON crudo en evidence/tfs_commits_12m_*.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_docs,
+  url = {https://tfs.etsi.org/documentation/latest/},
+  title = {TeraFlowSDN — documentación oficial (Release 8.0 lanzada el 11-nov-2026; MicroK8s v1.29.15)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de tfs.etsi.org; copia en evidence/sources/tfs_docs.html},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_docs_sbis,
+  url = {https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/},
+  title = {TeraFlowSDN — SBIs soportados v8.0.0 (NETCONF OpenConfig, gNMI OpenConfig, P4, ONF Transport API, etc.)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de tfs.etsi.org; copia en evidence/sources/tfs_sbis.html},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_docs_nbis,
+  url = {https://tfs.etsi.org/documentation/v8.0.0/supported_nbis/},
+  title = {TeraFlowSDN — NBIs soportados v8.0.0 (TFS API: métodos gRPC y endpoints REST /tfs-api/...)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de tfs.etsi.org; copia en evidence/sources/tfs_nbis.html},
+  x-verified-by = {X2}
+}
+
+@misc{odl_license_github,
+  url = {https://api.github.com/repos/opendaylight/controller/license},
+  title = {OpenDaylight — licencia del espejo GitHub del proyecto controller (EPL-1.0)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API REST de GitHub; JSON crudo en evidence/odl_license.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_languages_api,
+  url = {https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/languages},
+  title = {TeraFlowSDN — API GitLab, lenguajes del proyecto (Python 91.89 %, Java 2.84 %, Jupyter 1.69 %, Shell 1.33 %, Go 0.67 %)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API v4 de GitLab; JSON crudo en evidence/tfs_languages.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_license,
+  url = {https://labs.etsi.org/rep/tfs/controller/-/raw/master/LICENSE},
+  title = {TeraFlowSDN — LICENSE de master (Apache License 2.0)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET del archivo crudo; copia en evidence/tfs_license_master.txt y metadatos en evidence/tfs_license_api.json},
+  x-verified-by = {X2}
+}
+
+@misc{tfs_drivers_tree,
+  url = {https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/tree?path=src/device/service/drivers&ref=master},
+  title = {TeraFlowSDN — árbol de drivers SBI en master (incluye el driver «ryu»)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {GET de la API v4 de GitLab; JSON crudo en evidence/tfs_drivers_master_tree.json},
+  x-verified-by = {X2}
+}
+
+@misc{imported_r1_review,
+  url = {agents/R1/reviews/R1-on-X2-v1.md (revisión R1 sobre X2 v1, 2026-12-10)},
+  title = {Revisión R1 de X2 v1: veredicto APROBADO CON CAMBIOS; hallazgos F-1..F-5 y verificaciones en vivo incorporadas como entrada (v1.1)},
+  x-tier = {3},
+  x-retrieved = {2026-12-10},
+  x-method = {Lectura de la revisión y de su evidencia en vivo (agents/R1/evidence/live/); la prueba del last commit de ONOS se copió a evidence/imported_from_R1/ con el hash declarado en inputs.json},
+  x-verified-by = {X2 (importado de R1)}
+}

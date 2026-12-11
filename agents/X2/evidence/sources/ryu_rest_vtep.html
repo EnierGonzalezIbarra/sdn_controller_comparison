@@ -1,0 +1,1285 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>ryu.app.rest_vtep &mdash; Ryu 4.34 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ryu.services.protocols.bgp.application" href="bgp_application.html" />
+    <link rel="prev" title="ryu.app.ofctl_rest" href="ofctl_rest.html" /> 
+
+<!-- RTD Extra Head -->
+
+
+
+<script type="application/json" id="READTHEDOCS_DATA">{"ad_free": false, "api_host": "https://readthedocs.org", "build_date": "2022-06-09T23:10:31Z", "builder": "sphinx", "canonical_url": null, "commit": "d6cda4f4", "docroot": "/doc/source/", "features": {"docsearch_disabled": false}, "global_analytics_code": "UA-17997319-1", "language": "en", "page": "app/rest_vtep", "programming_language": "words", "project": "ryu", "proxied_api_host": "/_", "source_suffix": ".rst", "subprojects": {}, "theme": "sphinx_rtd_theme", "user_analytics_code": "", "version": "latest"}</script>
+
+<!--
+Using this variable directly instead of using `JSON.parse` is deprecated.
+The READTHEDOCS_DATA global variable will be removed in the future.
+-->
+<script type="text/javascript">
+READTHEDOCS_DATA = JSON.parse(document.getElementById('READTHEDOCS_DATA').innerHTML);
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="ryu" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/app/rest_vtep.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Ryu
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developing.html">Writing Your Ryu Application</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tests.html">Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../snort_integrate.html">Snort Intergration</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../app.html">Built-in Ryu applications</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ofctl.html">ryu.app.ofctl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ofctl_rest.html">ryu.app.ofctl_rest</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ryu.app.rest_vtep</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#usage-example">Usage Example</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#environment">Environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuration-steps">Configuration steps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#testing">Testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#rest-api">REST API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bgp_application.html">ryu.services.protocols.bgp.application</a></li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Ryu</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../app.html">Built-in Ryu applications</a> &raquo;</li>
+        
+      <li>ryu.app.rest_vtep</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/faucetsdn/ryu/blob/master/doc/source/app/rest_vtep.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="module-ryu.app.rest_vtep">
+<span id="ryu-app-rest-vtep"></span><h1>ryu.app.rest_vtep<a class="headerlink" href="#module-ryu.app.rest_vtep" title="Permalink to this headline">¶</a></h1>
+<p>This sample application performs as VTEP for EVPN VXLAN and constructs
+a Single Subnet per EVI corresponding to the VLAN Based service in [RFC7432].</p>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>This app will invoke OVSDB request to the switches.
+Please set the manager address before calling the API of this app.</p>
+<div class="last highlight-default notranslate"><div class="highlight"><pre><span></span>$ sudo ovs-vsctl set-manager ptcp:6640
+$ sudo ovs-vsctl show
+    ...(snip)
+    Manager &quot;ptcp:6640&quot;
+    ...(snip)
+</pre></div>
+</div>
+</div>
+<div class="section" id="usage-example">
+<h2>Usage Example<a class="headerlink" href="#usage-example" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="environment">
+<h3>Environment<a class="headerlink" href="#environment" title="Permalink to this headline">¶</a></h3>
+<p>This example supposes the following environment:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">Host</span> <span class="n">A</span> <span class="p">(</span><span class="mf">172.17.0.1</span><span class="p">)</span>                      <span class="n">Host</span> <span class="n">B</span> <span class="p">(</span><span class="mf">172.17.0.2</span><span class="p">)</span>
+<span class="o">+--------------------+</span>                   <span class="o">+--------------------+</span>
+<span class="o">|</span>   <span class="n">Ryu1</span>             <span class="o">|</span> <span class="o">---</span> <span class="n">BGP</span><span class="p">(</span><span class="n">EVPN</span><span class="p">)</span> <span class="o">---</span> <span class="o">|</span>   <span class="n">Ryu2</span>             <span class="o">|</span>
+<span class="o">+--------------------+</span>                   <span class="o">+--------------------+</span>
+        <span class="o">|</span>                                       <span class="o">|</span>
+<span class="o">+--------------------+</span>                   <span class="o">+--------------------+</span>
+<span class="o">|</span>   <span class="n">s1</span> <span class="p">(</span><span class="n">OVS</span><span class="p">)</span>         <span class="o">|</span> <span class="o">=====</span> <span class="n">vxlan</span> <span class="o">=====</span> <span class="o">|</span>   <span class="n">s2</span> <span class="p">(</span><span class="n">OVS</span><span class="p">)</span>         <span class="o">|</span>
+<span class="o">+--------------------+</span>                   <span class="o">+--------------------+</span>
+<span class="p">(</span><span class="n">s1</span><span class="o">-</span><span class="n">eth1</span><span class="p">)</span>    <span class="p">(</span><span class="n">s1</span><span class="o">-</span><span class="n">eth2</span><span class="p">)</span>                   <span class="p">(</span><span class="n">s2</span><span class="o">-</span><span class="n">eth1</span><span class="p">)</span>    <span class="p">(</span><span class="n">s2</span><span class="o">-</span><span class="n">eth2</span><span class="p">)</span>
+   <span class="o">|</span>            <span class="o">|</span>                           <span class="o">|</span>            <span class="o">|</span>
+<span class="o">+--------+</span>  <span class="o">+--------+</span>                   <span class="o">+--------+</span>  <span class="o">+--------+</span>
+<span class="o">|</span> <span class="n">s1h1</span>   <span class="o">|</span>  <span class="o">|</span> <span class="n">s1h2</span>   <span class="o">|</span>                   <span class="o">|</span> <span class="n">s2h1</span>   <span class="o">|</span>  <span class="o">|</span> <span class="n">s2h2</span>   <span class="o">|</span>
+<span class="o">+--------+</span>  <span class="o">+--------+</span>                   <span class="o">+--------+</span>  <span class="o">+--------+</span>
+</pre></div>
+</div>
+</div>
+<div class="section" id="configuration-steps">
+<h3>Configuration steps<a class="headerlink" href="#configuration-steps" title="Permalink to this headline">¶</a></h3>
+<ol class="arabic">
+<li><p class="first">Creates a new BGPSpeaker instance on each host.</p>
+<blockquote>
+<div><p>On Host A:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ curl -X POST -d &#39;{
+ &quot;dpid&quot;: 1,
+ &quot;as_number&quot;: 65000,
+ &quot;router_id&quot;: &quot;172.17.0.1&quot;
+ }&#39; http://localhost:8080/vtep/speakers | python -m json.tool
+</pre></div>
+</div>
+<p>On Host B:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host B)$ curl -X POST -d &#39;{
+ &quot;dpid&quot;: 1,
+ &quot;as_number&quot;: 65000,
+ &quot;router_id&quot;: &quot;172.17.0.2&quot;
+ }&#39; http://localhost:8080/vtep/speakers | python -m json.tool
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p class="first">Registers the neighbor for the speakers on each host.</p>
+<blockquote>
+<div><p>On Host A:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ curl -X POST -d &#39;{
+ &quot;address&quot;: &quot;172.17.0.2&quot;,
+ &quot;remote_as&quot;: 65000
+ }&#39; http://localhost:8080/vtep/neighbors |
+ python -m json.tool
+</pre></div>
+</div>
+<p>On Host B:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host B)$ curl -X POST -d &#39;{
+ &quot;address&quot;: &quot;172.17.0.1&quot;,
+ &quot;remote_as&quot;: 65000
+ }&#39; http://localhost:8080/vtep/neighbors |
+ python -m json.tool
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p class="first">Defines a new VXLAN network(VNI=10) on the Host A/B.</p>
+<blockquote>
+<div><p>On Host A:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ curl -X POST -d &#39;{
+ &quot;vni&quot;: 10
+ }&#39; http://localhost:8080/vtep/networks | python -m json.tool
+</pre></div>
+</div>
+<p>On Host B:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host B)$ curl -X POST -d &#39;{
+ &quot;vni&quot;: 10
+ }&#39; http://localhost:8080/vtep/networks | python -m json.tool
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p class="first">Registers the clients to the VXLAN network.</p>
+<blockquote>
+<div><p>For &quot;s1h1&quot;(ip=&quot;10.0.0.11&quot;, mac=&quot;aa:bb:cc:00:00:11&quot;) on Host A:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ curl -X POST -d &#39;{
+ &quot;port&quot;: &quot;s1-eth1&quot;,
+ &quot;mac&quot;: &quot;aa:bb:cc:00:00:11&quot;,
+ &quot;ip&quot;: &quot;10.0.0.11&quot;
+ } &#39; http://localhost:8080/vtep/networks/10/clients |
+ python -m json.tool
+</pre></div>
+</div>
+<p>For &quot;s2h1&quot;(ip=&quot;10.0.0.21&quot;, mac=&quot;aa:bb:cc:00:00:21&quot;) on Host B:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host B)$ curl -X POST -d &#39;{
+ &quot;port&quot;: &quot;s2-eth1&quot;,
+ &quot;mac&quot;: &quot;aa:bb:cc:00:00:21&quot;,
+ &quot;ip&quot;: &quot;10.0.0.21&quot;
+ } &#39; http://localhost:8080/vtep/networks/10/clients |
+ python -m json.tool
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</div>
+<div class="section" id="testing">
+<h3>Testing<a class="headerlink" href="#testing" title="Permalink to this headline">¶</a></h3>
+<p>If BGP (EVPN) connection between Ryu1 and Ryu2 has been established,
+pings between the client s1h1 and s2h1 should work.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(s1h1)$ ping 10.0.0.21
+</pre></div>
+</div>
+</div>
+<div class="section" id="troubleshooting">
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline">¶</a></h3>
+<p>If connectivity between s1h1 and s2h1 isn't working,
+please check the followings.</p>
+<ol class="arabic">
+<li><p class="first">Make sure that Host A and Host B have full network connectivity.</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ ping 172.17.0.2
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p class="first">Make sure that BGP(EVPN) connection has been established.</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ curl -X GET http://localhost:8080/vtep/neighbors |
+ python -m json.tool
+
+...
+{
+    &quot;172.17.0.2&quot;: {
+        &quot;EvpnNeighbor&quot;: {
+            &quot;address&quot;: &quot;172.17.0.2&quot;,
+            &quot;remote_as&quot;: 65000,
+            &quot;state&quot;: &quot;up&quot;  # &quot;up&quot; shows the connection established
+        }
+    }
+}
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p class="first">Make sure that BGP(EVPN) routes have been advertised.</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span>(Host A)$ curl -X GET http://localhost:8080/vtep/networks |
+ python -m json.tool
+
+ ...
+{
+    &quot;10&quot;: {
+        &quot;EvpnNetwork&quot;: {
+            &quot;clients&quot;: {
+                &quot;aa:bb:cc:00:00:11&quot;: {
+                    &quot;EvpnClient&quot;: {
+                        &quot;ip&quot;: &quot;10.0.0.11&quot;,
+                        &quot;mac&quot;: &quot;aa:bb:cc:00:00:11&quot;,
+                        &quot;next_hop&quot;: &quot;172.17.0.1&quot;,
+                        &quot;port&quot;: 1
+                    }
+                },
+                &quot;aa:bb:cc:00:00:21&quot;: {  # route for &quot;s2h1&quot; on Host B
+                    &quot;EvpnClient&quot;: {
+                        &quot;ip&quot;: &quot;10.0.0.21&quot;,
+                        &quot;mac&quot;: &quot;aa:bb:cc:00:00:21&quot;,
+                        &quot;next_hop&quot;: &quot;172.17.0.2&quot;,
+                        &quot;port&quot;: 3
+                    }
+                }
+            },
+            &quot;ethernet_tag_id&quot;: 0,
+            &quot;route_dist&quot;: &quot;65000:10&quot;,
+            &quot;vni&quot;: 10
+        }
+    }
+}
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+<p>4. Make sure that the IPv6 is enabled on your environment. Some Ryu BGP
+features require the IPv6 connectivity to bind sockets. Mininet seems to
+disable IPv6 on its installation.</p>
+<blockquote>
+<div><p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ sysctl net.ipv6.conf.all.disable_ipv6
+net.ipv6.conf.all.disable_ipv6 = 0  # should NOT be enabled
+
+$ grep GRUB_CMDLINE_LINUX_DEFAULT /etc/default/grub
+# please remove &quot;ipv6.disable=1&quot; and reboot
+GRUB_CMDLINE_LINUX_DEFAULT=&quot;ipv6.disable=1 quiet splash&quot;
+</pre></div>
+</div>
+</div></blockquote>
+<p>5. Make sure that your switch using the OpenFlow version 1.3. This application
+supports only the OpenFlow version 1.3.</p>
+<blockquote>
+<div><p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ovs-vsctl get Bridge s1 protocols
+[&quot;OpenFlow13&quot;]
+</pre></div>
+</div>
+</div></blockquote>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p>At the time of this writing, we use the the following version of Ryu,
+Open vSwitch and Mininet.</p>
+<div class="last highlight-default notranslate"><div class="highlight"><pre><span></span>$ ryu --version
+ryu 4.19
+
+$ ovs-vsctl --version
+ovs-vsctl (Open vSwitch) 2.5.2  # APT packaged version of Ubuntu 16.04
+Compiled Oct 17 2017 16:38:57
+DB Schema 7.12.1
+
+$ mn --version
+2.2.1  # APT packaged version of Ubuntu 16.04
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="section" id="rest-api">
+<h2>REST API<a class="headerlink" href="#rest-api" title="Permalink to this headline">¶</a></h2>
+<dl class="class">
+<dt id="ryu.app.rest_vtep.RestVtepController">
+<em class="property">class </em><code class="descclassname">ryu.app.rest_vtep.</code><code class="descname">RestVtepController</code><span class="sig-paren">(</span><em>req</em>, <em>link</em>, <em>data</em>, <em>**config</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController" title="Permalink to this definition">¶</a></dt>
+<dd><dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.add_speaker">
+<code class="descname">add_speaker</code><span class="sig-paren">(</span><em>req</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.add_speaker" title="Permalink to this definition">¶</a></dt>
+<dd><p>Creates a new BGPSpeaker instance.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>POST</td>
+<td>/vtep/speakers</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="19%" />
+<col width="81%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>dpid</td>
+<td>ID of Datapath binding to speaker. (e.g. 1)</td>
+</tr>
+<tr class="row-odd"><td>as_number</td>
+<td>AS number. (e.g. 65000)</td>
+</tr>
+<tr class="row-even"><td>router_id</td>
+<td>Router ID. (e.g. &quot;172.17.0.1&quot;)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X POST -d &#39;{
+ &quot;dpid&quot;: 1,
+ &quot;as_number&quot;: 65000,
+ &quot;router_id&quot;: &quot;172.17.0.1&quot;
+ }&#39; http://localhost:8080/vtep/speakers | python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnSpeaker&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;as_number&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;dpid&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">&quot;neighbors&quot;</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">&quot;router_id&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.get_speakers">
+<code class="descname">get_speakers</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.get_speakers" title="Permalink to this definition">¶</a></dt>
+<dd><p>Gets the info of BGPSpeaker instance.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>GET</td>
+<td>/vtep/speakers</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X GET http://localhost:8080/vtep/speakers |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnSpeaker&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;as_number&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;dpid&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">&quot;neighbors&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;EvpnNeighbor&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;remote_as&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+                        <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;up&quot;</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">},</span>
+            <span class="s2">&quot;router_id&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.del_speaker">
+<code class="descname">del_speaker</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.del_speaker" title="Permalink to this definition">¶</a></dt>
+<dd><p>Shutdowns BGPSpeaker instance.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>DELETE</td>
+<td>/vtep/speakers</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X DELETE http://localhost:8080/vtep/speakers |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnSpeaker&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;as_number&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;dpid&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="s2">&quot;neighbors&quot;</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">&quot;router_id&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.add_neighbor">
+<code class="descname">add_neighbor</code><span class="sig-paren">(</span><em>req</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.add_neighbor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Registers a new neighbor to the speaker.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="23%" />
+<col width="77%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>POST</td>
+<td>/vtep/neighbors</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="83%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>address</td>
+<td>IP address of neighbor. (e.g. &quot;172.17.0.2&quot;)</td>
+</tr>
+<tr class="row-odd"><td>remote_as</td>
+<td>AS number of neighbor. (e.g. 65000)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X POST -d &#39;{
+ &quot;address&quot;: &quot;172.17.0.2&quot;,
+ &quot;remote_as&quot;: 65000
+ }&#39; http://localhost:8080/vtep/neighbors |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNeighbor&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;remote_as&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;down&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.get_neighbors">
+<code class="descname">get_neighbors</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.get_neighbors" title="Permalink to this definition">¶</a></dt>
+<dd><p>Gets a list of all neighbors.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="23%" />
+<col width="77%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>GET</td>
+<td>/vtep/neighbors</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X GET http://localhost:8080/vtep/neighbors |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNeighbor&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;remote_as&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;up&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.get_neighbor">
+<code class="descname">get_neighbor</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.get_neighbor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Gets the neighbor for the specified address.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="83%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>GET</td>
+<td>/vtep/neighbors/{address}</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="83%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>address</td>
+<td>IP address of neighbor. (e.g. &quot;172.17.0.2&quot;)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X GET http://localhost:8080/vtep/neighbors/172.17.0.2 |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNeighbor&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;remote_as&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;up&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.del_neighbor">
+<code class="descname">del_neighbor</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.del_neighbor" title="Permalink to this definition">¶</a></dt>
+<dd><p>Unregister the specified neighbor from the speaker.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="83%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>DELETE</td>
+<td>/vtep/speaker/neighbors/{address}</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="83%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>address</td>
+<td>IP address of neighbor. (e.g. &quot;172.17.0.2&quot;)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X DELETE http://localhost:8080/vtep/speaker/neighbors/172.17.0.2 |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNeighbor&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.2&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;remote_as&quot;</span><span class="p">:</span> <span class="mi">65000</span><span class="p">,</span>
+            <span class="s2">&quot;state&quot;</span><span class="p">:</span> <span class="s2">&quot;up&quot;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.add_network">
+<code class="descname">add_network</code><span class="sig-paren">(</span><em>req</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.add_network" title="Permalink to this definition">¶</a></dt>
+<dd><p>Defines a new network.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="32%" />
+<col width="68%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>POST</td>
+<td>/vtep/networks</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="29%" />
+<col width="71%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>vni</td>
+<td>Virtual Network Identifier. (e.g. 10)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X POST -d &#39;{
+ &quot;vni&quot;: 10
+ }&#39; http://localhost:8080/vtep/networks | python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;10&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNetwork&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;clients&quot;</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">&quot;ethernet_tag_id&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">&quot;route_dist&quot;</span><span class="p">:</span> <span class="s2">&quot;65000:10&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vni&quot;</span><span class="p">:</span> <span class="mi">10</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.get_networks">
+<code class="descname">get_networks</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.get_networks" title="Permalink to this definition">¶</a></dt>
+<dd><p>Gets a list of all networks.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="32%" />
+<col width="68%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>GET</td>
+<td>/vtep/networks</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X GET http://localhost:8080/vtep/networks |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;10&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNetwork&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;clients&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">&quot;aa:bb:cc:dd:ee:ff&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;EvpnClient&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">&quot;ip&quot;</span><span class="p">:</span> <span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;mac&quot;</span><span class="p">:</span> <span class="s2">&quot;aa:bb:cc:dd:ee:ff&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;next_hop&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;port&quot;</span><span class="p">:</span> <span class="mi">1</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">},</span>
+            <span class="s2">&quot;ethernet_tag_id&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">&quot;route_dist&quot;</span><span class="p">:</span> <span class="s2">&quot;65000:10&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vni&quot;</span><span class="p">:</span> <span class="mi">10</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.get_network">
+<code class="descname">get_network</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.get_network" title="Permalink to this definition">¶</a></dt>
+<dd><p>Gets the network for the specified VNI.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="25%" />
+<col width="75%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>GET</td>
+<td>/vtep/networks/{vni}</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="29%" />
+<col width="71%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>vni</td>
+<td>Virtual Network Identifier. (e.g. 10)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X GET http://localhost:8080/vtep/networks/10 |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;10&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNetwork&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;clients&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">&quot;aa:bb:cc:dd:ee:ff&quot;</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s2">&quot;EvpnClient&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">&quot;ip&quot;</span><span class="p">:</span> <span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;mac&quot;</span><span class="p">:</span> <span class="s2">&quot;aa:bb:cc:dd:ee:ff&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;next_hop&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;port&quot;</span><span class="p">:</span> <span class="mi">1</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">},</span>
+            <span class="s2">&quot;ethernet_tag_id&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">&quot;route_dist&quot;</span><span class="p">:</span> <span class="s2">&quot;65000:10&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vni&quot;</span><span class="p">:</span> <span class="mi">10</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.del_network">
+<code class="descname">del_network</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.del_network" title="Permalink to this definition">¶</a></dt>
+<dd><p>Deletes the network for the specified VNI.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="25%" />
+<col width="75%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>DELETE</td>
+<td>/vtep/networks/{vni}</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="29%" />
+<col width="71%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>vni</td>
+<td>Virtual Network Identifier. (e.g. 10)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X DELETE http://localhost:8080/vtep/networks/10 |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;10&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnNetwork&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;ethernet_tag_id&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+            <span class="s2">&quot;clients&quot;</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">&quot;EvpnClient&quot;</span><span class="p">:</span> <span class="p">{</span>
+                        <span class="s2">&quot;ip&quot;</span><span class="p">:</span> <span class="s2">&quot;10.0.0.11&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;mac&quot;</span><span class="p">:</span> <span class="s2">&quot;e2:b1:0c:ba:42:ed&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;port&quot;</span><span class="p">:</span> <span class="mi">1</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">],</span>
+            <span class="s2">&quot;route_dist&quot;</span><span class="p">:</span> <span class="s2">&quot;65000:100&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vni&quot;</span><span class="p">:</span> <span class="mi">10</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.add_client">
+<code class="descname">add_client</code><span class="sig-paren">(</span><em>req</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.add_client" title="Permalink to this definition">¶</a></dt>
+<dd><p>Registers a new client to the specified network.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="19%" />
+<col width="81%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>POST</td>
+<td>/vtep/networks/{vni}/clients</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="19%" />
+<col width="81%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>vni</td>
+<td>Virtual Network Identifier. (e.g. 10)</td>
+</tr>
+<tr class="row-odd"><td>port</td>
+<td>Port number to connect client.
+For convenience, port name can be specified
+and automatically translated to port number.
+(e.g. &quot;s1-eth1&quot; or 1)</td>
+</tr>
+<tr class="row-even"><td>mac</td>
+<td>Client MAC address to register.
+(e.g. &quot;aa:bb:cc:dd:ee:ff&quot;)</td>
+</tr>
+<tr class="row-odd"><td>ip</td>
+<td>Client IP address. (e.g. &quot;10.0.0.1&quot;)</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X POST -d &#39;{
+ &quot;port&quot;: &quot;s1-eth1&quot;,
+ &quot;mac&quot;: &quot;aa:bb:cc:dd:ee:ff&quot;,
+ &quot;ip&quot;: &quot;10.0.0.1&quot;
+ }&#39; http://localhost:8080/vtep/networks/10/clients |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;10&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnClient&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;ip&quot;</span><span class="p">:</span> <span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;mac&quot;</span><span class="p">:</span> <span class="s2">&quot;aa:bb:cc:dd:ee:ff&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;next_hop&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;port&quot;</span><span class="p">:</span> <span class="mi">1</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="method">
+<dt id="ryu.app.rest_vtep.RestVtepController.del_client">
+<code class="descname">del_client</code><span class="sig-paren">(</span><em>_</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.app.rest_vtep.RestVtepController.del_client" title="Permalink to this definition">¶</a></dt>
+<dd><p>Registers a new client to the specified network.</p>
+<p>Usage:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="17%" />
+<col width="83%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Method</th>
+<th class="head">URI</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>DELETE</td>
+<td>/vtep/networks/{vni}/clients/{mac}</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Request parameters:</p>
+<blockquote>
+<div><table border="1" class="docutils">
+<colgroup>
+<col width="19%" />
+<col width="81%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Attribute</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>vni</td>
+<td>Virtual Network Identifier. (e.g. 10)</td>
+</tr>
+<tr class="row-odd"><td>mac</td>
+<td>Client MAC address to register.</td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ curl -X DELETE http://localhost:8080/vtep/networks/10/clients/aa:bb:cc:dd:ee:ff |
+ python -m json.tool
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;10&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;EvpnClient&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">&quot;ip&quot;</span><span class="p">:</span> <span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;mac&quot;</span><span class="p">:</span> <span class="s2">&quot;aa:bb:cc:dd:ee:ff&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;next_hop&quot;</span><span class="p">:</span> <span class="s2">&quot;172.17.0.1&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;port&quot;</span><span class="p">:</span> <span class="mi">1</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="bgp_application.html" class="btn btn-neutral float-right" title="ryu.services.protocols.bgp.application" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="ofctl_rest.html" class="btn btn-neutral float-left" title="ryu.app.ofctl_rest" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2011-2014 Nippon Telegraph and Telephone Corporation
+      
+        <span class="commit">
+          Revision <code>d6cda4f4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+</html>

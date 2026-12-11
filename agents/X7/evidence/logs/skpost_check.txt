@@ -1,0 +1,10 @@
+# Verificación de la ausencia de scikit-posthocs (corrección m-1 de R4, v1.1)
+# Fecha: 2026-12-11T00:13:12Z · Python: 3.12.16
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'scikit_posthocs'
+EXIT scikit_posthocs=1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'skpost'
+EXIT skpost=1

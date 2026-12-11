@@ -1,0 +1,456 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; Faucet  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/responsive-tables.css?v=0c24fe83" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Configuration" href="configuration.html" />
+    <link rel="prev" title="NFV services tutorial" href="tutorials/nfv_services.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="faucet" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/installation.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Faucet
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction to Faucet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installation-using-apt">Installation using APT</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#installation-on-debian-raspbian-raspberry-pi-os-and-ubuntu">Installation on Debian/Raspbian/Raspberry Pi OS and Ubuntu</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-with-docker">Installation with Docker</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#installing-docker">Installing docker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-dockers">Configuring dockers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#starting-dockers">Starting dockers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-arguments">Additional arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#docker-compose">Docker compose</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#installation-with-pip">Installation with Pip</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#installing-faucet">Installing faucet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#starting-faucet-manually">Starting faucet manually</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#starting-faucet-with-systemd">Starting faucet With systemd</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="monitoring.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipe_book/index.html">Configuration Recipe Book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vendors/index.html">Vendor-specific Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="external_resources.html">External Resources</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer_guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/index.html">Source Code</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Faucet</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/installation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>We recommend installing faucet with apt for first time users and provide
+a <a class="reference internal" href="tutorials/first_time.html"><span class="doc">Installing faucet for the first time</span></a> tutorial which walks you through all the
+required steps for setting up faucet and gauge for the first time.</p>
+<p>Once installed, see <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> for documentation on how to configure
+faucet. Also, see <a class="reference internal" href="vendors/index.html"><span class="doc">Vendor-specific Documentation</span></a> for documentation on how to configure
+your switch.</p>
+<p>More advanced methods of installing faucet are also available here:</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p><a class="reference internal" href="#faucet-apt-install"><span class="std std-ref">Installation using APT</span></a></p></li>
+<li><p><a class="reference internal" href="#faucet-docker-install"><span class="std std-ref">Installation with Docker</span></a></p></li>
+<li><p><a class="reference internal" href="#faucet-pip-install"><span class="std std-ref">Installation with Pip</span></a></p></li>
+</ol>
+</div></blockquote>
+<section id="installation-using-apt">
+<span id="faucet-apt-install"></span><h2>Installation using APT<a class="headerlink" href="#installation-using-apt" title="Link to this heading"></a></h2>
+<p>We maintain a apt repo for installing faucet and its dependencies on
+Debian-based Linux distributions.</p>
+<p>Here is a list of packages we supply:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>python3-faucet</p></td>
+<td><p>Install standalone faucet/gauge python3 library</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet</p></td>
+<td><p>Install python3 library, systemd service and default config files</p></td>
+</tr>
+<tr class="row-even"><td><p>gauge</p></td>
+<td><p>Install python3 library, systemd service and default config files</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet-all-in-one</p></td>
+<td><p>Install faucet, gauge, prometheus and grafana. Easy to use and good for testing faucet for the first time.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="installation-on-debian-raspbian-raspberry-pi-os-and-ubuntu">
+<h3>Installation on Debian/Raspbian/Raspberry Pi OS and Ubuntu<a class="headerlink" href="#installation-on-debian-raspbian-raspberry-pi-os-and-ubuntu" title="Link to this heading"></a></h3>
+<p>The apt repo supports the following distro versions:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Debian 10+</p></li>
+<li><p>Raspbian 10+</p></li>
+<li><p>Raspberry Pi OS 11+</p></li>
+<li><p>Ubuntu 18.04+</p></li>
+</ul>
+</div></blockquote>
+<p>The following architectures are supported for each distro:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>amd64</p></li>
+<li><p>armhf</p></li>
+<li><p>arm64</p></li>
+</ul>
+</div></blockquote>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install curl gnupg apt-transport-https lsb-release</span>
+<span class="go">sudo mkdir -p /etc/apt/keyrings/</span>
+<span class="go">curl -1sLf https://packagecloud.io/faucetsdn/faucet/gpgkey | sudo gpg --dearmor -o /etc/apt/keyrings/faucet.gpg</span>
+<span class="go">echo "deb [signed-by=/etc/apt/keyrings/faucet.gpg] https://packagecloud.io/faucetsdn/faucet/$(lsb_release -si | awk '{print tolower($0)}')/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/faucet.list</span>
+<span class="go">sudo apt-get update</span>
+</pre></div>
+</div>
+<p>Then to install all components for a fully functioning system on a single machine:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install faucet-all-in-one</span>
+</pre></div>
+</div>
+<p>or you can install the individual components:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install faucet</span>
+<span class="go">sudo apt-get install gauge</span>
+</pre></div>
+</div>
+<a href="https://packagecloud.io/"><img height="46" width="158" alt="Private NPM registry and Maven, RPM, DEB, PyPi and RubyGem Repository · packagecloud" src="https://packagecloud.io/images/packagecloud-badge.png" /></a></section>
+</section>
+<section id="installation-with-docker">
+<span id="faucet-docker-install"></span><h2>Installation with Docker<a class="headerlink" href="#installation-with-docker" title="Link to this heading"></a></h2>
+<p>We provide official automated builds on <a class="reference external" href="https://hub.docker.com/r/faucet/">Docker Hub</a> so that you can easily
+run Faucet and it’s components in a self-contained environment without installing on the main host system.</p>
+<p>The docker images support the following architectures:</p>
+<ul class="simple">
+<li><p>amd64</p></li>
+<li><p>386</p></li>
+<li><p>arm/v6</p></li>
+<li><p>arm/v7</p></li>
+<li><p>arm64/v8</p></li>
+<li><p>ppc64le</p></li>
+<li><p>s390x</p></li>
+</ul>
+<section id="installing-docker">
+<span id="docker-install"></span><h3>Installing docker<a class="headerlink" href="#installing-docker" title="Link to this heading"></a></h3>
+<p>We recommend installing Docker Community Edition (CE) according to the official
+<a class="reference external" href="https://docs.docker.com/engine/installation">docker engine installation guide</a>.</p>
+</section>
+<section id="configuring-dockers">
+<h3>Configuring dockers<a class="headerlink" href="#configuring-dockers" title="Link to this heading"></a></h3>
+<p>First, we need to create some configuration files on our host to mount inside
+the docker containers to configure faucet and gauge:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo mkdir -p /etc/faucet</span>
+<span class="go">sudo vi /etc/faucet/faucet.yaml</span>
+<span class="go">sudo vi /etc/faucet/gauge.yaml</span>
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="configuration.html"><span class="doc">Configuration</span></a> section for configuration options.</p>
+</section>
+<section id="starting-dockers">
+<h3>Starting dockers<a class="headerlink" href="#starting-dockers" title="Link to this heading"></a></h3>
+<p>We use Docker tags to differentiate between versions of Faucet. The latest
+tag will always point to the latest stable release of Faucet. All tagged
+versions of Faucet in git are also available to use, for example using the
+<code class="docutils literal notranslate"><span class="pre">faucet/faucet:1.8.0</span></code> Docker will run the released version 1.8.0 of Faucet.</p>
+<p>By default the Faucet and Gauge images are run as the <cite>faucet</cite> user under
+UID 0, GID 0. If you need to change that it can be overridden at runtime with
+the Docker flags: <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">LOCAL_USER_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">LOCAL_GROUP_ID</span></code>.</p>
+<p>To pull and run the latest version of Faucet:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">mkdir -p /var/log/faucet/</span>
+<span class="go">docker pull faucet/faucet:latest</span>
+<span class="go">docker run -d \</span>
+<span class="go">    --name faucet \</span>
+<span class="go">    --restart=always \</span>
+<span class="go">    -v /etc/faucet/:/etc/faucet/ \</span>
+<span class="go">    -v /var/log/faucet/:/var/log/faucet/ \</span>
+<span class="go">    -p 6653:6653 \</span>
+<span class="go">    -p 9302:9302 \</span>
+<span class="go">    faucet/faucet</span>
+</pre></div>
+</div>
+<p>Port 6653 is used for OpenFlow, port 9302 is used for Prometheus - port 9302
+may be omitted if you do not need Prometheus.</p>
+<p>To pull and run the latest version of Gauge:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">mkdir -p /var/log/faucet/gauge/</span>
+<span class="go">docker pull faucet/gauge:latest</span>
+<span class="go">docker run -d \</span>
+<span class="go">    --name gauge \</span>
+<span class="go">    --restart=always \</span>
+<span class="go">    -v /etc/faucet/:/etc/faucet/ \</span>
+<span class="go">    -v /var/log/faucet/:/var/log/faucet/ \</span>
+<span class="go">    -p 6654:6653 \</span>
+<span class="go">    -p 9303:9303 \</span>
+<span class="go">    faucet/gauge</span>
+</pre></div>
+</div>
+<p>Port 6654 is used for OpenFlow, port 9303 is used for Prometheus - port 9303
+may be omitted if you do not need Prometheus.</p>
+</section>
+<section id="additional-arguments">
+<h3>Additional arguments<a class="headerlink" href="#additional-arguments" title="Link to this heading"></a></h3>
+<p>You may wish to run faucet under docker with additional arguments, for example:
+setting certificates for an encrypted control channel. This can be done by
+overriding the docker entrypoint like so:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker run -d \</span>
+<span class="go">    --name faucet \</span>
+<span class="go">    --restart=always \</span>
+<span class="go">    -v /etc/faucet/:/etc/faucet/ \</span>
+<span class="go">    -v /etc/ryu/ssl/:/etc/ryu/ssl/ \</span>
+<span class="go">    -v /var/log/faucet/:/var/log/faucet/ \</span>
+<span class="go">    -p 6653:6653 \</span>
+<span class="go">    -p 9302:9302 \</span>
+<span class="go">    faucet/faucet \</span>
+<span class="go">    faucet \</span>
+<span class="go">    --ctl-privkey /etc/ryu/ssl/ctrlr.key \</span>
+<span class="go">    --ctl-cert /etc/ryu/ssl/ctrlr.cert  \</span>
+<span class="go">    --ca-certs /etc/ryu/ssl/sw.cert</span>
+</pre></div>
+</div>
+<p>You can get a list of all additional arguments faucet supports by running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker run -it faucet/faucet faucet --help</span>
+</pre></div>
+</div>
+</section>
+<section id="docker-compose">
+<h3>Docker compose<a class="headerlink" href="#docker-compose" title="Link to this heading"></a></h3>
+<p>This is an example docker-compose file that can be used to set up gauge to talk
+to Prometheus and a Grafana instance for dashboards and visualisations.</p>
+<p>It can be run with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">docker-compose pull</span>
+<span class="go">docker-compose up</span>
+</pre></div>
+</div>
+<p>The time-series databases with the default settings will write to
+<code class="docutils literal notranslate"><span class="pre">/opt/prometheus/</span></code> you can edit these locations
+by modifying the <code class="docutils literal notranslate"><span class="pre">docker-compose.yaml</span></code> file.</p>
+<p>On OSX, some of the default shared paths are not accessible, so to overwrite
+the location that volumes are written to on your host, export an environment
+varible name <code class="docutils literal notranslate"><span class="pre">FAUCET_PREFIX</span></code> and it will get prepended to the host paths.
+For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">FAUCET_PREFIX</span><span class="o">=</span>/opt/faucet
+</pre></div>
+</div>
+<p>When all the docker containers are running we will need to configure Grafana to
+talk to Prometheus. First login to the Grafana web interface on
+port 3000 (e.g <a class="reference external" href="http://localhost:3000">http://localhost:3000</a>) using the default credentials of
+<code class="docutils literal notranslate"><span class="pre">admin:admin</span></code>.</p>
+<p>Then add two data sources. Use the following settings for prometheus:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Name</span><span class="p">:</span> <span class="n">Prometheus</span>
+<span class="n">Type</span><span class="p">:</span> <span class="n">Prometheus</span>
+<span class="n">Url</span><span class="p">:</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">prometheus</span><span class="p">:</span><span class="mi">9090</span>
+</pre></div>
+</div>
+<p>Check the connection using test connection.</p>
+<p>From here you can add a new dashboard and a graphs for pulling data from the
+data sources. Hover over the <code class="docutils literal notranslate"><span class="pre">+</span></code> button on the left sidebar in the web
+interface and click <code class="docutils literal notranslate"><span class="pre">Import</span></code>.</p>
+<p>We will import the following dashboards, just download the following
+links and upload them through the grafana dashboard import screen:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="_static/grafana-dashboards/faucet_instrumentation.json">Instrumentation</a></p></li>
+<li><p><a class="reference external" href="_static/grafana-dashboards/faucet_inventory.json">Inventory</a></p></li>
+<li><p><a class="reference external" href="_static/grafana-dashboards/faucet_port_statistics.json">Port Statistics</a></p></li>
+</ul>
+</section>
+</section>
+<section id="installation-with-pip">
+<span id="faucet-pip-install"></span><h2>Installation with Pip<a class="headerlink" href="#installation-with-pip" title="Link to this heading"></a></h2>
+<p>You can install the latest pip package, or you can install directly from git via pip.</p>
+<section id="installing-faucet">
+<h3>Installing faucet<a class="headerlink" href="#installing-faucet" title="Link to this heading"></a></h3>
+<p>First, ensure python3 is installed:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">apt-get install python3 python3-pip</span>
+</pre></div>
+</div>
+<p>Then install the latest stable release of faucet from pypi, via pip:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pip3 install faucet</span>
+</pre></div>
+</div>
+<p>Or, install the latest development code from git, via pip:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">apt-get install git</span>
+<span class="go">pip3 install git+https://github.com/faucetsdn/faucet.git</span>
+</pre></div>
+</div>
+</section>
+<section id="starting-faucet-manually">
+<h3>Starting faucet manually<a class="headerlink" href="#starting-faucet-manually" title="Link to this heading"></a></h3>
+<p>Faucet includes a start up script for starting Faucet and Gauge easily from the
+command line.</p>
+<p>To run Faucet manually:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">faucet --verbose</span>
+</pre></div>
+</div>
+<p>To run Gauge manually:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">gauge --verbose</span>
+</pre></div>
+</div>
+<p>There are a number of options that you can supply the start up script for
+changing various options such as OpenFlow port and setting up an encrypted
+control channel. You can find a list of the additional arguments by running:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">faucet --help</span>
+</pre></div>
+</div>
+</section>
+<section id="starting-faucet-with-systemd">
+<h3>Starting faucet With systemd<a class="headerlink" href="#starting-faucet-with-systemd" title="Link to this heading"></a></h3>
+<p>Systemd can be used to start Faucet and Gauge at boot automatically:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$</span>EDITOR<span class="w"> </span>/etc/systemd/system/faucet.service
+<span class="gp">$</span>EDITOR<span class="w"> </span>/etc/systemd/system/gauge.service
+<span class="go">systemctl daemon-reload</span>
+<span class="go">systemctl enable faucet.service</span>
+<span class="go">systemctl enable gauge.service</span>
+<span class="go">systemctl restart faucet</span>
+<span class="go">systemctl restart gauge</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">/etc/systemd/system/faucet.service</span></code> should contain:</p>
+<div class="literal-block-wrapper docutils container" id="faucet-service">
+<div class="code-block-caption"><span class="caption-text">faucet.service</span><a class="headerlink" href="#faucet-service" title="Link to this code"></a></div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>Unit<span class="o">]</span>
+<span class="nv">Description</span><span class="o">=</span><span class="s2">"Faucet OpenFlow switch controller"</span>
+<span class="nv">After</span><span class="o">=</span>network-online.target
+<span class="nv">Wants</span><span class="o">=</span>network-online.target
+
+<span class="o">[</span>Service<span class="o">]</span>
+<span class="nv">EnvironmentFile</span><span class="o">=</span>/etc/default/faucet
+<span class="nv">User</span><span class="o">=</span>faucet
+<span class="nv">Group</span><span class="o">=</span>faucet
+<span class="nv">ExecStart</span><span class="o">=</span>/usr/local/bin/faucet<span class="w"> </span>--ryu-config-file<span class="o">=</span><span class="si">${</span><span class="nv">FAUCET_RYU_CONF</span><span class="si">}</span><span class="w"> </span>--ryu-ofp-tcp-listen-port<span class="o">=</span><span class="si">${</span><span class="nv">FAUCET_LISTEN_PORT</span><span class="si">}</span>
+<span class="nv">ExecReload</span><span class="o">=</span>/bin/kill<span class="w"> </span>-HUP<span class="w"> </span><span class="nv">$MAINPID</span>
+<span class="nv">Restart</span><span class="o">=</span>always
+
+<span class="o">[</span>Install<span class="o">]</span>
+<span class="nv">WantedBy</span><span class="o">=</span>multi-user.target
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">/etc/systemd/system/gauge.service</span></code> should contain:</p>
+<div class="literal-block-wrapper docutils container" id="gauge-service">
+<div class="code-block-caption"><span class="caption-text">gauge.service</span><a class="headerlink" href="#gauge-service" title="Link to this code"></a></div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>Unit<span class="o">]</span>
+<span class="nv">Description</span><span class="o">=</span><span class="s2">"Gauge OpenFlow statistics controller"</span>
+<span class="nv">After</span><span class="o">=</span>network-online.target
+<span class="nv">Wants</span><span class="o">=</span>network-online.target
+
+<span class="o">[</span>Service<span class="o">]</span>
+<span class="nv">EnvironmentFile</span><span class="o">=</span>/etc/default/gauge
+<span class="nv">User</span><span class="o">=</span>faucet
+<span class="nv">Group</span><span class="o">=</span>faucet
+<span class="nv">ExecStart</span><span class="o">=</span>/usr/local/bin/gauge<span class="w"> </span>--ryu-config-file<span class="o">=</span><span class="si">${</span><span class="nv">GAUGE_RYU_CONF</span><span class="si">}</span><span class="w"> </span>--ryu-ofp-tcp-listen-port<span class="o">=</span><span class="si">${</span><span class="nv">GAUGE_LISTEN_PORT</span><span class="si">}</span>
+<span class="nv">Restart</span><span class="o">=</span>always
+
+<span class="o">[</span>Install<span class="o">]</span>
+<span class="nv">WantedBy</span><span class="o">=</span>multi-user.target
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorials/nfv_services.html" class="btn btn-neutral float-left" title="NFV services tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configuration.html" class="btn btn-neutral float-right" title="Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, Faucet Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

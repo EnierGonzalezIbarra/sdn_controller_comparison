@@ -1,0 +1,209 @@
+{
+  "studies": [
+    {
+      "year": 2007,
+      "study_id": "S04 georges2007",
+      "coverage": {}
+    },
+    {
+      "year": 2010,
+      "study_id": "S02 lantz2010",
+      "coverage": {}
+    },
+    {
+      "year": 2013,
+      "study_id": "S18 rfc7047",
+      "coverage": {}
+    },
+    {
+      "year": 2014,
+      "study_id": "S03 berde2014",
+      "coverage": {
+        "ONOS": "medida"
+      }
+    },
+    {
+      "year": 2014,
+      "study_id": "S10 khattak2014",
+      "coverage": {
+        "ODL": "medida"
+      }
+    },
+    {
+      "year": 2015,
+      "study_id": "S01 kreutz2015",
+      "coverage": {}
+    },
+    {
+      "year": 2015,
+      "study_id": "S05 hoefler2015",
+      "coverage": {}
+    },
+    {
+      "year": 2015,
+      "study_id": "S17 pfaff2015",
+      "coverage": {}
+    },
+    {
+      "year": 2016,
+      "study_id": "S11 bailey2016",
+      "coverage": {
+        "Faucet": "medida"
+      }
+    },
+    {
+      "year": 2016,
+      "study_id": "S12 bailey2016b",
+      "coverage": {
+        "Faucet": "medida"
+      }
+    },
+    {
+      "year": 2016,
+      "study_id": "S13 arbettu2016",
+      "coverage": {
+        "Ryu": "medida",
+        "ONOS": "medida",
+        "ODL": "medida"
+      }
+    },
+    {
+      "year": 2018,
+      "study_id": "S06 rfc8456",
+      "coverage": {}
+    },
+    {
+      "year": 2018,
+      "study_id": "S14 vilchez2018",
+      "coverage": {
+        "ONOS": "medida",
+        "ODL": "medida"
+      }
+    },
+    {
+      "year": 2020,
+      "study_id": "S15 manso2020",
+      "coverage": {
+        "TFS": "cualitativa"
+      }
+    },
+    {
+      "year": 2021,
+      "study_id": "S07 zhu2021",
+      "coverage": {
+        "Ryu": "medida",
+        "ONOS": "medida",
+        "ODL": "medida",
+        "Faucet": "cualitativa"
+      }
+    },
+    {
+      "year": 2021,
+      "study_id": "S19 gordon2021",
+      "coverage": {
+        "Faucet": "medida"
+      }
+    },
+    {
+      "year": 2022,
+      "study_id": "S08 gupta2022",
+      "coverage": {
+        "Ryu": "cualitativa",
+        "ODL": "medida",
+        "ONOS": "cualitativa"
+      }
+    },
+    {
+      "year": 2022,
+      "study_id": "S20 singh2022",
+      "coverage": {
+        "ODL": "medida",
+        "ONOS": "medida"
+      }
+    },
+    {
+      "year": 2022,
+      "study_id": "S16 gifre2022",
+      "coverage": {
+        "TFS": "medida"
+      }
+    },
+    {
+      "year": 2025,
+      "study_id": "S21 montazerolghaem2025",
+      "coverage": {
+        "Ryu": "medida"
+      }
+    },
+    {
+      "year": 2025,
+      "study_id": "S22 springer2025",
+      "coverage": {
+        "Ryu": "medida",
+        "ONOS": "medida",
+        "ODL": "medida"
+      }
+    },
+    {
+      "year": 2026,
+      "study_id": "S09 chakkour2026",
+      "coverage": {
+        "Ryu": "medida",
+        "ODL": "medida",
+        "ONOS": "medida"
+      }
+    },
+    {
+      "year": 2026,
+      "study_id": "S23 jesi2026",
+      "coverage": {
+        "Ryu": "medida",
+        "ODL": "medida"
+      }
+    },
+    {
+      "year": 2026,
+      "study_id": "S24 ajmas2026",
+      "coverage": {
+        "Ryu": "medida",
+        "ODL": "medida"
+      }
+    }
+  ],
+  "counts": {
+    "Ryu": {
+      "2016": 1,
+      "2021": 1,
+      "2022": 1,
+      "2025": 2,
+      "2026": 3
+    },
+    "os-ken": {},
+    "Faucet": {
+      "2016": 2,
+      "2021": 2
+    },
+    "ONOS": {
+      "2014": 1,
+      "2016": 1,
+      "2018": 1,
+      "2021": 1,
+      "2022": 2,
+      "2025": 1,
+      "2026": 1
+    },
+    "ODL": {
+      "2014": 1,
+      "2016": 1,
+      "2018": 1,
+      "2021": 1,
+      "2022": 2,
+      "2025": 1,
+      "2026": 3
+    },
+    "TFS": {
+      "2020": 1,
+      "2022": 1
+    }
+  }
+}

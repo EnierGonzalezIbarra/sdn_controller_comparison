@@ -1,0 +1,14 @@
+    frontera_delta=0.146  dX7=+0.146000  dR4=+0.146000  dref=+0.146000  diff=0.00e+00  mag=insignificante/insignificante  match=True
+    frontera_delta=0.294  dX7=+0.294000  dR4=+0.294000  dref=+0.294000  diff=0.00e+00  mag=pequeño/pequeño  match=True
+    frontera_delta=0.474  dX7=+0.474000  dR4=+0.474000  dref=+0.474000  diff=0.00e+00  mag=grande/grande  match=True
+      todo_x_menor_que_y  dX7=-1.000000  dR4=-1.000000  dref=-1.000000  diff=0.00e+00  mag=grande/grande  match=True
+          todo_x_igual_y  dX7=+0.000000  dR4=+0.000000  dref=+0.000000  diff=0.00e+00  mag=insignificante/insignificante  match=True
+     normal_seed20261210  dX7=+0.293333  dR4=+0.293333  dref=+0.293333  diff=0.00e+00  mag=pequeño/pequeño  match=True
+     normal_seed20261211  dX7=+0.316800  dR4=+0.316800  dref=+0.316800  diff=0.00e+00  mag=pequeño/pequeño  match=True
+     normal_seed20261212  dX7=-0.045712  dR4=-0.045712  dref=-0.045712  diff=0.00e+00  mag=insignificante/insignificante  match=True
+     normal_seed20261213  dX7=+0.819600  dR4=+0.819600  dref=+0.819600  diff=0.00e+00  mag=grande/grande  match=True
+     normal_seed20261214  dX7=-0.321600  dR4=-0.321600  dref=-0.321600  diff=0.00e+00  mag=pequeño/pequeño  match=True
+        empates_redondeo  dX7=-0.177867  dR4=-0.177867  dref=-0.177867  diff=0.00e+00  mag=pequeño/pequeño  match=True
+           misma_muestra  dX7=+0.000000  dR4=+0.000000  dref=+0.000000  diff=0.00e+00  mag=insignificante/insignificante  match=True
+
+TOTAL: 12/12 casos coinciden (tol 1e-12); CSV en /home/z/my-project/download/workspace/agents/R4/data/processed/cliffs_delta_comparison.csv

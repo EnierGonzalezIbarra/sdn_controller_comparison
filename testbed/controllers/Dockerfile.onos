@@ -1,0 +1,13 @@
+# Dockerfile.onos — ONOS 2.7.0 LTS (versions.lock.yaml; última línea 2.x, Maven Central 2022).
+# Imagen oficial del proyecto; heap JVM FIJO (-Xms = -Xmx) según plan v1 (no medir redimensionado).
+FROM onosproject/onos:2.7.0@sha256:REEMPLAZAR_EN_RB01
+
+# Apps de referencia para reenvío reactivo (plan v1, tabla de aplicabilidad):
+#   openflow-base + host + lldp + fwd (org.onosproject.fwd = Reactive Forwarding).
+# docker-compose exporta ONOS_APPS; aquí se deja documentado el comando de instalación manual
+# como alternativa auditable dentro de Karaf:
+#   onos-app activation: app activate org.onosproject.openflow-base
+#                        app activate org.onosproject.fwd
+# Java: versions.lock.yaml marca la versión requerida como NO_VERIFICADO — registrar la versión
+# efectiva del runtime (java -version dentro del contenedor) en install_log (resultado de J).
+EXPOSE 6653 8181 8101

@@ -1,0 +1,5 @@
+[
+  {"from": "M0", "path": "tasks/X1.md", "sha256": "faf7bb301c25ab11581727593a032513897e32ca89398f5bd59739d1e049a052"},
+  {"from": "M0", "path": "shared/plan_v1.md", "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"},
+  {"from": "M0", "path": "shared/plan_v2.md", "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"}
+]

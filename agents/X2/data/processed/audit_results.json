@@ -1,0 +1,402 @@
+{
+ "ryu": {
+  "canonical_url": "https://github.com/faucetsdn/ryu",
+  "pushed_at": "2024-04-23T19:53:53Z",
+  "default_branch": "master",
+  "language": "Python",
+  "license_spdx": "Apache-2.0",
+  "last_commit_sha": "d6cda4f427ff",
+  "last_commit_date": "2022-06-09T23:09:40Z",
+  "last_commit_author": "Josh Bailey",
+  "n_tags_page1": 100,
+  "latest_tag": "v4.34",
+  "latest_tag_source": "git ls-remote https://github.com/faucetsdn/ryu (refs/tags/v4.34)",
+  "latest_release": null,
+  "commits_12m": 0,
+  "commits_12m_pages": 1,
+  "authors_12m": [],
+  "n_authors_12m": 0,
+  "bus_factor": null,
+  "bus_factor_detail": [],
+  "pypi_latest": "4.34",
+  "pypi_upload_utc": "2020-05-27T21:45:25.158036Z",
+  "pypi_requires_python": "",
+  "pypi_py_classifiers": [
+   "Programming Language :: Python :: 3",
+   "Programming Language :: Python :: 3.4",
+   "Programming Language :: Python :: 3.5",
+   "Programming Language :: Python :: 3.6",
+   "Programming Language :: Python :: 3.7"
+  ],
+  "pypi_summary": "Component-based Software-defined Networking Framework"
+ },
+ "faucet": {
+  "canonical_url": "https://github.com/faucetsdn/faucet",
+  "pushed_at": "2026-12-09T20:42:16Z",
+  "default_branch": "main",
+  "language": "Python",
+  "license_spdx": "Apache-2.0",
+  "last_commit_sha": "f01f62bb18ad",
+  "last_commit_date": "2026-12-09T20:41:35Z",
+  "last_commit_author": "Brad Cowie",
+  "n_tags_page1": 100,
+  "latest_tag": "v1_5_9",
+  "latest_release": "1.10.12",
+  "latest_release_published_at": "2026-03-05T01:17:57Z",
+  "commits_12m": 214,
+  "commits_12m_pages": 3,
+  "authors_12m": [
+   "anarkiwi",
+   "dependabot[bot]",
+   "gizmoguy",
+   "hieunt79",
+   "renovate[bot]"
+  ],
+  "n_authors_12m": 5,
+  "bus_factor": 1,
+  "bus_factor_detail": [
+   [
+    "gizmoguy",
+    130
+   ],
+   [
+    "dependabot[bot]",
+    41
+   ],
+   [
+    "renovate[bot]",
+    36
+   ],
+   [
+    "anarkiwi",
+    5
+   ],
+   [
+    "hieunt79",
+    2
+   ]
+  ]
+ },
+ "onos": {
+  "canonical_url": "https://github.com/opennetworkinglab/onos",
+  "pushed_at": "2024-06-18T00:59:30Z",
+  "default_branch": "master",
+  "language": "Java",
+  "license_spdx": "Apache-2.0",
+  "last_commit_sha": "dd5172e5a6e1",
+  "last_commit_date": "2022-08-23T00:19:05Z",
+  "last_commit_source": "respaldo: feed Atom https://github.com/opennetworkinglab/onos/commits/master.atom",
+  "n_tags_page1": 100,
+  "latest_tag": "2.7.0",
+  "latest_release": null,
+  "commits_12m": 0,
+  "commits_12m_pages": 1,
+  "authors_12m": [],
+  "n_authors_12m": 0,
+  "bus_factor": null,
+  "bus_factor_detail": [],
+  "maven_latest": "2.7.0",
+  "maven_lastUpdated": "20220729160713",
+  "maven_host": "https://repo1.maven.org"
+ },
+ "os-ken": {
+  "canonical_url": "https://github.com/openstack/os-ken",
+  "pushed_at": "2026-11-25T13:49:54Z",
+  "default_branch": "master",
+  "language": "Python",
+  "license_spdx": "Apache-2.0",
+  "last_commit_sha": "0315d97ea2cc",
+  "last_commit_date": "2026-11-25T13:48:51Z",
+  "last_commit_author": "Zuul",
+  "last_commit_source": "respaldo: data/raw/commits_os-ken_p01.json (misma API, p\u00e1gina 1)",
+  "n_tags_page1": 69,
+  "latest_tag": "5.0.0",
+  "latest_tag_source": "git ls-remote https://github.com/openstack/os-ken (refs/tags/5.0.0)",
+  "latest_release": null,
+  "commits_12m": 47,
+  "commits_12m_pages": 2,
+  "authors_12m": [
+   "Zuul",
+   "anfimovir",
+   "arnaudmorin",
+   "brianphaley",
+   "elajkat",
+   "kajinamit",
+   "openstackadmin",
+   "ralonsoh",
+   "rm-you",
+   "rubasov",
+   "stephenfin",
+   "toabctl"
+  ],
+  "n_authors_12m": 12,
+  "bus_factor": 2,
+  "bus_factor_detail": [
+   [
+    "Zuul",
+    17
+   ],
+   [
+    "brianphaley",
+    7
+   ],
+   [
+    "arnaudmorin",
+    5
+   ],
+   [
+    "openstackadmin",
+    3
+   ],
+   [
+    "kajinamit",
+    3
+   ],
+   [
+    "anfimovir",
+    3
+   ],
+   [
+    "stephenfin",
+    2
+   ],
+   [
+    "ralonsoh",
+    2
+   ],
+   [
+    "elajkat",
+    2
+   ],
+   [
+    "toabctl",
+    1
+   ]
+  ],
+  "pypi_latest": "5.0.0",
+  "pypi_upload_utc": "2026-11-18T19:01:33.322595Z",
+  "pypi_requires_python": ">=3.10",
+  "pypi_py_classifiers": [
+   "Programming Language :: Python :: 3",
+   "Programming Language :: Python :: 3.10",
+   "Programming Language :: Python :: 3.11",
+   "Programming Language :: Python :: 3.12",
+   "Programming Language :: Python :: 3.13"
+  ],
+  "pypi_summary": "A component-based software defined networking framework for OpenStack"
+ },
+ "opendaylight": {
+  "canonical_url": "https://git.opendaylight.org/gerrit",
+  "mirror_set": [
+   "opendaylight/controller",
+   "opendaylight/openflowplugin",
+   "opendaylight/netconf",
+   "opendaylight/ovsdb",
+   "opendaylight/bgpcep",
+   "opendaylight/yangtools"
+  ],
+  "repos_with_data": [
+   "opendaylight/controller",
+   "opendaylight/openflowplugin",
+   "opendaylight/netconf",
+   "opendaylight/ovsdb",
+   "opendaylight/bgpcep",
+   "opendaylight/yangtools"
+  ],
+  "per_repo_last_commit": {
+   "opendaylight/controller": {
+    "sha": "7064817c2bb9",
+    "date": "2026-12-04T12:03:33Z"
+   },
+   "opendaylight/openflowplugin": {
+    "sha": "f6e61056f160",
+    "date": "2026-12-09T02:33:32Z"
+   },
+   "opendaylight/netconf": {
+    "sha": "4ef69a208e60",
+    "date": "2026-12-08T17:10:57Z"
+   },
+   "opendaylight/ovsdb": {
+    "sha": "31fd5521a8e1",
+    "date": "2026-12-04T13:44:29Z"
+   },
+   "opendaylight/bgpcep": {
+    "sha": "ac2c25957304",
+    "date": "2026-12-08T21:04:24Z"
+   },
+   "opendaylight/yangtools": {
+    "sha": "3c8d5fb26184",
+    "date": "2026-12-10T08:26:53Z"
+   }
+  },
+  "last_commit_sha": "3c8d5fb26184",
+  "last_commit_date": "2026-12-10T08:26:53Z",
+  "last_commit_repo": "opendaylight/yangtools",
+  "latest_release": "Chromium (GA 29-jul-2026; SR1 24-oct-2026)",
+  "latest_release_source": "https://docs.opendaylight.org/en/latest/downloads.html",
+  "license_spdx": "EPL-1.0",
+  "commits_12m": 3352,
+  "authors_12m_n": 17,
+  "bus_factor": 1,
+  "bus_factor_detail": [
+   [
+    "rovarga",
+    2451
+   ],
+   [
+    "dependabot[bot]",
+    236
+   ],
+   [
+    "askb",
+    215
+   ],
+   [
+    "Sramcik",
+    118
+   ],
+   [
+    "Martin Balaz",
+    100
+   ],
+   [
+    "ihrasko",
+    84
+   ],
+   [
+    "YaroslavLa",
+    43
+   ],
+   [
+    "jenkins-releng",
+    35
+   ],
+   [
+    "btarann",
+    24
+   ],
+   [
+    "PeterSuna",
+    19
+   ]
+  ],
+  "language": "Java"
+ },
+ "tfs": {
+  "canonical_url": "https://labs.etsi.org/rep/tfs/controller",
+  "default_branch": "master",
+  "languages": {
+   "Python": 91.89,
+   "Java": 2.84,
+   "Jupyter Notebook": 1.69,
+   "Shell": 1.33,
+   "Go": 0.67
+  },
+  "tags": [
+   {
+    "name": "v8.0.0",
+    "created_at": "2026-11-11T19:33:32.000+00:00"
+   },
+   {
+    "name": "v7.0.0",
+    "created_at": "2026-05-06T08:59:57.000+00:00"
+   },
+   {
+    "name": "eucnc26-cross-sdg",
+    "created_at": "2026-04-02T19:19:50.000+00:00"
+   },
+   {
+    "name": "hyrOFC2026",
+    "created_at": "2026-03-12T11:58:21.000+01:00"
+   },
+   {
+    "name": "v6.0.0",
+    "created_at": "2025-11-14T08:42:30.000+00:00"
+   },
+   {
+    "name": "v5.0.0",
+    "created_at": "2025-05-28T10:01:01.000+00:00"
+   },
+   {
+    "name": "v4.0.0",
+    "created_at": "2024-11-05T16:58:48.000+00:00"
+   },
+   {
+    "name": "demo-dpiab-eucnc2024",
+    "created_at": "2024-05-30T18:46:51.000+00:00"
+   },
+   {
+    "name": "v3.0.0",
+    "created_at": "2024-04-24T17:42:31.000+00:00"
+   },
+   {
+    "name": "v2.1.0",
+    "created_at": "2023-07-13T18:19:35.000+00:00"
+   },
+   {
+    "name": "v2.0.0",
+    "created_at": "2023-02-01T21:29:58.000+00:00"
+   },
+   {
+    "name": "v1.0.0",
+    "created_at": "2022-02-17T09:11:36.000+00:00"
+   }
+  ],
+  "latest_tag": "v8.0.0",
+  "latest_tag_created_at": "2026-11-11T19:33:32.000+00:00",
+  "language": "Python (91.9 % del repo; microservicios sobre Kubernetes/MicroK8s)",
+  "commits_12m": 1111,
+  "authors_12m_n": 9,
+  "bus_factor": 1,
+  "bus_factor_detail": [
+   [
+    "gifrerenom",
+    714
+   ],
+   [
+    "wakbar",
+    164
+   ],
+   [
+    "armingol",
+    91
+   ],
+   [
+    "Georgios P. Katsikas",
+    47
+   ],
+   [
+    "rahhal",
+    47
+   ],
+   [
+    "sgambelluri",
+    42
+   ],
+   [
+    "Carlos Natalino",
+    4
+   ],
+   [
+    "velazquez",
+    1
+   ],
+   [
+    "BabisChat",
+    1
+   ]
+  ],
+  "license_spdx": "Apache-2.0",
+  "license_source": "https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/files/LICENSE?ref=master",
+  "last_commit_sha": "7a93061d",
+  "last_commit_date": "2026-12-09T18:36:52.000+00:00"
+ },
+ "_meta": {
+  "query_utc": "2026-12-10T23:00:36Z",
+  "window_12m_start": "2025-12-10T23:00:36Z",
+  "unverified": {
+   "https://api.github.com/repos/opennetworkinglab/onos/commits": "HTTP 403",
+   "https://api.github.com/repos/openstack/os-ken/commits": "HTTP 403"
+  }
+ }
+}

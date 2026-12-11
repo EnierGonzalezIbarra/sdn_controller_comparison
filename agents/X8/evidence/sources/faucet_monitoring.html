@@ -1,0 +1,470 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring &mdash; Faucet  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/responsive-tables.css?v=0c24fe83" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Configuration Recipe Book" href="recipe_book/index.html" />
+    <link rel="prev" title="Configuration" href="configuration.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="faucet" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/monitoring.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Faucet
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction to Faucet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Monitoring</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prometheus-metrics">Prometheus metrics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#exported-by-faucet">Exported by faucet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exported-by-gauge">Exported by gauge</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="recipe_book/index.html">Configuration Recipe Book</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vendors/index.html">Vendor-specific Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="external_resources.html">External Resources</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="developer_guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source/index.html">Source Code</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Faucet</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Monitoring</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/monitoring.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="monitoring">
+<h1>Monitoring<a class="headerlink" href="#monitoring" title="Link to this heading"></a></h1>
+<p>Faucet can be monitored in a number of ways. Both the faucet and gauge services
+export instrumentation data via a built-in Prometheus exporter which can be
+consumed by <a class="reference external" href="https://prometheus.io">Prometheus</a>. By default the Prometheus
+exporter is available on port 9302, this can be changed with
+<a class="reference internal" href="configuration.html#env-vars"><span class="std std-ref">Environment variables</span></a> (<code class="docutils literal notranslate"><span class="pre">FAUCET_PROMETHEUS_PORT</span></code> and <code class="docutils literal notranslate"><span class="pre">FAUCET_PROMETHEUS_ADDR</span></code>).</p>
+<p>Gauge also collects conventional switch statistics (port counters, port state,
+etc) and can export these to a number of different databases (including Prometheus).
+For information on configuring gauge see the <a class="reference internal" href="configuration.html#gauge-configuration"><span class="std std-ref">Gauge configuration</span></a> section.</p>
+<section id="prometheus-metrics">
+<h2>Prometheus metrics<a class="headerlink" href="#prometheus-metrics" title="Link to this heading"></a></h2>
+<p>Below is a list of the metrics exported by faucet and gauge.</p>
+<section id="exported-by-faucet">
+<h3>Exported by faucet<a class="headerlink" href="#exported-by-faucet" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Faucet prometheus metrics</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 38.1%" />
+<col style="width: 9.5%" />
+<col style="width: 52.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>faucet_pbr_version</p></td>
+<td><p>gauge</p></td>
+<td><p>Faucet PBR version</p></td>
+</tr>
+<tr class="row-odd"><td><p>ryu_config</p></td>
+<td><p>gauge</p></td>
+<td><p>ryu configuration option</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_stack_root_dpid</p></td>
+<td><p>gauge</p></td>
+<td><p>set to current stack root DPID</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet_config_reload_requests_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of config reload requests</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_config_load_error</p></td>
+<td><p>gauge</p></td>
+<td><p>1 if last attempt to re/load config failed</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet_config_hash</p></td>
+<td><p>info</p></td>
+<td><p>file hashes for last successful config</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_config_hash_func</p></td>
+<td><p>gauge</p></td>
+<td><p>algorithm used to compute config hashes</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet_config_applied</p></td>
+<td><p>gauge</p></td>
+<td><p>fraction of DPs that we have tried to apply config to</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_event_id</p></td>
+<td><p>gauge</p></td>
+<td><p>highest/most recent event ID to be sent</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet_config_reload_warm_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of warm, differences only config reloads executed</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_config_reload_cold_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of cold, complete reprovision config reloads executed</p></td>
+</tr>
+<tr class="row-odd"><td><p>of_ignored_packet_ins_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF packet_ins received but ignored from DP (due to rate limiting)</p></td>
+</tr>
+<tr class="row-even"><td><p>of_unexpected_packet_ins_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF packet_ins received that are unexpected from DP (e.g. for unknown VLAN)</p></td>
+</tr>
+<tr class="row-odd"><td><p>of_packet_ins_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF packet_ins received from DP</p></td>
+</tr>
+<tr class="row-even"><td><p>of_non_vlan_packet_ins_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF packet_ins received from DP, not associated with a FAUCET VLAN</p></td>
+</tr>
+<tr class="row-odd"><td><p>of_vlan_packet_ins_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF packet_ins received from DP, associated with a FAUCET VLAN</p></td>
+</tr>
+<tr class="row-even"><td><p>of_flowmsgs_sent_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF flow messages (and packet outs) sent to DP</p></td>
+</tr>
+<tr class="row-odd"><td><p>of_errors_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF errors received from DP</p></td>
+</tr>
+<tr class="row-even"><td><p>of_dp_connections_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF connections from a DP</p></td>
+</tr>
+<tr class="row-odd"><td><p>of_dp_disconnections_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of OF connections from a DP</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_hosts_learned</p></td>
+<td><p>gauge</p></td>
+<td><p>number of hosts learned on a VLAN</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_vlan_hosts_learned</p></td>
+<td><p>gauge</p></td>
+<td><p>number of hosts learned on a port and VLAN</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_neighbors</p></td>
+<td><p>gauge</p></td>
+<td><p>number of L3 neighbors on a VLAN (whether resolved to L2 addresses, or not)</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlan_learn_bans</p></td>
+<td><p>gauge</p></td>
+<td><p>number of times learning was banned on a VLAN</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_config_table_names</p></td>
+<td><p>gauge</p></td>
+<td><p>number to names map of FAUCET pipeline tables</p></td>
+</tr>
+<tr class="row-odd"><td><p>faucet_packet_in_secs</p></td>
+<td><p>histogram</p></td>
+<td><p>FAUCET packet in processing time</p></td>
+</tr>
+<tr class="row-even"><td><p>faucet_valve_service_secs</p></td>
+<td><p>histogram</p></td>
+<td><p>FAUCET valve service processing time</p></td>
+</tr>
+<tr class="row-odd"><td><p>bgp_neighbor_uptime</p></td>
+<td><p>gauge</p></td>
+<td><p>BGP neighbor uptime in seconds</p></td>
+</tr>
+<tr class="row-even"><td><p>bgp_neighbor_routes</p></td>
+<td><p>gauge</p></td>
+<td><p>BGP neighbor route count</p></td>
+</tr>
+<tr class="row-odd"><td><p>learned_macs</p></td>
+<td><p>gauge</p></td>
+<td><p>MAC address stored as 64bit number to DP ID, port, VLAN, and n (discrete index)</p></td>
+</tr>
+<tr class="row-even"><td><p>port_status</p></td>
+<td><p>gauge</p></td>
+<td><p>status of switch ports</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_stack_state</p></td>
+<td><p>gauge</p></td>
+<td><p>state of stacking on a port</p></td>
+</tr>
+<tr class="row-even"><td><p>port_learn_bans</p></td>
+<td><p>gauge</p></td>
+<td><p>number of times learning was banned on a port</p></td>
+</tr>
+<tr class="row-odd"><td><p>learned_l2_port</p></td>
+<td><p>gauge</p></td>
+<td><p>learned port of l2 entries</p></td>
+</tr>
+<tr class="row-even"><td><p>port_lacp_role</p></td>
+<td><p>gauge</p></td>
+<td><p>LACP role of a port</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_lacp_state</p></td>
+<td><p>gauge</p></td>
+<td><p>state of LACP on a port</p></td>
+</tr>
+<tr class="row-even"><td><p>dp_status</p></td>
+<td><p>gauge</p></td>
+<td><p>status of datapaths</p></td>
+</tr>
+<tr class="row-odd"><td><p>dp_root_hop_port</p></td>
+<td><p>gauge</p></td>
+<td><p>port that leads to stack root DP</p></td>
+</tr>
+<tr class="row-even"><td><p>of_dp_desc_stats</p></td>
+<td><p>gauge</p></td>
+<td><p>DP description (OFPDescStatsReply)</p></td>
+</tr>
+<tr class="row-odd"><td><p>stack_cabling_errors_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of cabling errors detected in all FAUCET stacks</p></td>
+</tr>
+<tr class="row-even"><td><p>stack_probes_received_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of stacking messages received</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_dp_stack_root</p></td>
+<td><p>gauge</p></td>
+<td><p>bool indicating if dp is stack root</p></td>
+</tr>
+<tr class="row-even"><td><p>dp_dot1x_success_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of successful authentications on dp</p></td>
+</tr>
+<tr class="row-odd"><td><p>dp_dot1x_failure_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of authentications attempts failed on dp</p></td>
+</tr>
+<tr class="row-even"><td><p>dp_dot1x_logoff_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of eap-logoff events on dp</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_dot1x_success_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of successful authentications on port</p></td>
+</tr>
+<tr class="row-even"><td><p>port_dot1x_failure_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of authentications attempts failed on port</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_dot1x_logoff_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of eap-logoff events on port</p></td>
+</tr>
+<tr class="row-even"><td><p>lacp_port_id</p></td>
+<td><p>gauge</p></td>
+<td><p>lacp port ID for for port</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_stack_state_change_count_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of changes in port stack state</p></td>
+</tr>
+<tr class="row-even"><td><p>port_lacp_state_change_count_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of changes in port lacp state</p></td>
+</tr>
+<tr class="row-odd"><td><p>stack_root_change_count_total</p></td>
+<td><p>counter</p></td>
+<td><p>number of changes in stack root</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exported-by-gauge">
+<h3>Exported by gauge<a class="headerlink" href="#exported-by-gauge" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Gauge prometheus metrics</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 38.1%" />
+<col style="width: 9.5%" />
+<col style="width: 52.4%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>faucet_pbr_version</p></td>
+<td><p>gauge</p></td>
+<td><p>Faucet PBR version</p></td>
+</tr>
+<tr class="row-odd"><td><p>dp_status</p></td>
+<td><p>gauge</p></td>
+<td><p>status of datapaths</p></td>
+</tr>
+<tr class="row-even"><td><p>of_port_tx_packets</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_port_rx_packets</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_port_tx_bytes</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_port_rx_bytes</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_port_tx_dropped</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_port_rx_dropped</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_port_tx_errors</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_port_rx_errors</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_port_reason</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_port_state</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_port_curr_speed</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_port_max_speed</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_meter_flow_count</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_meter_byte_in_count</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_meter_packet_in_count</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>of_meter_byte_band_count</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>of_meter_packet_band_count</p></td>
+<td><p>gauge</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="configuration.html" class="btn btn-neutral float-left" title="Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="recipe_book/index.html" class="btn btn-neutral float-right" title="Configuration Recipe Book" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2018-2026, Faucet Developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

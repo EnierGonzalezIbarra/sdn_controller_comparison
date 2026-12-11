@@ -1,0 +1,35 @@
+2026-12-10T20:42:48Z | cmd=date -u; mkdir -p agents/X2/{scripts,figures,evidence,evidence/logs,evidence/sources,data/raw,data/processed,reviews} | exit=0
+2026-12-10T20:43:00Z | dir=/home/z/my-project/download/workspace/agents/X2 | cmd=curl -sS -m 60 https://api.github.com/repos/faucetsdn/ryu -o evidence/ryu_repo.json | exit=0
+2026-12-10T20:52:00Z | dir=agents/X2 | cmd=curl PyPI ryu/os-ken, maven-metadata, repos GitHub (ryu, faucet, onos, os-ken), rate_limit -> evidence/ | exit=0
+2026-12-10T20:54:00Z | dir=agents/X2 | cmd=curl -sS https://repo.maven.apache.org/maven2/org/onosproject/onos-api/maven-metadata.xml -o /tmp/onos_maven.xml (repo1.maven.org devolvio 429, espejo OK) | exit=0
+2026-12-10T20:55:00Z | dir=agents/X2 | cmd=curl -sS https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/tags -o /tmp/tfs_tags.json (prueba API GitLab ETSI) | exit=0
+2026-12-10T20:56:00Z | dir=agents/X2 | cmd=python3 scripts/audit.py 2>&1 | tee evidence/logs/audit_run_1.log | exit=0
+0
+2026-12-10T20:42:48Z | dir=workspace | cmd=date -u; mkdir -p agents/X2/{scripts,figures,evidence,evidence/logs,evidence/sources,data/raw,data/processed,reviews} | exit=0
+2026-12-10T20:42:52Z | dir=agents/X2 | cmd=curl -sS https://api.github.com/repos/faucetsdn/ryu -o evidence/ryu_repo.json | exit=0
+2026-12-10T20:43:20Z | dir=agents/X2 | cmd=curl PyPI ryu/os-ken json, repo1.maven.org onos-api metadata (429), api.github.com repos onos/faucet/os-ken, rate_limit | exit=0
+2026-12-10T20:53:10Z | dir=agents/X2 | cmd=curl repo.maven.apache.org/maven2/org/onosproject/onos-api/maven-metadata.xml (espejo, OK tras 429 de repo1) | exit=0
+2026-12-10T20:53:40Z | dir=agents/X2 | cmd=curl labs.etsi.org GitLab API tfs/controller tags (prueba de conectividad) | exit=0
+2026-12-10T20:45:41Z | dir=agents/X2 | cmd=python3 scripts/audit.py 2>&1 | tee evidence/logs/audit_run_1.log (1a corrida; GitHub rate limit agotado parcialmente; falló en rcParams seed) | exit=1
+2026-12-10T20:52:30Z | dir=agents/X2 | cmd=curl api.github.com/rate_limit (remaining=0, reset 21:40:59Z) | exit=0
+2026-12-10T20:58:00Z | dir=agents/X2 | cmd=edición de scripts/audit.py (modo --cache, URLs ryu_setup.py y onos pom 2.7.0, rcParams) | exit=0
+2026-12-10T21:00:00Z | dir=agents/X2 | cmd=curl docs.opendaylight downloads.html, release-notes, projects/openflowplugin|ovsdb|netconf|bgpcep|gnmi, tfs.etsi.org documentation + sbis + nbis, osken docs index, faucet configuration, ryu readthedocs (app.html, bgp_application.html, rest_vtep.html) -> evidence/sources/ | exit=0
+2026-12-10T21:01:30Z | dir=agents/X2 | cmd=curl raw.githubusercontent ryu master/setup.py (OK), onos 2.7.0/pom.xml (404; probados onos-2.7.0 y v2.7.0 también 404), onos master/pom.xml (404) | exit=0
+2026-12-10T21:02:00Z | dir=agents/X2 | cmd=curl opennetworking.org blog anuncio ONOS 2.7.0 LTS -> evidence/sources/onos_270_blog.html | exit=0
+2026-12-10T21:05:00Z | dir=agents/X2 | cmd=curl GitLab API tfs commits ref=master paginado 12 meses (11 páginas, 984 commits) + último commit develop | exit=0
+2026-12-10T21:08:00Z | dir=agents/X2 | cmd=python3 cálculo bus factor master TFS (bus_factor=1, gifrerenom 544/984) y data/raw/commits_tfs_master_clean.json | exit=0
+(Nota: entradas 20:45-21:08 registradas retrospectivamente; los tiempos son aproximados en minutos de la sesión real.)
+2026-12-10T21:50:00Z | dir=agents/X2 | cmd=python3 scripts/fetch_missing.py (rate limit reset; 2a pasada GitHub)
+2026-12-10T21:52:00Z | dir=agents/X2 | cmd=python3 scripts/audit.py --cache 2>&1 | tee evidence/logs/audit_run_2_cache.log
+2026-12-10T21:58:00Z | dir=agents/X2 | cmd=python3 scripts/audit.py --cache (3a corrida, filtro por fecha + campos corregidos)
+2026-12-10T22:06:00Z | dir=agents/X2 | cmd=python3 scripts/audit.py --cache (corrida final con copia del CSV a raíz) && python3 scripts/plot_commits.py
+2026-12-10T22:12:00Z | dir=agents/X2 | cmd=python3 (generación de manifest.json y STATUS.json) ; python3 shared/tools/validate_agent_dir.py agents/X2 | tee evidence/logs/validator_output.txt
+2026-12-10T22:14:00Z | dir=agents/X2 | cmd=python3 shared/tools/validate_agent_dir.py agents/X2 (salida OK; copia en evidence/logs/validator_output.txt); manifest regenerado
+2026-12-10T22:15:00Z | dir=agents/X2 | cmd=python3 shared/tools/validate_agent_dir.py agents/X2 -> OK (salida final en evidence/logs/validator_output.txt)
+2026-12-10T22:20:00Z | dir=agents/X2 | cmd=python3 shared/tools/validate_agent_dir.py agents/X2 -> OK (verificación final; evidence/logs/validator_output.txt contiene el 'OK' que reproduce)
+2026-12-10T22:20:00Z | dir=agents/X2 | cmd=python3 shared/tools/validate_agent_dir.py agents/X2 -> OK (evidence/logs/validator_output.txt contiene el 'OK' reproducible)
+2026-12-10T22:22:00Z | dir=agents/X2 | cmd=corrección menor: nº de claims (43) en report.md y updated en STATUS.json; manifest regenerado
+2026-12-10T22:35:00Z | dir=agents/X2 | cmd=ciclo de corrección 2 (v1.1, hallazgos F-1..F-4 de R1-on-X2-v1.md); sin llamadas de red salvo GitLab cacheado: python3 scripts/audit.py --cache (x2, con TFS_AUTHOR_CANON, DATE_SEMANTICS y evidence/tfs_author_emails.json derivado de las páginas crudas)
+2026-12-10T22:36:00Z | dir=agents/X2 | cmd=cp agents/R1/evidence/live/onos_lastcommit_github_api.json evidence/imported_from_R1/ (F-2, hash en inputs.json); actualización de claims.csv (C-X2-051 reescrita; +C-X2-070, +C-X2-071), references.bib (+imported_r1_review), versions.lock.yaml.propuesta (F-3/F-4), report.md (notas v1.1), inputs.json (+3 entradas R1)
+2026-12-10T22:37:00Z | dir=agents/X2 | cmd=STATUS.json -> version=1.1, state=SUBMITTED; manifest.json regenerado (174 entradas, sha256 reales)
+2026-12-10T22:38:00Z | dir=agents/X2 | cmd=python3 -I shared/tools/validate_agent_dir.py agents/X2 -> OK (exit=0); salida reproducible en evidence/logs/validator_output.txt

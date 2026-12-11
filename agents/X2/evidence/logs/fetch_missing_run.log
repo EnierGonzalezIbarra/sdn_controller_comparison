@@ -1,0 +1,10 @@
+[pass2] UTC = 2026-12-10T21:49:07.492563+00:00 | cutoff 12m = 2025-12-10T21:49:07.492563+00:00
+[ryu] último commit: d6cda4f427ff 2022-06-09T23:09:40Z
+[ryu] commits 12m = 0 (páginas=1, HTTP 200)
+[faucet] faucet_lastcommit.json HTTP 200
+[faucet] faucet_tags.json HTTP 200
+[faucet] faucet_releases.json HTTP 200
+[os-ken] commits 12m = 47 (páginas=1, HTTP 200)
+[os-ken] commits con 'eventlet' en el mensaje: 7
+[yangtools] commits 12m = 1900 (páginas=20, HTTP 200)
+[rate] restante: 30

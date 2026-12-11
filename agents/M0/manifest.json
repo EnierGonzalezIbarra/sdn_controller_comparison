@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "49f0b16d2dfa82c5c24cc6a3d4aef4f3a50c0fc9c09d27d14d5505dc421f53ff",
+      "bytes": 1589,
+      "description": "Afirmaciones de M0 con evidencia"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "a6aaed662b7715a3364317ce254d01546cb34a13d14342cdf9730751de91cd30",
+      "bytes": 634,
+      "description": "Comandos ejecutados por M0"
+    },
+    {
+      "path": "evidence/logs/validator_output.txt",
+      "sha256": "743440f7ee9d74a61069327307ee44f8531a9efc48a5acbec067d631809e9869",
+      "bytes": 144,
+      "description": "evidencia/logs de M0"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "a7cefe3e94f78c52c0c4eab40eff7b7618a237d6ab556752ed2a7f70451e4f52",
+      "bytes": 427,
+      "description": "Entradas usadas con hash"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "3add4a0dd25770682a5e9340542794f6ada9aeffb5c8ff3bd486bf91b9504a52",
+      "bytes": 614,
+      "description": "Referencias de M0 (planes congelados)"
+    },
+    {
+      "path": "report.md",
+      "sha256": "1e38c74c5945db14d64cc23a5fa3801372f8201290371835991c4d1c2d373156",
+      "bytes": 8796,
+      "description": "Informe M0 (plantilla de 10 secciones del plan v2)"
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "sha256": "ff67a9f8ae834188b9770c04a5fdc90c30d0c2ac959726d997dc6e5236248488",
+      "bytes": 1446,
+      "description": "evidencia/logs de M0"
+    }
+  ]
+}

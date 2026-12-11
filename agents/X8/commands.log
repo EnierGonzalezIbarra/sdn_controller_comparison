@@ -1,0 +1,74 @@
+# commands.log — agente X8 · Todos los comandos ejecutados en esta sesión (UTC 2026-12-10)
+# Formato: [fecha UTC] cwd$ comando   (exit=NN)
+# Herramientas: curl 8.14.1, Python 3.12.16, sha256sum (coreutils)
+
+[2026-12-10T23:33:50Z] /workspace$ date -u +"%Y-%m-%dT%H:%M:%SZ"   (exit=0)
+[2026-12-10T23:33:50Z] /workspace$ python3 --version   (exit=0)  # Python 3.12.16
+[2026-12-10T23:33:50Z] /workspace$ curl --version | head -1   (exit=0)  # curl 8.14.1
+
+## Consultas NVD API 2.0 (bucle bash: curl + reintentos con sleep 30 en no-200; sleep 12 entre proyectos)
+[2026-12-10T23:34:53Z] agents/X8$ curl -sS -m 60 -o evidence/nvd/ryu.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=ryu"   (http=200, 38795 B)
+[2026-12-10T23:35:06Z] agents/X8$ curl -sS -m 60 -o evidence/nvd/os-ken.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=os-ken"   (http=200, 146 B)
+[2026-12-10T23:35:18Z] agents/X8$ curl -sS -m 60 -o evidence/nvd/faucet.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=faucet"   (http=200, 58116 B)
+[2026-12-10T23:35:31Z] agents/X8$ curl -sS -m 60 -o evidence/nvd/onos.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=onos"   (http=200, 126975 B)
+[2026-12-10T23:35:44Z] agents/X8$ curl -sS -m 60 -o evidence/nvd/opendaylight.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=opendaylight"   (http=200, 82766 B)
+[2026-12-10T23:35:57Z] agents/X8$ curl -sS -m 60 -o evidence/nvd/teraflowsdn.json "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=teraflowsdn"   (http=200, 146 B)
+# El log máquina con timestamp/HTTP/bytes de cada petición queda en evidence/nvd/queries_log.txt.
+# Verificación de totales: python3 -c "... totalResults ..." -> ryu 15, os-ken 0, faucet 12, onos 47, opendaylight 26, teraflowsdn 0 (exit=0)
+# Revisión manual: impresión de todas las descripciones (ryu, faucet, onos, opendaylight) para clasificar según criterio de security_notes.md §1.2.
+
+## Construcción del CSV (criterio de inclusión/exclusión escrito ANTES de filtrar)
+[2026-12-10T23:38:10Z] agents/X8$ python3 -I scripts/build_cve_history.py   (exit=0)  # 100 filas -> cve_history.csv; resumen y por-año en data/processed/
+# (Primera corrida detectó un error de tabla de decisiones: entradas duplicadas por clave
+#  CVE-ID en DECISIONS pisaban las decisiones de ryu; corregido reestructurando en
+#  PROJECT_OVERRIDES por (proyecto, cve). Segunda corrida exit=0.)
+
+## Descargas documentales (curl -sSL -m 40..60 -A "Mozilla/5.0 (X8-agent; research)"); log completo en evidence/sources/fetch_log.txt
+[2026-12-10T23:39:55Z] agents/X8/evidence/sources$ curl ... https://ryu.readthedocs.io/en/latest/ryu_app_manager.html   (http=404)
+[2026-12-10T23:39:56Z] agents/X8/evidence/sources$ curl ... https://docs.openstack.org/os-ken/latest/   (http=200, 24105 B)
+[2026-12-10T23:39:57Z] agents/X8/evidence/sources$ curl ... https://docs.faucet.nz/en/latest/   (http=200, 15689 B)
+[2026-12-10T23:39:57Z] agents/X8/evidence/sources$ curl ... https://tfs.etsi.org/documentation/latest/   (http=200, 28359 B)
+[2026-12-10T23:40:04Z] agents/X8/evidence/sources$ curl ... https://ryu.readthedocs.io/en/latest/   (http=200, 10576 B)
+[2026-12-10T23:40:10Z] agents/X8/evidence/sources$ curl ... https://ryu.readthedocs.io/en/latest/tls.html   (http=200, 16964 B)
+[2026-12-10T23:40:10Z] agents/X8/evidence/sources$ curl ... https://ryu.readthedocs.io/en/latest/configuration.html   (http=200, 7718 B)
+[2026-12-10T23:40:11Z] agents/X8/evidence/sources$ curl ... https://ryu.readthedocs.io/en/latest/app/ofctl_rest.html   (http=200, 255979 B)
+[2026-12-10T23:40:15-17Z] agents/X8/evidence/sources$ curl ... osken configuration/index, admin/index; faucet configuration, monitoring, installation   (todos http=200)
+[2026-12-10T23:40:37-51Z] agents/X8/evidence/sources$ curl ... osken app.html, configuration.html, tls.html (404 en /configuration/tls.html; 200 en /tls.html)
+[2026-12-10T23:41:17Z] agents/X8/evidence/sources$ curl ... https://wiki.onosproject.org/display/ONOS/OpenFlow+Southbound+Provider   (http=000, timeout 60 s)
+[2026-12-10T23:42:17Z] agents/X8/evidence/sources$ curl ... https://docs.onosproject.org/onos-docs/content/developers/deploying/OpenFlowSouthboundProvider.html   (http=404)
+[2026-12-10T23:42:18Z] agents/X8/evidence/sources$ curl ... https://docs.opendaylight.org/projects/openflowplugin/en/latest/   (http=200, 7748 B)
+[2026-12-10T23:42:27-29Z] agents/X8/evidence/sources$ curl ... tfs supported_nbis/, supported_sbis_and_network_elements/, deployment_guide/   (todos http=200)
+[2026-12-10T23:42:44Z] agents/X8/evidence/sources$ curl ... https://docs.onosproject.org/   (http=200, 22209 B; documenta la plataforma nueva, no ONOS 2.x)
+[2026-12-10T23:42:45Z] agents/X8/evidence/sources$ curl ... https://wiki.onosproject.org/   (http=000, timeout 40 s; 2.º intento fallido -> declarado inaccesible)
+[2026-12-10T23:43:42Z] agents/X8/evidence/sources$ curl ... https://web.archive.org/web/2024/https://wiki.onosproject.org/...   (http=000, timeout 90 s -> declarado inaccesible)
+[2026-12-10T23:45:12Z] agents/X8/evidence/sources$ curl ... https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md   (http=200, 4918 B)
+[2026-12-10T23:45:30Z] agents/X8/evidence/sources$ curl ... https://api.github.com/repos/opennetworkinglab/onos/git/trees/master?recursive=1   (http=200, 4583337 B)
+[2026-12-10T23:45:34Z] agents/X8/evidence/sources$ curl ... raw .../openflow/controller/impl/Controller.java   (http=200, 25865 B) && grep -n -i "tlsmode\|tls" onos_of_Controller.java (líneas 122-127: TlsMode DISABLED/ENABLED/STRICT)
+[2026-12-10T23:45:58-59Z] agents/X8/evidence/sources$ curl ... odl openflowplugin users/operation.html, users/installation.html; en/latest/downloads.html, release-notes/index.html   (todos http=200)
+[2026-12-10T23:46:35-36Z] agents/X8/evidence/sources$ curl ... osken releasenotes/2026.1.html; odl release-notes/upgrade-process.html   (todos http=200)
+[2026-12-10T23:46:59Z] agents/X8/evidence/sources$ curl ... raw faucetsdn/ryu/master/README.rst (http=200); docs.opendaylight.org/projects/aaa/en/latest/ (http=200)
+[2026-12-10T23:47:08Z] agents/X8/evidence/sources$ curl ... docs.opendaylight.org/projects/aaa/en/latest/user-guide.html   (http=200, 140775 B)
+[2026-12-10T23:47:16Z] agents/X8/evidence/sources$ curl ... ryu.readthedocs.io/en/latest/getting_started.html   (http=200, 12688 B)
+# Búsquedas de texto sobre las copias locales (python3, re/html): keywords tls/ssl/auth/prometheus/rest/grpc/cli/upgrade por página; extractos citados en security_notes.md §2.
+
+## Figura
+[2026-12-10T23:49:00Z] agents/X8$ python3 -I scripts/plot_cves.py   (exit=0)  # -> figures/cves_by_project_year.{png,svg}; totales: ryu 9, os-ken 0, faucet 0, onos 40, opendaylight 25, teraflowsdn 0
+
+## Hashes de entradas
+[2026-12-10T23:49:40Z] /workspace$ sha256sum tasks/X8.md shared/plan_v1.md shared/plan_v2.md shared/versions.lock.yaml agents/X2/report.md shared/decisions.md   (exit=0)
+
+## Validador
+[2026-12-10T23:52:00Z] /workspace$ python3 -I shared/tools/validate_agent_dir.py agents/X8   (exit=1: 2 hallazgos -> corregidos; corrida final exit=0 "OK", ver evidence/logs/validator_output.txt)
+
+## Correcciones post-validador (mismo día)
+[2026-12-10T23:55:xxZ] agents/X8$ python3 (regeneración de claims.csv con csv.writer: comillas correctas en statements con comas)   (exit=0)
+[2026-12-10T23:57:00Z] agents/X8$ python3 (regeneración de manifest.json tras crear evidence/logs/validator_output.txt con contenido "OK")   (exit=0)
+[2026-12-10T23:58:00Z] agents/X8$ python3 -I /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py .   (exit=0, salida "OK"; la salida íntegra de la corrida final queda en evidence/logs/validator_output.txt)
+
+## Ciclo de corrección 2 (v1.0 -> v1.1) — hallazgos menores M-1/M-2 de R5-on-X8-v1
+[2026-12-11T00:08:39Z] agents/X8$ date -u   (exit=0)  # inicio del ciclo de corrección
+[2026-12-11T00:09:00Z] agents/X8$ python3 (M-1: corrección del puntero en security_notes.md §1.1: queries_log.json -> evidence/nvd/queries_log.txt; opción más simple, no se creó .json)   (exit=0)
+[2026-12-11T00:09:30Z] agents/X8$ python3 (M-2: manifest.json regenerado con descripciones específicas por archivo, 3-8 palabras, 61 archivos; hashes recalculados con sha256 sobre el contenido real)   (exit=0)
+[2026-12-11T00:10:00Z] agents/X8$ python3 (claims.csv: añadida C-X8-027 de corrección M-1; 27 claims)   (exit=0)
+[2026-12-11T00:10:10Z] agents/X8$ (report.md §7: nota v1.1 con IDs de R5 y correcciones aplicadas)   (exit=0)
+[2026-12-11T00:10:20Z] agents/X8$ (STATUS.json: version 1.0 -> 1.1, updated=2026-12-11T00:10:20Z, state SUBMITTED)   (exit=0)

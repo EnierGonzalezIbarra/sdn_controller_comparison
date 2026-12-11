@@ -1,0 +1,78 @@
+{
+  "agent": "R3",
+  "generated_utc": "2026-12-11T00:15:00Z",
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "980fa9d0a690dce768717669a3e60f61f1e5dee1e9dbd7c9f9b9b3663a31a863",
+      "bytes": 4779,
+      "description": "Afirmaciones C-R3-001..018 con evidencia"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "29f00f5e7cfc9877ffb42abd73f9cdd711019d27a93dd34fa7bd586f72f3869c",
+      "bytes": 3273,
+      "description": "Bitácora de comandos ejecutados (incluye ciclo de re-verificación)"
+    },
+    {
+      "path": "evidence/decisions_enmienda_extract.txt",
+      "sha256": "03006e5e7c1cb7b02bf0a26a7f1ca5d2e7224886e66c54fbd5e92ab72cef1272",
+      "bytes": 889,
+      "description": "Extracto de la enmienda de la v1.1 en shared/decisions.md"
+    },
+    {
+      "path": "evidence/input_hashes.json",
+      "sha256": "4c329c8adc4fd7e5a196a9a24c2a17d0fd0dab5b9564e631cd0e284df0ea2c58",
+      "bytes": 1924,
+      "description": "Hashes reales de las entradas y comprobaciones de existencia"
+    },
+    {
+      "path": "evidence/logs/validator_output.txt",
+      "sha256": "ba9f2162fdc2ff30341428d4595445fff85c817c6a6fa18845eb3497862c0826",
+      "bytes": 417,
+      "description": "Salida del validador validate_agent_dir.py (termina en OK, exit 0)"
+    },
+    {
+      "path": "evidence/rubric_v10_snapshot.md",
+      "sha256": "a3d050d332934ef095535b64bda78cc421a6733e36271bbd915ccd85e8c62230",
+      "bytes": 5905,
+      "description": "Snapshot byte-exacto de la rúbrica v1.0 (hash coincide con el original)"
+    },
+    {
+      "path": "evidence/rubric_v11_diff.txt",
+      "sha256": "6000808efa9880e4ee15387069957bef1008da533955d9bbc5af4c53e08fd1d5",
+      "bytes": 7397,
+      "description": "Diff completo v1.0 -> v1.1 (control de regresiones)"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "e147b632f3dd085d469e226dc6358630ea9ad4dd96de8e4e1c73a570a9da5492",
+      "bytes": 536,
+      "description": "Entradas ajenas usadas con sha256"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "8921b59f684357584df2c11aec19bacefc83716c31acaf760b5f88dc51e4b199",
+      "bytes": 2677,
+      "description": "Fuentes internas citadas (rubric v1.0/v1.1, plan v1/v2, versions.lock, decisions)"
+    },
+    {
+      "path": "report.md",
+      "sha256": "cbfe32ddbb87283ac9259b8423c8d0a6fac644f75733c411f52080ed6a256767",
+      "bytes": 9818,
+      "description": "Informe R3 con las 10 secciones del plan v2 (actualizado con la re-verificación v1.1)"
+    },
+    {
+      "path": "reviews/R3-on-rubric-v1.md",
+      "sha256": "1d5e2a4ed5baf9c75536a86e1d5977816d0829698c3b60a753b11e23febd4171",
+      "bytes": 11149,
+      "description": "Revisión formal v1.0: veredicto, comprobaciones, hallazgos F-1..F-7"
+    },
+    {
+      "path": "reviews/R3-on-rubric-v2.md",
+      "sha256": "ffe23d223b5f6c5a834982e895fefed55c304756c386d3c75b6af89a29dcc867",
+      "bytes": 6311,
+      "description": "Re-verificación v1.1: F-1..F-7 aplicados, sin regresiones, APROBADO"
+    }
+  ]
+}

@@ -1,0 +1,1050 @@
+{
+ "agent": "X2",
+ "generated": "2026-12-10T23:05:46Z",
+ "files": [
+  {
+   "path": "claims.csv",
+   "sha256": "a1ee8cbd1fc20b5f8e136e0e4715442d1c62b66fa1ee992b3171b61c5d711ae9",
+   "bytes": 10082,
+   "description": "45 afirmaciones C-X2-001..071 con evidencia (incl. F-1 y F-2)"
+  },
+  {
+   "path": "commands.log",
+   "sha256": "a5a3789e42c3f55fe994f7141d25832b173f732408807d34f01a68039bca5168",
+   "bytes": 5833,
+   "description": "Bitácora de comandos (incl. ciclo de corrección v1.1)"
+  },
+  {
+   "path": "data/processed/audit_results.json",
+   "sha256": "e3604abc45859ba62e793f5c9742db9521077539f6fadbd36d1583c36c24dd63",
+   "bytes": 8582,
+   "description": "Resultados consolidados (TFS: 1111 commits, 9 autores, bf 1)"
+  },
+  {
+   "path": "data/processed/commits_monthly.csv",
+   "sha256": "350f0a53fd67710e35092c6fb52e40ce6e51e083e972a7badcda36efaf9f0b3f",
+   "bytes": 348,
+   "description": "Serie mensual de commits"
+  },
+  {
+   "path": "data/processed/projects_audit.csv",
+   "sha256": "7b36384adc1187361195e3e90938575be158b13d8cbc465f278fa22fc16b5132",
+   "bytes": 2150,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_faucet_clean.json",
+   "sha256": "0c3dd7a39b6409f0367a36dd09ac91c27629f292be628d545fb6f81cf3f965cd",
+   "bytes": 14165,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_faucet_p01.json",
+   "sha256": "f21603e98b0e31b3b782bb1c99dc286db3fcb50850f7dfc9f2f7222b8dfc1ee9",
+   "bytes": 461022,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_faucet_p02.json",
+   "sha256": "dc1550f9ed201f9c404a6f1afb7ee2bbc55eaa6594e2a42968b021bf8a60d7cc",
+   "bytes": 467315,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_faucet_p03.json",
+   "sha256": "9f9c61620be717efcdf05d0b8bed9c6b802dc8633251cb37400b62720f13a330",
+   "bytes": 68613,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_bgpcep_p01.json",
+   "sha256": "a20de185815c6becf84579ffb7deae6fcb24eed8f155f7a31444910c7ae97763",
+   "bytes": 380992,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_bgpcep_p02.json",
+   "sha256": "d72f9c20ab239c2e01694f8db562b7fee99c41d4d1a4a4b10e5eed12679a9e00",
+   "bytes": 370629,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_bgpcep_p03.json",
+   "sha256": "619f1f6c3265b3247451ce16aae7625a87a0936e46c8f3140ebaacb83b3be3ea",
+   "bytes": 361260,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_bgpcep_p04.json",
+   "sha256": "3a24c9278e7b04b60d1ffd92c3c649328f97ec438dde5a02bbdb546893581e15",
+   "bytes": 362944,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_bgpcep_p05.json",
+   "sha256": "3527d655095876bb82be0c2f1f8b408bb5026c835e461b75df666f3b6e23f559",
+   "bytes": 212244,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_clean.json",
+   "sha256": "21eb9b44ad1efd58786c651da03ef4a469666fe947a9691a1d0cf231b0cc879e",
+   "bytes": 332273,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_controller_p01.json",
+   "sha256": "fbfd39bdd8d175d5de6aaee97622663ca440ceb66abc7d12c873b8ee07d120a2",
+   "bytes": 374335,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_controller_p02.json",
+   "sha256": "a5f846882e4b98070c02a6bce71910358cfc3521360cc7fd1c5b30f3583219a4",
+   "bytes": 355784,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_controller_p03.json",
+   "sha256": "4f485a34e751eabd5e87ac8fb458abbb6415230f0b7c0fb71fdcb88d3463291f",
+   "bytes": 377608,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_controller_p04.json",
+   "sha256": "1f944d943f757ce57f57942e5188042c38feb3c108ce088d7ad1c0282c6308d2",
+   "bytes": 36156,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_netconf_p01.json",
+   "sha256": "b75fc718304e8ee47b693b6cae91071afe2855bc1932ad6cb2955b8a213ad909",
+   "bytes": 366997,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_netconf_p02.json",
+   "sha256": "aea66461307c3c0c823ec0fa2b38d95df0a487b427d8b0e9af6efce60da9bf2f",
+   "bytes": 368852,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_netconf_p03.json",
+   "sha256": "569516aa442531cc1fd5e0a793f33b98efe126a22d519f44b76c845460de7e07",
+   "bytes": 401195,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_netconf_p04.json",
+   "sha256": "1ba022d63e9d2412804a6843a70cd31ce98733f88a1f7a0d328477bcb54e6d8d",
+   "bytes": 370269,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_netconf_p05.json",
+   "sha256": "9535602d54ae9690aba1094e3c65feb288c242d0f84b7c41b23dcadcf69918d9",
+   "bytes": 381135,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_netconf_p06.json",
+   "sha256": "e111cec5e858f5a22e39ac907ef9e06677f747239f422f0fb8e4ebeb57efd49b",
+   "bytes": 195052,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_openflowplugin_p01.json",
+   "sha256": "06608d00aa76a16b1bc6074d40fcce3bcbb9ed9201c274f5496fd50880c15f87",
+   "bytes": 422641,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_openflowplugin_p02.json",
+   "sha256": "d0c82ce0a9ab1cacfb4ba6f87478e33e250c1b945c80fee92cbb1af6599b03e6",
+   "bytes": 58239,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_ovsdb_p01.json",
+   "sha256": "f53e634919816ce88eb958818a42d82ac03becb4a2700b6ac1f2107b0c694b9e",
+   "bytes": 369820,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p01.json",
+   "sha256": "d6cdabdc1f2c6e6b3c305800fa8035c262e22ffb0e28fa367e34cdfc8229f853",
+   "bytes": 378874,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p02.json",
+   "sha256": "1798e367047ad9ae9ba0e7dc54390c35d6ec7982b0423639f7e74b6ccecfff49",
+   "bytes": 368204,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p03.json",
+   "sha256": "4beaa37d4f60be2e2180f3b970c762da52758123b232b43b3db30ca59909d9b1",
+   "bytes": 353242,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p04.json",
+   "sha256": "99af47177969179f9a23de3480aec58e0ce04a4aa59ebdc2c1983d56622a7a78",
+   "bytes": 357275,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p05.json",
+   "sha256": "07bd6ff0ee1fa98011c6924b5e68869974797f29f18ca694e00229f450292b17",
+   "bytes": 360035,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p06.json",
+   "sha256": "7456ae1f8e6a664f6abf65f55e9b7650b27b8de2e26938833443ba1f5af4efda",
+   "bytes": 360978,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p07.json",
+   "sha256": "5147571942968fce5ed7baaa5595b81724f007bd46bebe6f63270093f47f1176",
+   "bytes": 374678,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p08.json",
+   "sha256": "1b2fa1af7165877a4cec2f6cb503a27374b88e5006d14ddf14641c9a6161c5b6",
+   "bytes": 374173,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p09.json",
+   "sha256": "fe607a93309b15724ecf8a9c343246b542c37d21d7c5b1e3850702ce7353f269",
+   "bytes": 356802,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p10.json",
+   "sha256": "7cb0c2a156680aafea7328f3757716d5659b8336c295a599904d831db2f24662",
+   "bytes": 358968,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p11.json",
+   "sha256": "dc4de82903f950fce2c7bedb8bb3272eba58ee3c5a0bf3afe9993a25415fd900",
+   "bytes": 355640,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p12.json",
+   "sha256": "b12fd1bcf4fbd5e12fbd0dcce0934c1dda69c18cd96d9736017b0bb692ef5d05",
+   "bytes": 354378,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p13.json",
+   "sha256": "6a9480d1854d4875df89a8e508e18415a9c9118a88e7a5daf282910627fe9992",
+   "bytes": 356323,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p14.json",
+   "sha256": "0217b2d5a9c739cfc26a28f863bedfc9b34a0e1ea7b27e25ec44316f1e29388b",
+   "bytes": 353718,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p15.json",
+   "sha256": "8ad5abcec9d8c8dfe73cc4653bdf3d461773e03ef2eea91b1a5f124642e80e92",
+   "bytes": 353913,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p16.json",
+   "sha256": "b47bbad828a64d7fca84b3a43dc26c5bf3b1f93c280773467de481048c114e05",
+   "bytes": 355592,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p17.json",
+   "sha256": "2a7f63b4a34aee035da2d5ecaf7acc3ac326136b362e3ffc799196c5a1443024",
+   "bytes": 353682,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p18.json",
+   "sha256": "bcd419f8d5fab822b696953239c10497e2a4a383162106d1262c85652858c76d",
+   "bytes": 356357,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p19.json",
+   "sha256": "93e829c607b14f3c73bc309606a39dfdcd628e1b1fd5f35c4243d4bb710fe806",
+   "bytes": 353188,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_odl_yangtools_p20.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_onos_clean.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_onos_p01.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_os-ken_clean.json",
+   "sha256": "9164186bbd4b21560276052e0453cf252e78b29519566c39933a9b575f67a966",
+   "bytes": 3000,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_os-ken_p01.json",
+   "sha256": "f4ac6f9c17d5833e377e26c37abeb9e2935c4e23434f9343c3e6f02e1e55e714",
+   "bytes": 345527,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_os-ken_p02.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_ryu_clean.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_ryu_p01.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_tfs_clean.json",
+   "sha256": "58a2ff57fe1dee8ef1439ce9ad19613def77e46f4fab4d5f5ebe2b202b0c7537",
+   "bytes": 117157,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "data/raw/commits_tfs_master_clean.json",
+   "sha256": "c98e68c8c84695bf71395a9c5d96472a4d43d3c19688006e4390652a2701ddd6",
+   "bytes": 74428,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/faucet_lastcommit.json",
+   "sha256": "dca75cc9446fd15cc72dc90037134fa8b003d154b849d751d361dd2da02a4d23",
+   "bytes": 4755,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/faucet_releases.json",
+   "sha256": "f5368ba6bdbf31a4de155591f10435226a56cef19041ab483c1d1c2cdd5ab170",
+   "bytes": 461911,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/faucet_repo.json",
+   "sha256": "739ec386b4f676f99695c62c9851cd74bbcafdb9fedc7267f7d4474e117cd1bd",
+   "bytes": 7013,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/faucet_tags.json",
+   "sha256": "ab42e7666f5f166ada5c03f67b2a08349bb8b5aa89e20109b7a8fe0ea5eb2ac3",
+   "bytes": 41199,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/faucet_tags_lsremote.txt",
+   "sha256": "5be1b2b97c038412297dcc78a3e2d1bb5dda76f36b510db2846dbc07f29a4d11",
+   "bytes": 9727,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/github_rate_limit.json",
+   "sha256": "897b5d1b4dd4dc846c702cc98350c7907fb19dc1f9fd393b700ad093d513f754",
+   "bytes": 681,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/github_rate_limit_2.json",
+   "sha256": "a3f9e69596d37da438f580a770d3d89c7fb788fc7684670405f40d9a55684a3b",
+   "bytes": 678,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/imported_from_R1/onos_lastcommit_github_api.json",
+   "sha256": "38d2c4041fc2d7eafa3aa26e0a4cee8a3530bc5ede57f02df86dd6b7b5cfa909",
+   "bytes": 3364,
+   "description": "Evidencia en vivo de R1: ONOS author date 2022-03-04 vs committer 2022-08-23 (F-2)"
+  },
+  {
+   "path": "evidence/logs/audit_run_1.log",
+   "sha256": "fb0510173437e8ba1515852a2afd6dc5758d86bbc2d93e78150e2a3ba7e98fd9",
+   "bytes": 4337,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/audit_run_2_cache.log",
+   "sha256": "19794b2f1166f5a01e8dfae708c0e53e9b7aeb17a7138bdd754024dd182a11a7",
+   "bytes": 1660,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/audit_run_3_cache.log",
+   "sha256": "bf390aace3d35d5dbe558732ceb31183d62742996a36eb387706db9781cf22bf",
+   "bytes": 5187,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/audit_run_4_cache.log",
+   "sha256": "399f4041741fffdb17d35af1d59e1d76bd2946df6b74ea5ae7af8ee67c23056a",
+   "bytes": 2505,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/audit_run_5_cache.log",
+   "sha256": "330231c21179a80dd26dac2054a80b1020718d8e23cae6656bd37e9671af0311",
+   "bytes": 2505,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/audit_run_6_v11.log",
+   "sha256": "0ffdf4cf2b9c45dd497357861e776feb8aaed4b8eca980cf09ff7e470edffd78",
+   "bytes": 2505,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/fetch_missing_run.log",
+   "sha256": "2704b1239cb78877f59699e6fbae3111a6a26fb5cbac706a21eaed9f68bbf645",
+   "bytes": 484,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/plot_commits.log",
+   "sha256": "df7c871f3373003beb99d9b79ab711d39fd9e91ed40ec716aa0a3d653b607ed0",
+   "bytes": 334,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/logs/validator_output.txt",
+   "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
+   "bytes": 3,
+   "description": "Salida del validador: OK (punto fijo; regenerable con validate_agent_dir.py)"
+  },
+  {
+   "path": "evidence/odl_license.json",
+   "sha256": "5cc3ed26625dbc6096edd917f53e51dae1500a57545a8ab8cb24ecfd6bef010a",
+   "bytes": 16545,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos-api-2.7.0.pom",
+   "sha256": "755e5670bf4a4599e367e5344f613b9f737aca56a9ea28c035660dc1e85a9f4e",
+   "bytes": 6972,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos_master.atom",
+   "sha256": "b60aea67c00acbb11cc830b3c02af5c59b2f2f09ad198bb83addacb89b805c55",
+   "bytes": 19574,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos_maven_metadata.xml",
+   "sha256": "95ef5ea7aa8750e2db59e9247a4d23005d3530a70f5b51728b9c306ff8a16083",
+   "bytes": 6687,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos_releases.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos_repo.json",
+   "sha256": "49c4ac7765fe9e7a522989b036c65bf892923a04de65d03ee5c50c23fbfe4b46",
+   "bytes": 6623,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos_tags.json",
+   "sha256": "807b34ed7298ae575cc2e844abdda7ff51c79748148587632646eec22778b74b",
+   "bytes": 43620,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/onos_tags_lsremote.txt",
+   "sha256": "73880028e0d49b97aa5f75af7dee10fcf598442e61ea6428d7ff1a99a323a31a",
+   "bytes": 29462,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/os-ken_pypi.json",
+   "sha256": "829e961326ffbc78ad448001dae4bfa73a2885ee2f6044025faafee9b349a173",
+   "bytes": 77508,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/os-ken_releases.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/os-ken_repo.json",
+   "sha256": "437a9f4fbe497a75bfcffc0991a959e628086658aff93af5733acb1a9e40ebb1",
+   "bytes": 6278,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/os-ken_tags.json",
+   "sha256": "89a7210480d23a48674c6dea0d186156c118d8e66cd2519c83ccd87846e357fc",
+   "bytes": 28631,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/osken_eventlet_commits.txt",
+   "sha256": "91da3b450c18f0ddfdd15caae11d6b097a8df148f7ed4dd4f4b7c240dfc6cfd8",
+   "bytes": 458,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/osken_pypi.json",
+   "sha256": "829e961326ffbc78ad448001dae4bfa73a2885ee2f6044025faafee9b349a173",
+   "bytes": 77508,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/osken_repo.json",
+   "sha256": "cfdca30c973a4d4ac79e3275a7521db6d4fdb04f7a7e9c821f7b8af5ec6a9546",
+   "bytes": 6899,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/osken_tags_lsremote.txt",
+   "sha256": "0c58d92b82f395c4f94fbc9234bd55c9b59bd2e3f42c6dd9b3646e0f1f7846e1",
+   "bytes": 8279,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_lastcommit.json",
+   "sha256": "178799d97e818863a32d586edf29ec600b20d399153ba5a43cf103a577cc8522",
+   "bytes": 4326,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_lastcommit_summary.json",
+   "sha256": "c3178441e4cbe04c40ae813fbf46ef6c35543ccc8eccab3daac5d262a103aea9",
+   "bytes": 173,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_pypi.json",
+   "sha256": "1b7af21a0d37f9ec4d221e465fe706e2f8facbd2f95e4e45b0d267bb48187b59",
+   "bytes": 68153,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_releases.json",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_repo.json",
+   "sha256": "1b33639ca717baf385bc18de229ed81332a95bf8359d204f760f59e2c08dcc5d",
+   "bytes": 6710,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_tags.json",
+   "sha256": "781e4679f5f45493556d60ba293b33be5231a36879eea992895f12e2e24837cf",
+   "bytes": 39528,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/ryu_tags_lsremote.txt",
+   "sha256": "b844957108e94c849541fea62a5287a6317df4b6a9bbe92ed392bcc84cf32981",
+   "bytes": 6851,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/faucet_configuration.html",
+   "sha256": "38dd6dea545b151fe77094398d8ca376406cb993b7499a7f240629636039a2f0",
+   "bytes": 103867,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/faucet_readme.rst",
+   "sha256": "028f6278a7ccbe0923a7ead09dbdf213ccc8bffd6707b2dfe85cc24ed7dea22d",
+   "bytes": 3586,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/faucet_requirements.txt",
+   "sha256": "c28eccad7cf96a911ef0b79d9eb7551c373ce16e1b495db9a1153c1dd14678c8",
+   "bytes": 253,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/faucet_setup.py",
+   "sha256": "d8d113fe8196f6de843802499fd220383787f5d7c4933a59121831ccbc1b496b",
+   "bytes": 3813,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_bgpcep_index.html",
+   "sha256": "97a0eef29beaf9c60d27b879f8556588530acd6c65724708fb7bfa6e47df442f",
+   "bytes": 9080,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_downloads.html",
+   "sha256": "c46c4e8903f22a88eb8fbd8971eb0845ff68ed7f222b4d109d8afde0f710b133",
+   "bytes": 13508,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_gnmi_index.html",
+   "sha256": "28ad2df457c2b29fae68d3a4958e25b9ce593c5e203a2a17ee1c82c988e1b204",
+   "bytes": 2384,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_netconf_index.html",
+   "sha256": "2c4f5412a5ce86779ed15c0dd2c7fd298a332f5ea5a156d686309e99e0af5219",
+   "bytes": 5460,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_ofplugin_index.html",
+   "sha256": "365188c7c87e668df1ee3a4dc609b0d045b02b0a2c9208e710e9d01c083ab025",
+   "bytes": 7758,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_openflow_plugin.html",
+   "sha256": "8ae1f8c8caa2619d6fa600e06ac95cad45e8a341a7ca848a6a5ec47a2d0a205a",
+   "bytes": 2575,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_ovsdb_index.html",
+   "sha256": "9f517eb694e0ab37905dc16a205a17097c5a23df59b82f01d7b331ac3219bb87",
+   "bytes": 7131,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/odl_release_notes_index.html",
+   "sha256": "a6c123e70ca1c21cba0d6e91d8e7cb7611b67da19417939b98cfa7ef70671916",
+   "bytes": 13917,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/onos_270_blog.html",
+   "sha256": "c98574c9b292ae27b7b5f05c3a1743a0f8a45689759a79a7da351d492ca61c52",
+   "bytes": 89828,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/onos_pom_master.xml",
+   "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+   "bytes": 14,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/onos_pom_v270.xml",
+   "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+   "bytes": 14,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/onos_readme.md",
+   "sha256": "cec5a3bdd97f55ffffc78e0cbf1011010a3874198d3e72f7fb578d61a05ecb31",
+   "bytes": 4918,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/osken_docs_index.html",
+   "sha256": "0fdf197d037d1e008f7205a2b510b8aad6f490f1098659ee3cbc5df273dc2044",
+   "bytes": 24105,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/osken_getting_started.html",
+   "sha256": "ac90c12bba8daefceb353ad8a4c0e0a2fc51f9b9ceddde001e1734d9c1df70dc",
+   "bytes": 3591,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/osken_readme.rst",
+   "sha256": "7e68b05d370ece6f6cda35e025e69a19e0e2ad0f277fd5946b1ae2ed5751e296",
+   "bytes": 439,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_app.html",
+   "sha256": "2f0f7590f74c73e3db6e4a8206f4c4991df971f80d81d288af2c310f445f9635",
+   "bytes": 7921,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_bgp_app.html",
+   "sha256": "2d7a02b6aa6fd800f30644d04298c9065a2b423d702037a2def1158375aca8f1",
+   "bytes": 22545,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_docs_index.html",
+   "sha256": "3880dd748093ce736e6985466921c502f0e570b0a49531faaaf07369220858f7",
+   "bytes": 10576,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_list_of_apps.html",
+   "sha256": "235bbde341ddf006353f060784c7aaa22fed53913ee7cd0873b7ece4d5215070",
+   "bytes": 2543,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_readme.rst",
+   "sha256": "f0ece643fb784b4b9ab4a5f1a99d79c04b8bc39b84e739b037572ce1a4264c9a",
+   "bytes": 2245,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_rest_vtep.html",
+   "sha256": "ba986df460595127141eec01736288bd41d9626ba975945d6ecaa9889226623f",
+   "bytes": 53164,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_setup.cfg",
+   "sha256": "fe2bf0ed5aac75c2c7a79f718064d2d04d9760122e2293359d10cd4014a523e4",
+   "bytes": 1565,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/ryu_setup.py",
+   "sha256": "36e8e83e6a9b9a80d8bf3cdd9db41f8197783edfe277240620fb4044ec61a400",
+   "bytes": 839,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/tfs_docs.html",
+   "sha256": "1f9c6abe125367dc956943fafffdb749623964b7baf57af6176a60e53c4fada6",
+   "bytes": 28359,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/tfs_nbis.html",
+   "sha256": "f634f39a25f2a4a0cb5c964138610eba6d3407b0f550b98289d73471c2695c3a",
+   "bytes": 45859,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/tfs_sbis.html",
+   "sha256": "3df365d5e7d77c89e91f6794fb75cafccf7e2b96eda674fa69360b5448dd8255",
+   "bytes": 34939,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/sources/tfs_v8_index.html",
+   "sha256": "1f9c6abe125367dc956943fafffdb749623964b7baf57af6176a60e53c4fada6",
+   "bytes": 28359,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_author_emails.json",
+   "sha256": "130d99849f58e9aed3d8ebeec915c7a0db4e619b2ef25478afedc6ddcaade2c6",
+   "bytes": 1734,
+   "description": "Pares (author_name, author_email) de GitLab: base de la canonización F-1"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_full.json",
+   "sha256": "d85a420b50abad7b2b17070ae5c7832126b17081edfa3049335a12f2e8d8b37a",
+   "bytes": 77850,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p01.json",
+   "sha256": "2fa1fcccb314c2ac60e654b1595e8285ecab21b4961841a79b0474b4e129c093",
+   "bytes": 611,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p10.json",
+   "sha256": "b8b417143a8902897dd77471371f02db6a598035fb0f4f946a0269158f6b51aa",
+   "bytes": 70271,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p11.json",
+   "sha256": "1a15d388226cb1137979ebb9ba313e6556eee5341b1da56d70544e9dceca2721",
+   "bytes": 58325,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p2.json",
+   "sha256": "f94ea7f21aca824db67147fc81a8d17da2d83d6c819bc6731c56215e081ad57d",
+   "bytes": 81038,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p3.json",
+   "sha256": "5c6b68cc6ae4b32697f450b9286423d6aaccb04720b994d41d0e51a1b22a9b76",
+   "bytes": 79204,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p4.json",
+   "sha256": "cb09a8b4060a6f66a0b6e2b3aed15e4fff9f503fff2977e613a3fc3dff8e81d1",
+   "bytes": 76817,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p5.json",
+   "sha256": "a3019887908a6f2fd39582da170f5b7b43efe0cbdb63c896ae09136c96f4a0fb",
+   "bytes": 74001,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p6.json",
+   "sha256": "ac6ec5e180a8d78b9912d03aa7263ec4a3198b29f343781ee6a6ebe5c45d34c3",
+   "bytes": 72402,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p7.json",
+   "sha256": "7cfe3314f202e60f58b4bc94e4d4bc3290e4289ac0023f0b4a54084176429070",
+   "bytes": 70891,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p8.json",
+   "sha256": "48393c3bb1d7b9b42481c68122d1b314a54a054cb4088b551e6020ce67b0e1cf",
+   "bytes": 73707,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_master_p9.json",
+   "sha256": "5a8101643b89b9546b6ced68b1432ab58387b61d9710c672017da000966605d6",
+   "bytes": 73081,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p01.json",
+   "sha256": "692c2b7671d7628bf25c96bd7ab14b83f72b74a2f8cc20ee258161332f4f89c4",
+   "bytes": 79236,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p02.json",
+   "sha256": "e1999d24f78643a5bf3df8dcd80e1f06052d74b4b9f1216db05bdf85aed66224",
+   "bytes": 84356,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p03.json",
+   "sha256": "5fe0ee3ae1a6163e3641a92dc17fe0769880c375c768cc5bcacd5fcb975e71af",
+   "bytes": 78054,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p04.json",
+   "sha256": "5eeb851e6ebe8cb3d99e0e89ea9ec75573c9a5cb52c2ce417682aaea8a917fb2",
+   "bytes": 77131,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p05.json",
+   "sha256": "46fed3fe79da522b786c4a46b592237aa9e436c74d6028a3ceafb0b7b18c00ad",
+   "bytes": 76381,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p06.json",
+   "sha256": "005c6edb332655fca430eced59bebeacb8d01010cc2a0ab6f4551c2a4d6e9baf",
+   "bytes": 71463,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p07.json",
+   "sha256": "21c66485366d77497579da4a6ad370c05613cb9445230b3868bc1e3ec9ad48c2",
+   "bytes": 71426,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p08.json",
+   "sha256": "ea76949f75bda54dbd2cf76aa9c5055608961fbd2f084cf6a9d8ec300b4700bb",
+   "bytes": 73084,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p09.json",
+   "sha256": "6b2fc147d1ae7e82f2b6955dbfa4f3270dc0d7d84cb8837e19ef85b1c4da47be",
+   "bytes": 73908,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p10.json",
+   "sha256": "5e28427eceb8352f1abb673725c5f0d6d6cdf82a0de5fae9014b52be874c547e",
+   "bytes": 69756,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p11.json",
+   "sha256": "593d580384e43f35be1417d08a25688acaa2276eb3d094f1eaea769c671c1c62",
+   "bytes": 70827,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_commits_12m_p12.json",
+   "sha256": "98e6796e726b4a2cd788ea7d60b99a5afdc5ca2e0b0c9029e558450fbe804d5d",
+   "bytes": 8074,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_drivers_master_tree.json",
+   "sha256": "8dc4e3d8d97952d768628ec3bccfec9fff8218160d84e27a2772a36ffc432543",
+   "bytes": 2915,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_languages.json",
+   "sha256": "aca1c0b5c68508f77678bc352812f993dd61abb16d9a3b849c4966469b3ca794",
+   "bytes": 75,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_lastcommit_develop.json",
+   "sha256": "3a8872ac91970b074c04caeb25ff71f2d49afd593a760fb89427154258e200cf",
+   "bytes": 875,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_lastcommit_master.json",
+   "sha256": "2fa1fcccb314c2ac60e654b1595e8285ecab21b4961841a79b0474b4e129c093",
+   "bytes": 611,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_license_api.json",
+   "sha256": "ea5dda6661befa2a7512683fe3f1bcd11f54004b806673317892859969dda4b7",
+   "bytes": 15503,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_license_master.txt",
+   "sha256": "be1fb8250539a0c4d7a6dda260aafd125a892f05bb80e9ecb8555845c6beab32",
+   "bytes": 11338,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_project.json",
+   "sha256": "57e1bd6da5b8c1d2bb4088a832d5eddc8c68228dc9e264b46f2a97453500dec1",
+   "bytes": 1000,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "evidence/tfs_tags.json",
+   "sha256": "e47ecc81cf8b60dc15f624db644f461f5a3a0761bccaba747b8f189822610d0e",
+   "bytes": 32260,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "figures/commits_by_month.png",
+   "sha256": "1445fbeee9274013b7fac79f4772100e7f095c21a661e43a2979ab07934172c5",
+   "bytes": 64570,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "figures/commits_by_month.svg",
+   "sha256": "77706a6cf318ba2a35dce9fc6cc31db684e5d0be364ecb25207b51e26aef94aa",
+   "bytes": 66444,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "inputs.json",
+   "sha256": "414c55869a9e9dcd977ac2fd736ac8578c2cf940056a30c36d627c624414c72f",
+   "bytes": 874,
+   "description": "Entradas con hash (M0 y R1)"
+  },
+  {
+   "path": "projects_audit.csv",
+   "sha256": "678ca8cc8e104e74f61eb5a31e620c508ee534afe60064998472da544de0c6b3",
+   "bytes": 2143,
+   "description": "Tabla maestra de auditoría (autores TFS normalizados; columna last_commit_date_semantics)"
+  },
+  {
+   "path": "protocols_matrix.csv",
+   "sha256": "46375fdb1fbd55e7bca941104bcf5b29ddcff828d6885faa9beb435a504077f6",
+   "bytes": 7813,
+   "description": "Matriz de protocolos por proyecto"
+  },
+  {
+   "path": "references.bib",
+   "sha256": "4c7f970a4ef696ac58a05b93bf8903598551b4f2a14ca3804d73d8b7dab334a8",
+   "bytes": 17428,
+   "description": "47 fuentes primarias nivel 3 (incl. revisión R1)"
+  },
+  {
+   "path": "report.md",
+   "sha256": "34397865458b11427669bd701c8ad77151f0c6767e30ffd9a63e37e612f59c45",
+   "bytes": 19044,
+   "description": "Informe final de X2 v1.1 (10 secciones + correcciones R1 F-1..F-4)"
+  },
+  {
+   "path": "scripts/__pycache__/audit.cpython-312.pyc",
+   "sha256": "cd9c68acc3f231377e1aecb3c7ce78d26de0b56db4120691d2a1ff08348612e7",
+   "bytes": 32998,
+   "description": "evidencia cruda de API/origen primario"
+  },
+  {
+   "path": "scripts/audit.py",
+   "sha256": "198010a7568c54bb31ac1b1213547c8edd995c55f5cd3898bf49588c15798923",
+   "bytes": 27138,
+   "description": "Script principal de auditoría (TFS_AUTHOR_CANON, DATE_SEMANTICS)"
+  },
+  {
+   "path": "scripts/fetch_missing.py",
+   "sha256": "7b733605b63c8374b07ef941ada58dead5a7a8483a5406cbcae2f72ffa104fc0",
+   "bytes": 6099,
+   "description": "Segunda pasada GitHub tras rate limit"
+  },
+  {
+   "path": "scripts/plot_commits.py",
+   "sha256": "ed9a1be7ad4938fbad6a910bcf4e2dc7ada9218a14ba0e6f58d5cdeba3400831",
+   "bytes": 2262,
+   "description": "Script de la figura commits por mes"
+  },
+  {
+   "path": "scripts/requirements.txt",
+   "sha256": "1044d83e11ecb655da97be950d51e6e89e5b3c5528bc164e2f7809e552b8fb7e",
+   "bytes": 31,
+   "description": "Dependencias Python fijadas"
+  },
+  {
+   "path": "versions.lock.yaml.propuesta",
+   "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537",
+   "bytes": 6362,
+   "description": "Propuesta de congelación v1.1 (tag_object_sha vs commit_sha)"
+  }
+ ]
+}

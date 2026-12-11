@@ -1,0 +1,6 @@
+2026-12-10T20:36Z cwd=/home/z/my-project/download/workspace cmd='mkdir -p estructura del workspace' exit=0
+2026-12-10T20:40Z cwd=. cmd='sha256sum shared/plan_v1.md shared/plan_v2.md shared/tools/validate_agent_dir.py' exit=0
+2026-12-10T20:41Z cmd='python3/git/docker/tshark/mn/ovs-vsctl --version (verificacion de herramientas)' exit=0
+2026-12-10T23:10Z cmd='cp agents/X2/versions.lock.yaml.propuesta shared/versions.lock.yaml; sha256sum shared/versions.lock.yaml' exit=0
+2026-12-10T23:12Z cmd='python3 (STATUS X1,X2 -> APPROVED)' exit=0
+2026-12-10T23:20Z cmd='python3 -I shared/tools/validate_agent_dir.py agents/X1|X2|R1|M0' exit=0

@@ -1,0 +1,2 @@
+# X8 - dependencias de los scripts (probadas con Python 3.12.16)
+matplotlib==3.9.2

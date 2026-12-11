@@ -1,0 +1,25 @@
+# R1 — bitácora de comandos (2026-12-10, UTC)
+date -u; curl -s https://api.crossref.org/works/10.1145/1868447.1868466   # sonda de conectividad
+python3 - <<PY  # integridad de manifiestos X1/X2 y existence de evidence_path (63/63, 171/171, 35/35, 43/43)
+python3 agents/R1/scripts/r1_verify_refs.py                # re-descarga en vivo de 16 entradas (semillas + seed(7))
+# (reintentos de 9 DOI restantes + arbettu2016 con backoff ante HTTP 429) -> r1_refs_rest.json
+python3 - <<PY  # literales de Chakkour/Zhu en la evidencia cruda de X1; Q5/Q13/Q14/Q10/Q16; matriz; monthly
+rm -rf /tmp/r1_repro_x1 && cp -r agents/X1/{scripts,data,figures} /tmp/r1_repro_x1/ && cd /tmp/r1_repro_x1 && python3 scripts/plot_studies_by_year.py
+sha256sum figures/studies_by_year.png ../X1/figures/studies_by_year.png   # idénticos
+curl -s -o r1_semanticscholar_probe.json -w "%{http_code}" https://api.semanticscholar.org/graph/v1/paper/search?query=...   # 429
+python3 agents/R1/scripts/r1_verify_x2_live.py             # PyPI, GitHub API (cupo), ls-remote, Maven, GitLab, docs, raw
+python3 - <<PY  # reintentos: Maven, TFS languages, onos/osken repo, drivers tree (429/403 transitorios)
+python3 - <<PY  # ODL yangtools p01 author vs committer; conteo GitLab paginado 12m (1111/15)
+python3 agents/R1/scripts/r1_bus_factor.py                 # recálculo propio (os-ken/faucet/tfs/odl + contraprueba sin bots)
+python3 agents/R1/scripts/r1_make_audits.py                # genera link_check.csv (62) y claims_audit.csv (78)
+sha256sum agents/X1/report.md agents/X2/report.md ...      # hashes de entregables revisados
+python3 /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py /home/z/my-project/download/workspace/agents/R1
+# ---- Ciclo de re-revisión 2 (v1.1) ----
+sha256sum agents/X1/{report.md,references.bib,claims.csv} agents/X2/{report.md,projects_audit.csv,claims.csv,versions.lock.yaml.propuesta}
+# X1: re-descarga independiente de 7 registros Crossref + comparación con bib v1.1 (gifre2022 20/20 con normalización BibTeX)
+# X2: recálculo propio del bus factor TFS sobre raw actualizado (9 autores, 714/1111=64.3%, bf=1)
+# X2: sondas en vivo API GitLab de author_email por identidad ambigua -> r1_v2_tfs_emails_probe.json
+# X2: contraste versions.lock v1.1 vs ls-remote del ciclo 1 (os-ken/onos objeto+commit, ryu ligero) -> OK
+python3 -I shared/tools/validate_agent_dir.py agents/X1   # OK
+python3 -I shared/tools/validate_agent_dir.py agents/X2   # OK
+python3 - <<PY  # manifiestos: X1 71/71, X2 174/174 íntegros; claims evidence_path 36/36 y 45/45

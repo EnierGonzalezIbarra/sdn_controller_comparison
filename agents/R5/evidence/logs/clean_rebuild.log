@@ -1,0 +1,11 @@
+# R5: regeneración de la entrega CVE de X8 en copia limpia (/tmp/r5_clean)
+# Copiados: scripts/*.py + evidence/nvd/*.json (+ queries_log.txt requerido por el script)
+[2026-12-11T00:00Z] python3 -I scripts/build_cve_history.py
+  -> OK: 100 filas -> cve_history.csv; resumen -> cve_counts_summary.csv
+  -> diff cve_history.csv vs agents/X8/cve_history.csv            = IDÉNTICO
+  -> diff data/processed/cve_by_year.csv                          = IDÉNTICO
+  -> diff data/processed/cve_counts_summary.csv                   = IDÉNTICO
+[2026-12-11T00:01Z] pip install -q -r scripts/requirements.txt (matplotlib 3.9.2) && python3 -I scripts/plot_cves.py
+  -> Totales incluidos: {'ryu': 9, 'os-ken': 0, 'faucet': 0, 'onos': 40, 'opendaylight': 25, 'teraflowsdn': 0}
+  -> PNG sha256 89ca0995... = idéntico al de X8
+  -> SVG difiere solo en <dc:date> y en el id de clip-path aleatorio de matplotlib (metadatos, no datos)

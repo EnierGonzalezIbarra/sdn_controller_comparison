@@ -1,0 +1,95 @@
+[audit] consulta UTC = 2026-12-10T21:54:54Z | ventana 12 meses desde 2025-12-10T21:54:54Z
+[audit] GitHub faucetsdn/ryu
+[cache] ryu_repo.json
+[warn] https://api.github.com/repos/faucetsdn/ryu/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/faucetsdn/ryu/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/faucetsdn/ryu/commits -> HTTP 403
+[cache] ryu_tags.json
+[cache] ryu_releases.json
+[audit] GitHub faucetsdn/faucet
+[cache] faucet_repo.json
+[warn] https://api.github.com/repos/faucetsdn/faucet/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/faucetsdn/faucet/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/faucetsdn/faucet/commits -> HTTP 403
+[cache] faucet_tags.json
+[cache] faucet_releases.json
+[audit] GitHub opennetworkinglab/onos
+[cache] onos_repo.json
+[warn] https://api.github.com/repos/opennetworkinglab/onos/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opennetworkinglab/onos/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opennetworkinglab/onos/commits -> HTTP 403
+[cache] onos_tags.json
+[cache] onos_releases.json
+[audit] GitHub openstack/os-ken
+[cache] os-ken_repo.json
+[warn] https://api.github.com/repos/openstack/os-ken/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/openstack/os-ken/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/openstack/os-ken/commits -> HTTP 403
+[cache] os-ken_tags.json
+[cache] os-ken_releases.json
+[audit] ODL mirror opendaylight/controller
+[warn] https://api.github.com/repos/opendaylight/controller/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/controller/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/controller/commits -> HTTP 403
+[audit] ODL mirror opendaylight/openflowplugin
+[warn] https://api.github.com/repos/opendaylight/openflowplugin/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/openflowplugin/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/openflowplugin/commits -> HTTP 403
+[audit] ODL mirror opendaylight/netconf
+[warn] https://api.github.com/repos/opendaylight/netconf/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/netconf/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/netconf/commits -> HTTP 403
+[audit] ODL mirror opendaylight/ovsdb
+[warn] https://api.github.com/repos/opendaylight/ovsdb/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/ovsdb/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/ovsdb/commits -> HTTP 403
+[audit] ODL mirror opendaylight/bgpcep
+[warn] https://api.github.com/repos/opendaylight/bgpcep/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/bgpcep/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/bgpcep/commits -> HTTP 403
+[audit] ODL mirror opendaylight/yangtools
+[warn] https://api.github.com/repos/opendaylight/yangtools/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/yangtools/commits -> 403 (rate limit), espero 10 s
+[warn] https://api.github.com/repos/opendaylight/yangtools/commits -> HTTP 403
+[cache] odl_license.json
+[cache] ryu_pypi.json
+[cache] os-ken_pypi.json
+[cache] onos_maven_metadata.xml
+[cache] tfs_project.json
+[cache] tfs_tags.json
+[cache] tfs_commits_12m_p01.json
+[cache] tfs_commits_12m_p02.json
+[cache] tfs_commits_12m_p03.json
+[cache] tfs_commits_12m_p04.json
+[cache] tfs_commits_12m_p05.json
+[cache] tfs_commits_12m_p06.json
+[cache] tfs_commits_12m_p07.json
+[cache] tfs_commits_12m_p08.json
+[cache] tfs_commits_12m_p09.json
+[cache] tfs_commits_12m_p10.json
+[cache] tfs_commits_12m_p11.json
+[cache] tfs_commits_12m_p12.json
+[cache] ryu_readme.rst
+[cache] ryu_setup.py
+[cache] osken_readme.rst
+[cache] faucet_readme.rst
+[cache] faucet_requirements.txt
+[cache] faucet_setup.py
+[cache] onos_readme.md
+[cache] onos_pom_v270.xml
+[cache] odl_downloads.html
+[cache] odl_release_notes_index.html
+[cache] tfs_docs.html
+[audit] figura escrita en /home/z/my-project/download/workspace/agents/X2/figures/commits_by_month.png
+[audit] NO VERIFICADO: {
+ "https://api.github.com/repos/faucetsdn/ryu/commits": "HTTP 403",
+ "https://api.github.com/repos/faucetsdn/faucet/commits": "HTTP 403",
+ "https://api.github.com/repos/opennetworkinglab/onos/commits": "HTTP 403",
+ "https://api.github.com/repos/openstack/os-ken/commits": "HTTP 403",
+ "https://api.github.com/repos/opendaylight/controller/commits": "HTTP 403",
+ "https://api.github.com/repos/opendaylight/openflowplugin/commits": "HTTP 403",
+ "https://api.github.com/repos/opendaylight/netconf/commits": "HTTP 403",
+ "https://api.github.com/repos/opendaylight/ovsdb/commits": "HTTP 403",
+ "https://api.github.com/repos/opendaylight/bgpcep/commits": "HTTP 403",
+ "https://api.github.com/repos/opendaylight/yangtools/commits": "HTTP 403"
+}

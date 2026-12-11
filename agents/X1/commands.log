@@ -1,0 +1,55 @@
+[2026-12-10T20:42:50Z] cwd=/home/z/my-project cmd: echo test-runlog
+[2026-12-10T20:42:50Z] exit=0
+[2026-12-10T20:43:29Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/verify_seeds.py
+[2026-12-10T20:43:29Z] exit=0
+[2026-12-10T20:44:04Z] cwd=/home/z/my-project cmd: curl -sSL -m 30 -A X1-literature-agent/1.0 https://arxiv.org/html/2609.35585v1 -o /home/z/my-project/download/workspace/agents/X1/evidence/sources/arxiv_html_2609.35585.html -w HTTP %{http_code} bytes %{size_download}\n
+[2026-12-10T20:44:04Z] exit=0
+[2026-12-10T20:44:32Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/verify_seeds.py
+[2026-12-10T20:44:32Z] exit=1
+[2026-12-10T20:45:19Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/verify_seeds.py
+[2026-12-10T20:45:19Z] exit=0
+[2026-12-10T20:46:15Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/verify_seeds.py
+[2026-12-10T20:46:15Z] exit=1
+[2026-12-10T20:48:20Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/search_refs.py
+[2026-12-10T20:48:20Z] exit=0
+[2026-12-10T20:51:21Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/retry_failed.py Q1,Q2,Q7,Q11,Q5
+[2026-12-10T20:51:21Z] exit=0
+[2026-12-10T20:55:31Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/retry_failed.py Q2,Q7
+[2026-12-10T20:55:31Z] exit=0
+[2026-12-10T20:58:37Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/retry_failed.py Q2,Q7
+[2026-12-10T20:58:37Z] exit=0
+[2026-12-10T21:00:18Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/verify_added.py
+[2026-12-10T21:00:18Z] exit=0
+[2026-12-10T21:02:26Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/gap_queries.py
+[2026-12-10T21:02:26Z] exit=0
+[2026-12-10T21:05:21Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/retry_failed.py Q13,Q15
+[2026-12-10T21:05:21Z] exit=0
+[2026-12-10T21:09:42Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/agents/X1/scripts/plot_studies_by_year.py
+[2026-12-10T21:09:42Z] exit=0
+[2026-12-10T21:14:13Z] cwd=/home/z/my-project cmd: python3 -c 
+import hashlib
+for p in ['download/workspace/tasks/X1.md','download/workspace/shared/plan_v1.md','download/workspace/shared/plan_v2.md']:
+    print(p, hashlib.sha256(open('/home/z/my-project/'+p,'rb').read()).hexdigest())
+
+[2026-12-10T21:14:13Z] exit=0
+[2026-12-10T21:15:20Z] cwd=/home/z/my-project cmd: python3 /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py /home/z/my-project/download/workspace/agents/X1
+[2026-12-10T21:15:20Z] exit=1
+[2026-12-10T21:15:47Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py /home/z/my-project/download/workspace/agents/X1
+[2026-12-10T21:15:47Z] exit=1
+[2026-12-10T21:16:50Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py /home/z/my-project/download/workspace/agents/X1
+[2026-12-10T21:16:50Z] exit=0
+[2026-12-10T21:16:50Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 (regenera manifest.json con hashes reales de todo el directorio salvo manifest.json y STATUS.json)
+[2026-12-10T21:16:50Z] exit=0
+[2026-12-10T21:16:50Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 (corrige marca de tiempo de dos entradas de commands.log) y regenera manifest.json
+[2026-12-10T21:16:50Z] exit=99
+[2026-12-10T21:17:13Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 (regenera manifest.json; validator_output.txt se deja con su contenido final)
+[2026-12-10T21:17:13Z] exit=0
+[2026-12-10T21:17:13Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py /home/z/my-project/download/workspace/agents/X1
+[2026-12-10T21:17:13Z] exit=0
+[2026-12-10T22:58:58Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: ciclo v1.1: 7 re-descargas curl -A "X1-literature-agent/1.1 (mailto:x1-agent@example.org)" https://api.crossref.org/works/<DOI> -o evidence/sources/crossref_<DOI>.v1.1.json para: 10.1109/padsw.2014.7097868, 10.1016/j.micpro.2022.104715, 10.1364/ofc.2022.m3z.15, 10.1109/JPROC.2014.2371999, 10.54361/ajmas.269112, 10.1109/netwks.2016.7751150, 10.1109/netsoft.2018.8460099 (todas HTTP 200)
+[2026-12-10T22:58:58Z] exit=0
+[2026-12-10T22:58:58Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 (aplica correcciones F-1..F-4 a references.bib; crea data/processed/corrections_v1.1.json; añade claim C-X1-036 a claims.csv; añade nota v1.1 a report.md seccion 7; actualiza seccion 8)
+[2026-12-10T22:58:58Z] exit=0
+[2026-12-10T22:58:58Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 (actualiza STATUS.json a version 1.1 y regenera manifest.json con hashes reales)
+[2026-12-10T22:58:58Z] exit=0
+[2026-12-10T22:58:58Z] cwd=/home/z/my-project/download/workspace/agents/X1 cmd: python3 -I /home/z/my-project/download/workspace/shared/tools/validate_agent_dir.py /home/z/my-project/download/workspace/agents/X1

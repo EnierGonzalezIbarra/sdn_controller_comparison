@@ -1,0 +1,37 @@
+{
+ "Lluis Gifre Renom": {
+  "id": "7a93061d",
+  "author_name": "Lluis Gifre Renom",
+  "author_email": "lluis.gifre@cttc.es",
+  "committer_name": "Lluis Gifre Renom",
+  "committer_email": "lluis.gifre@cttc.es"
+ },
+ "mansoca": {
+  "id": "427d7ccc",
+  "author_name": "mansoca",
+  "author_email": "wakbar@cttc.es",
+  "committer_name": "mansoca",
+  "committer_email": "wakbar@cttc.es"
+ },
+ "Georgios P. Katsikas": {
+  "id": "1bc18966",
+  "author_name": "Georgios P. Katsikas",
+  "author_email": "gkatsikas@ubitech.eu",
+  "committer_name": "Georgios P. Katsikas",
+  "committer_email": "gkatsikas@ubitech.eu"
+ },
+ "velazquez": {
+  "id": "9d90777a",
+  "author_name": "velazquez",
+  "author_email": "j.velamar@telefonica.com",
+  "committer_name": "Lluis Gifre Renom",
+  "committer_email": "lluis.gifre@cttc.es"
+ },
+ "Carlos Natalino": {
+  "id": "06b61398",
+  "author_name": "Carlos Natalino",
+  "author_email": "carlos.natalino@chalmers.se",
+  "committer_name": "Lluis Gifre Renom",
+  "committer_email": "lluis.gifre@cttc.es"
+ }
+}

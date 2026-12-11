@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:/openstack/os-ken/commits/master</id>
+  <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commits/master"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/openstack/os-ken/commits/master.atom"/>
+  <title>Recent Commits to os-ken:master</title>
+  <updated>2026-11-25T13:48:51Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/0315d97ea2cc8567848f0fa80cbe09c69ded36dc</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/0315d97ea2cc8567848f0fa80cbe09c69ded36dc"/>
+    <title>
+        Merge &quot;Fix TypeError in BgpProcessor thread&quot;
+    </title>
+    <updated>2026-11-25T13:48:51Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Fix TypeError in BgpProcessor thread&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/81eb4791f306d79ff8e475d23223f476fe7ec96c</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/81eb4791f306d79ff8e475d23223f476fe7ec96c"/>
+    <title>
+        Do not send oversize messages to peers
+    </title>
+    <updated>2026-11-24T21:00:42Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Do not send oversize messages to peers
+
+os-ken does not implement Extended Message (RFC 8654),
+so its outgoing limit is always 4096 octets.
+Peer._send_outgoing_route() in peer.py never checked
+UPDATE size. On eBGP export it prepends the local AS,
+so a 4093-octet input can become a 4097-octet UPDATE.
+The downstream peer then sends NOTIFICATION Bad Message
+Length and resets the session.
+
+_send_outgoing_route() now serializes the constructed
+UPDATE and checks its length. If it exceeds the limit
+of 4096, the UPDATE is not sent. A previously advertised,
+non-filtered route for that prefix is withdrawn instead,
+and adj_rib_out records the route as filtered.
+
+Closes-bug: #2175484
+Assisted-by: Claude Sonnet 5.5
+Change-Id: I1f503801b72997a48047b4854617af1dd620cb70
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/42d524ed7d10f8a16822f4edb9f5e6f831a65390</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/42d524ed7d10f8a16822f4edb9f5e6f831a65390"/>
+    <title>
+        Fix TypeError in BgpProcessor thread
+    </title>
+    <updated>2026-11-24T20:38:34Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Fix TypeError in BgpProcessor thread
+
+has_matching_leftmost() now matches only when the
+leftmost segment is an ordered AS_SEQUENCE list.
+A leftmost AS_SET has no defined leftmost AS, so it
+returns False.
+
+Closes-bug: #2175477
+Assisted-by: Claude Sonnet 5.5
+Change-Id: I6b1b8ac324a095b93da56b21f1f78bcecc019997
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/1f6cf5221c69584ed1b09cf150c2321d26486ea2</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/1f6cf5221c69584ed1b09cf150c2321d26486ea2"/>
+    <title>
+        Merge &quot;Removed some pep8 ignore directives&quot;
+    </title>
+    <updated>2026-11-18T16:17:55Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Removed some pep8 ignore directives&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/919a70fc41e811533e9a0360489fe70b9e751a6b</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/919a70fc41e811533e9a0360489fe70b9e751a6b"/>
+    <title>
+        Merge &quot;Rehome DHCP(v6) option values&quot;
+    </title>
+    <updated>2026-11-18T08:56:06Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Rehome DHCP(v6) option values&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/bfd4a3695bf8ce1224671e890583693a2a1eb606</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/bfd4a3695bf8ce1224671e890583693a2a1eb606"/>
+    <title>
+        Removed some pep8 ignore directives
+    </title>
+    <updated>2026-11-18T08:41:05Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Removed some pep8 ignore directives
+
+None of these generated any warnings, remove them.
+
+Change-Id: I543654a81c14bc30fe729a1b513ddf063b07e807
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/ea01db5c7f9e8843760b1c81fcb48b9511678c5b</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/ea01db5c7f9e8843760b1c81fcb48b9511678c5b"/>
+    <title>
+        Merge &quot;Fix broadcast event race condition&quot;
+    </title>
+    <updated>2026-11-18T08:08:20Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Fix broadcast event race condition&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/4667511d78af4b3037ee4d031eecf3bcb3dfbeb2</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/4667511d78af4b3037ee4d031eecf3bcb3dfbeb2"/>
+    <title>
+        Merge &quot;Address review comments from eventlet removal&quot;
+    </title>
+    <updated>2026-11-18T08:08:18Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Address review comments from eventlet removal&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/21882e9382a90b5cdf7d871bb8a3b4a872258eb4</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/21882e9382a90b5cdf7d871bb8a3b4a872258eb4"/>
+    <title>
+        Merge &quot;Remove eventlet support&quot;
+    </title>
+    <updated>2026-11-18T07:59:46Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Remove eventlet support&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/31820b5bea899adbd3f8548f586e619500ca4575</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/31820b5bea899adbd3f8548f586e619500ca4575"/>
+    <title>
+        Fix broadcast event race condition
+    </title>
+    <updated>2026-11-16T22:44:17Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Fix broadcast event race condition
+
+Event._wait() was checking _cond and then reading
+self._ev as two separate steps. A concurrent set() could
+swap in a new event between them, so the waiter could
+block forever.
+
+Fixed by reading self._ev into a local variable before
+checking _cond. set() sets the flag first and only then
+wakes and replaces the event, so the waiter either sees
+the flag or waits on the event that gets woken.
+
+Closes-bug: #2174671
+Assisted-by: Claude Sonnet 5.5
+Change-Id: I584cb4b79d807410cc9a7f51ab0361ce75eefacb
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/3bb98eb931d2c510c45264d59f7e0f4321bc31c7</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/3bb98eb931d2c510c45264d59f7e0f4321bc31c7"/>
+    <title>
+        Address review comments from eventlet removal
+    </title>
+    <updated>2026-11-16T21:26:37Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Address review comments from eventlet removal
+
+Instead of muddying the eventlet removal patch, address
+review comments separately.
+
+os_ken.base.app_manager.AppManager.run_apps() was calling
+thread.kill() when it should be calling the HubThread
+code instead, namely hub.kill(thread). Bug 2167375.
+
+Class LoggingWrapper() was never used, removed.
+
+Class Timeout() was calling self.timer.cancel() without
+checking if self.timer had been initialized. Fixed.
+
+os_ken.lib.hub.kill() was just returning, it should be
+calling thread.cancel() instead, which can be over-ridden
+by an implementation of the class. In this case we just
+moved the code, a follow-on will have to address
+stopping the thread correctly in the base class.
+
+TrivialFix
+
+Partial-bug: #2167375
+Change-Id: I096bd49aa830f4d210eaf46a37312c27b9a2f30b
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/c3c08a00cc01ff68246e0ffbf09bca544468ad13</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/c3c08a00cc01ff68246e0ffbf09bca544468ad13"/>
+    <title>
+        Remove eventlet support
+    </title>
+    <updated>2026-11-16T19:47:15Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Remove eventlet support
+
+Remove all remaining `eventlet`/`greenlet` remnants from
+the os-ken codebase now that `native` threading is the only
+supported hub backend.
+
+**Core library changes**
+- `os_ken/lib/hub.py`: Removed the `eventlet`-based branch
+   entirely and flattened the module to a single `native`
+   implementation. Also fixed two latent bugs that had never
+   been exercised by tests (since the native test classes were
+   previously untested stubs):
+  - `TaskExit` was aliased to the built-in `Exception`, which
+    silently swallowed *all* exceptions raised in spawned threads.
+    It is now a dedicated `TaskExit` exception class.
+  - `getcurrent` was being called (`threading.current_thread()`)
+    instead of referenced as a callable (`threading.current_thread`).
+  - `spawn_after` now returns a `HubTimer` (subclassing
+    `threading.Timer`) with proper error handling/`.wait()`
+    semantics, matching `spawn`&amp;#39;s `HubThread`.
+- `os_ken/services/protocols/bgp/utils/__init__.py` / `evtlet.py`:
+  Removed the eventlet/native branch and deleted the now-dead
+  `evtlet.py` (superseded entirely by `thrding.py`).
+- `os_ken/services/protocols/vrrp/sample_router.py`: Replaced
+  direct `greenlet.GreenletExit` usage/import with `hub.TaskExit`.
+- Cleaned up stale comments referencing eventlet/greenlets in
+  `controller/controller.py`, `bgp/peer.py`, and `ovsdb/client.py`.
+- `requirements.txt`: dropped the `eventlet` dependency.
+- Docs (`library_bgp_speaker.rst`, `os_ken_app_api.rst`): removed
+  eventlet-specific example code and references.
+- Added a release note documenting the removal.
+
+Assisted-by: Claude Sonnet 5
+Change-Id: I3e2cfc212f5e89e95ccf6db4c8b7c048e51c29f0
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/853f8979f85e4ef461299d4c132256394b9bfa89</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/853f8979f85e4ef461299d4c132256394b9bfa89"/>
+    <title>
+        Merge &quot;Give the native spawn_after() thread a wait()&quot;
+    </title>
+    <updated>2026-11-16T17:11:21Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Give the native spawn_after() thread a wait()&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/128fc2b334461f069a7fc848f379fb720b3039d9</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/128fc2b334461f069a7fc848f379fb720b3039d9"/>
+    <title>
+        Rehome DHCP(v6) option values
+    </title>
+    <updated>2026-11-12T06:28:18Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/2117851?s=30&amp;v=4"/>
+    <author>
+      <name>brianphaley</name>
+      <uri>https://github.com/brianphaley</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Rehome DHCP(v6) option values
+
+These were added to neutron as part of the distributed
+DHCP extension work with a comment to add to os-ken.
+Tried to use names as specified in the various RFCs.
+
+TrivialFix
+
+Change-Id: I3f1379d064c8c7d82bea37633893e30dea486e6d
+Signed-off-by: Brian Haley &amp;lt;haleyb.dev@gmail.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/f1fddc4f13ac10e083fbbd2ca85b40c41e667153</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/f1fddc4f13ac10e083fbbd2ca85b40c41e667153"/>
+    <title>
+        Merge &quot;Make the native getcurrent a function&quot;
+    </title>
+    <updated>2026-11-09T13:05:56Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Make the native getcurrent a function&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/2b56e6723bb4973dc878d097d0981851f29325d4</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/2b56e6723bb4973dc878d097d0981851f29325d4"/>
+    <title>
+        Merge &quot;Run the thread management tests with the native hub&quot;
+    </title>
+    <updated>2026-11-09T13:05:55Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Run the thread management tests with the native hub&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/6c3cda55d84f107b6ba1f3aa5e9b51b6b3b76037</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/6c3cda55d84f107b6ba1f3aa5e9b51b6b3b76037"/>
+    <title>
+        Merge &quot;Keep the native event loop running on a handler exception&quot;
+    </title>
+    <updated>2026-11-09T13:05:17Z</updated>
+    <media:thumbnail height="30" width="30" url="https://2.gravatar.com/avatar/b224de0c28edba2af38b264816c3d1ce?d=https%3A%2F%2Fgithub.githubassets.com%2Fimages%2Fgravatars%2Fgravatar-user-420.png&amp;r=g&amp;s=30"/>
+    <author>
+      <name></name>
+      <email>zuul@review.opendev.org</email>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Merge &amp;quot;Keep the native event loop running on a handler exception&amp;quot;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/c25ec22d2af095f2b2661d127cd30d3c30e7348f</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/c25ec22d2af095f2b2661d127cd30d3c30e7348f"/>
+    <title>
+        Give the native spawn_after() thread a wait()
+    </title>
+    <updated>2026-11-06T09:19:45Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1382001?s=30&amp;v=4"/>
+    <author>
+      <name>arnaudmorin</name>
+      <uri>https://github.com/arnaudmorin</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Give the native spawn_after() thread a wait()
+
+With the native hub, spawn_after() returns a threading.Timer, which has
+no wait(), unlike the threads spawn() returns and the eventlet
+greenthreads. Return a Timer that has one, joining it as the native
+HubThread.wait() does.
+
+Change-Id: Iddaa3c879cb7800d7fcd9898696a2f6255973633
+Signed-off-by: Arnaud Morin &amp;lt;arnaud.morin@ovhcloud.com&amp;gt;
+Assisted-by: Claude Opus 5.5 &amp;lt;noreply@anthropic.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/3bf6ae1f7eda814fe6fb7941684836e9ed0b3df6</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/3bf6ae1f7eda814fe6fb7941684836e9ed0b3df6"/>
+    <title>
+        Make the native getcurrent a function
+    </title>
+    <updated>2026-11-06T09:19:45Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1382001?s=30&amp;v=4"/>
+    <author>
+      <name>arnaudmorin</name>
+      <uri>https://github.com/arnaudmorin</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Make the native getcurrent a function
+
+The native hub set getcurrent to the result of
+threading.current_thread(), the thread that imported the hub, instead
+of the function, so every hub.getcurrent() call raised TypeError, as in
+os_ken.topology.dumper.
+
+Change-Id: I24945c766e7f0824d3ecab22e906c2bda30f6543
+Signed-off-by: Arnaud Morin &amp;lt;arnaud.morin@ovhcloud.com&amp;gt;
+Assisted-by: Claude Opus 5.5 &amp;lt;noreply@anthropic.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/7015c172f4fe6168629cb7653a712e3e26fc692a</id>
+    <link type="text/html" rel="alternate" href="https://github.com/openstack/os-ken/commit/7015c172f4fe6168629cb7653a712e3e26fc692a"/>
+    <title>
+        Run the thread management tests with the native hub
+    </title>
+    <updated>2026-11-06T09:19:45Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1382001?s=30&amp;v=4"/>
+    <author>
+      <name>arnaudmorin</name>
+      <uri>https://github.com/arnaudmorin</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Run the thread management tests with the native hub
+
+TestThreadManagementNative only overrides setUp(), so no thread
+management test ran with the native hub.
+
+Add them to the class directly rather than inheriting from the eventlet
+one, which will be dropped. Three fail, and are expected to until fixed:
+- getcurrent is the thread that imported the hub, not a function.
+- The thread spawn_after() returns has no wait().
+- wait() does not raise the exception that ended a thread spawned with
+  raise_error=True, as eventlet does.
+
+Change-Id: I010aea46125c9afa33a2170ed56584bc6fc39c74
+Signed-off-by: Arnaud Morin &amp;lt;arnaud.morin@ovhcloud.com&amp;gt;
+Assisted-by: Claude Opus 5.5 &amp;lt;noreply@anthropic.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+</feed>

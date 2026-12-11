@@ -1,0 +1,2051 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenFlow Plugin Operation &mdash; ODL OpenFlowPlugin master documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=30d551ce"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Flow Examples" href="flow-examples.html" />
+    <link rel="prev" title="OpenFlow Plugin Installation" href="installation.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="odl-openflowplugin" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/users/operation.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: white" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            ODL OpenFlowPlugin
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Openflowplugin User Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Operation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#openflow-topology">OpenFlow Topology</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#retrieving-topology-details-by-using-restconf">Retrieving topology details by using RESTCONF</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#openflow-statistics">OpenFlow Statistics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-node-inventory-data">Example of node inventory data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-port-description-and-port-statistics">Example of port description and port statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-flow-table-and-aggregated-statistics">Example of flow table and aggregated statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-flow-description-and-flow-statistics">Example of flow description and flow statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-group-description-and-group-statistics">Example of group description and group statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-meter-description-and-meter-statistics">Example of meter description and meter statistics</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#openflow-programming">OpenFlow Programming</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-flow-programming-by-using-config-datastore">Example of flow programming by using config datastore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deleting-flows-from-config-datastore">Deleting flows from config datastore:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-flow-programming-by-using-rpc-operation">Example of flow programming by using RPC operation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deleting-flows-from-switch-using-rpc-operation">Deleting flows from switch using RPC operation:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-a-group-programming-by-using-config-datastore">Example of a group programming by using config datastore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deleting-groups-from-config-datastore">Deleting groups from config datastore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#example-of-a-meter-programming-by-using-config-datastore">Example of a meter programming by using config datastore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deleting-meters-from-config-datastore">Deleting meters from config datastore</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#flow-id-match-function">Flow ID match function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#openflow-clustering">OpenFlow clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verifying-the-eos-owner-and-candidates-by-using-restconf">Verifying the EOS owner and candidates by using RESTCONF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-the-openflow-plugin">Configuring the OpenFlow Plugin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-openflow-tls">Configuring OpenFlow TLS</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tls-concepts">TLS Concepts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generate-controller-private-key-and-certificate">Generate Controller Private Key and Certificate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#create-controller-key-stores">Create Controller Key Stores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#enable-controller-tls">Enable Controller TLS</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="flow-examples.html">Flow examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../devs/index.html">Openflowplugin Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../specs/index.html">Openflowplugin Design Specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../testplans/index.html">Openflowplugin Test Plans</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: white" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">ODL OpenFlowPlugin</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Openflowplugin User Guides</a></li>
+      <li class="breadcrumb-item active">OpenFlow Plugin Operation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/users/operation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="openflow-plugin-operation">
+<span id="ofp-operation"></span><h1>OpenFlow Plugin Operation<a class="headerlink" href="#openflow-plugin-operation" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The OpenFlow standard describes a communications protocol that allows
+an external application, such as an SDN Controller, to access and
+configure the forwarding plane of a network device normally called
+the OpenFlow-enabled switch.</p>
+<p>The switch and the controller communicate by exchanging OpenFlow
+protocol messages, which the controller uses to add, modify, and delete
+flows in the switch. By using OpenFlow, it is possible to control
+various aspects of the network, such as traffic forwarding, topology
+discovery, Quality of Service, and so on.</p>
+<p>For more information about OpenFlow, refer to the Open Networking
+Foundation website <a class="reference external" href="https://www.opennetworking.org/software-defined-standards/specifications">openflow-specs</a>.</p>
+<p>The OpenFlow Plugin provides the following RESTCONF APIs:</p>
+<ul class="simple">
+<li><p>OpenFlow Topology</p></li>
+<li><p>OpenFlow Statistics</p></li>
+<li><p>OpenFlow Programming</p></li>
+</ul>
+</section>
+<section id="openflow-topology">
+<h2>OpenFlow Topology<a class="headerlink" href="#openflow-topology" title="Link to this heading"></a></h2>
+<p>The controller provides a centralized logical view of the OpenFlow network.</p>
+<p>The controller uses Link Layer Discovery Protocol (LLDP) messages to discover
+the links between the connected OpenFlow devices. The topology manager
+stores and manages the information (nodes and links) in the controller
+data stores.</p>
+<p>This works as follows:</p>
+<ul class="simple">
+<li><p>LLDP speaker application sends LLDP packets to all the node connectors of
+all the switches that are connected.</p></li>
+<li><p>LLDP speaker application also monitors status events for a node connector.
+If the status of a node connector for the connected switch changes from up
+to down, the LLDP speaker does not send packets out to that node connector.
+If the status changes from down to up, the LLDP speaker sends packets to
+that node connector.</p></li>
+<li><p>The LLDP discovery application monitors the LLDP packets that are sent by a
+switch to the controller and notifies the topology manager of a new
+link-discovery event. The information includes: source node, source node
+connector, destination node, and destination node connector, from the
+received LLDP packets.</p></li>
+<li><p>The LLDP discovery application also checks for an expired link and notifies
+the topology manager. A link expires when it does not receive an update from
+the switch for the three LLDP speaker cycles.</p></li>
+</ul>
+<section id="retrieving-topology-details-by-using-restconf">
+<h3>Retrieving topology details by using RESTCONF<a class="headerlink" href="#retrieving-topology-details-by-using-restconf" title="Link to this heading"></a></h3>
+<p>You can retrieve OpenFlow topology information (nodes and links) from the
+controller by sending a RESTCONF request. The controller fetches the topology
+data from the operational datastore and returns it in response to the RESTCONF
+request.</p>
+<p>To view the topology data for all the connected nodes, send the following
+request to the controller:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/network-topology:network-topology/topology/flow:1</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/network-topology:network-topology/topology=flow%3A1?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;topology xmlns="urn:TBD:params:xml:ns:yang:network-topology"&gt;
+    &lt;topology-id&gt;flow: 1&lt;/topology-id&gt;
+    &lt;node&gt;
+        &lt;node-id&gt;openflow: 2&lt;/node-id&gt;
+        &lt;termination-point&gt;
+            &lt;tp-id&gt;openflow: 2: 2&lt;/tp-id&gt;
+            &lt;inventory-node-connector-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 2']/a:node-connector[a:id='openflow: 2: 2']
+        &lt;/inventory-node-connector-ref&gt;
+        &lt;/termination-point&gt;
+        &lt;termination-point&gt;
+            &lt;tp-id&gt;openflow: 2: 1&lt;/tp-id&gt;
+            &lt;inventory-node-connector-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 2']/a:node-connector[a:id='openflow: 2: 1']
+        &lt;/inventory-node-connector-ref&gt;
+        &lt;/termination-point&gt;
+        &lt;termination-point&gt;
+            &lt;tp-id&gt;openflow: 2:LOCAL&lt;/tp-id&gt;
+            &lt;inventory-node-connector-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 2']/a:node-connector[a:id='openflow: 2:LOCAL']
+        &lt;/inventory-node-connector-ref&gt;
+        &lt;/termination-point&gt;
+        &lt;inventory-node-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 2']
+        &lt;/inventory-node-ref&gt;
+    &lt;/node&gt;
+    &lt;node&gt;
+        &lt;node-id&gt;openflow: 1&lt;/node-id&gt;
+        &lt;termination-point&gt;
+            &lt;tp-id&gt;openflow: 1: 1&lt;/tp-id&gt;
+            &lt;inventory-node-connector-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 1']/a:node-connector[a:id='openflow: 1: 1']
+        &lt;/inventory-node-connector-ref&gt;
+        &lt;/termination-point&gt;
+        &lt;termination-point&gt;
+            &lt;tp-id&gt;openflow: 1:LOCAL&lt;/tp-id&gt;
+            &lt;inventory-node-connector-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 1']/a:node-connector[a:id='openflow: 1:LOCAL']
+        &lt;/inventory-node-connector-ref&gt;
+        &lt;/termination-point&gt;
+        &lt;termination-point&gt;
+            &lt;tp-id&gt;openflow: 1: 2&lt;/tp-id&gt;
+            &lt;inventory-node-connector-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 1']/a:node-connector[a:id='openflow: 1: 2']
+        &lt;/inventory-node-connector-ref&gt;
+        &lt;/termination-point&gt;
+        &lt;inventory-node-ref xmlns="urn:opendaylight:model:topology:inventory" xmlns:a="urn:opendaylight:inventory"&gt;/a:nodes/a:node[a:id='openflow: 1']
+    &lt;/inventory-node-ref&gt;
+    &lt;/node&gt;
+    &lt;link&gt;
+        &lt;link-id&gt;openflow:1:2&lt;/link-id&gt;
+        &lt;destination&gt;
+            &lt;dest-tp&gt;openflow:2:2&lt;/dest-tp&gt;
+            &lt;dest-node&gt;openflow:2&lt;/dest-node&gt;
+        &lt;/destination&gt;
+        &lt;source&gt;
+            &lt;source-node&gt;openflow:1&lt;/source-node&gt;
+            &lt;source-tp&gt;openflow:1:2&lt;/source-tp&gt;
+        &lt;/source&gt;
+    &lt;/link&gt;
+    &lt;link&gt;
+        &lt;link-id&gt;openflow:2:2&lt;/link-id&gt;
+        &lt;destination&gt;
+            &lt;dest-tp&gt;openflow:1:2&lt;/dest-tp&gt;
+            &lt;dest-node&gt;openflow:1&lt;/dest-node&gt;
+        &lt;/destination&gt;
+        &lt;source&gt;
+            &lt;source-node&gt;openflow:2&lt;/source-node&gt;
+            &lt;source-tp&gt;openflow:2:2&lt;/source-tp&gt;
+        &lt;/source&gt;
+    &lt;/link&gt;
+&lt;/topology&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+    "topology": [
+        {
+            "topology-id": "flow:1",
+            "node": [
+                {
+                    "node-id": "openflow:2",
+                    "termination-point": [
+                        {
+                            "tp-id": "openflow:2:2",
+                            "opendaylight-topology-inventory:inventory-node-connector-ref":
+                            "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:2']/opendaylight-inventory:node-connector[opendaylight-inventory:id='openflow:2:2']"
+                        },
+                        {
+                            "tp-id": "openflow:2:1",
+                            "opendaylight-topology-inventory:inventory-node-connector-ref":
+                            "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:2']/opendaylight-inventory:node-connector[opendaylight-inventory:id='openflow:2:1']"
+                        },
+                        {
+                            "tp-id": "openflow:2:LOCAL",
+                            "opendaylight-topology-inventory:inventory-node-connector-ref":
+                            "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:2']/opendaylight-inventory:node-connector[opendaylight-inventory:id='openflow:2:LOCAL']"
+                        }
+                    ],
+                    "opendaylight-topology-inventory:inventory-node-ref": "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:2']"
+                },
+                {
+                    "node-id": "openflow:1",
+                    "termination-point": [
+                        {
+                            "tp-id": "openflow:1:1",
+                            "opendaylight-topology-inventory:inventory-node-connector-ref":
+                            "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:1']/opendaylight-inventory:node-connector[opendaylight-inventory:id='openflow:1:1']"
+                        },
+                        {
+                            "tp-id": "openflow:1:LOCAL",
+                            "opendaylight-topology-inventory:inventory-node-connector-ref":
+                            "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:1']/opendaylight-inventory:node-connector[opendaylight-inventory:id='openflow:1:LOCAL']"
+                        },
+                        {
+                            "tp-id": "openflow:1:2",
+                            "opendaylight-topology-inventory:inventory-node-connector-ref":
+                            "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:1']/opendaylight-inventory:node-connector[opendaylight-inventory:id='openflow:1:2']"
+                        }
+                    ],
+                    "opendaylight-topology-inventory:inventory-node-ref": "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:1']"
+                }
+            ],
+            "link": [
+                {
+                    "link-id": "openflow:1:2",
+                    "destination": {
+                        "dest-tp": "openflow:2:2",
+                        "dest-node": "openflow:2"
+                    },
+                    "source": {
+                        "source-node": "openflow:1",
+                        "source-tp": "openflow:1:2"
+                    }
+                },
+                {
+                    "link-id": "openflow:2:2",
+                    "destination": {
+                        "dest-tp": "openflow:1:2",
+                        "dest-node": "openflow:1"
+                    },
+                    "source": {
+                        "source-node": "openflow:2",
+                         "source-tp": "openflow:2:2"
+                        }
+                }
+            ]
+        }
+    ]
+}
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the OpenFlow node is represented as openflow:1
+where 1 is the datapath ID of the OpenFlow-enabled device.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the OpenFlow node connector is represented as
+openflow:1:2 where 1 is the datapath ID and 2 is the port ID of the
+OpenFlow-enabled device.</p>
+</div>
+</section>
+</section>
+<section id="openflow-statistics">
+<h2>OpenFlow Statistics<a class="headerlink" href="#openflow-statistics" title="Link to this heading"></a></h2>
+<p>The controller provides the following information for the connected
+OpenFlow devices:</p>
+<p><strong>Inventory information:</strong></p>
+<ul class="simple">
+<li><p><strong>Node description:</strong> Description of the OpenFlow-enabled device, such as
+the switch manufacturer, hardware revision, software revision, serial number,
+and so on.</p></li>
+<li><p><strong>Flow table features:</strong> Features supported by flow tables of the switch.</p></li>
+<li><p><strong>Port description:</strong> Properties supported by each node connector of the
+node.</p></li>
+<li><p><strong>Group features:</strong> Features supported by the group table of the switch.</p></li>
+<li><p><strong>Meter features:</strong> Features supported by the meter table of the switch.</p></li>
+</ul>
+<p><strong>Statistics:</strong></p>
+<ul class="simple">
+<li><p><strong>Individual flow statistics:</strong> Statistics related to individual flow
+installed in the flow table.</p></li>
+<li><p><strong>Aggregate flow statistics:</strong> Statistics related to aggregate flow for
+each table level.</p></li>
+<li><p><strong>Flow table statistics:</strong> Statistics related to the individual flow table
+of the switch.</p></li>
+<li><p><strong>Port statistics:</strong> Statistics related to all node connectors of the node.</p></li>
+<li><p><strong>Group description:</strong> Description of the groups installed in the switch
+group table.</p></li>
+<li><p><strong>Group statistics:</strong> Statistics related to an individual group installed
+in the group table.</p></li>
+<li><p><strong>Meter configuration:</strong> Statistics related to the configuration of the
+meters installed in the switch meter table.</p></li>
+<li><p><strong>Meter statistics:</strong> Statistics related to an individual meter installed
+in the switch meter table.</p></li>
+<li><p><strong>Queue statistics:</strong> Statistics related to the queues created on each
+node connector of the switch.</p></li>
+</ul>
+<p>The controller fetches both inventory and statistics information whenever a
+node connects to the controller. After that the controller fetches statistics
+periodically within a time interval of three seconds. The controller augments
+inventory information and statistics fetched from each connected node to its
+respective location in the operational data store. The controller also cleans
+the stale statistics at periodic intervals.</p>
+<p>You can retrieve the inventory information (nodes, ports, and tables) and
+statistics (ports, flows, groups and meters) by sending a RESTCONF request.
+The controller fetches the inventory data from the operational data store
+and returns it in response to the RESTCONF request.</p>
+<p>The following sections provide a few examples for retrieving inventory and
+statistics information.</p>
+<section id="example-of-node-inventory-data">
+<h3>Example of node inventory data<a class="headerlink" href="#example-of-node-inventory-data" title="Link to this heading"></a></h3>
+<p>To view the inventory data of a connected node, send the following request to
+the controller:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/opendaylight-inventory:nodes/node/openflow:1</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;node xmlns="urn:opendaylight:inventory"&gt;
+     &lt;id&gt;openflow:1&lt;/id&gt;
+     &lt;serial-number xmlns="urn:opendaylight:flow:inventory"&gt;None&lt;/serial-number&gt;
+     &lt;port-number xmlns="urn:opendaylight:flow:inventory"&gt;45170&lt;/port-number&gt;
+     &lt;description xmlns="urn:opendaylight:flow:inventory"&gt;None&lt;/description&gt;
+     &lt;hardware xmlns="urn:opendaylight:flow:inventory"&gt;Open vSwitch&lt;/hardware&gt;
+     &lt;manufacturer xmlns="urn:opendaylight:flow:inventory"&gt;Nicira, Inc.&lt;/manufacturer&gt;
+     &lt;switch-features xmlns="urn:opendaylight:flow:inventory"&gt;
+         &lt;max_tables&gt;254&lt;/max_tables&gt;
+         &lt;capabilities&gt;flow-feature-capability-queue-stats&lt;/capabilities&gt;
+         &lt;capabilities&gt;flow-feature-capability-flow-stats&lt;/capabilities&gt;
+         &lt;capabilities&gt;flow-feature-capability-port-stats&lt;/capabilities&gt;
+         &lt;capabilities&gt;flow-feature-capability-table-stats&lt;/capabilities&gt;
+         &lt;max_buffers&gt;256&lt;/max_buffers&gt;
+     &lt;/switch-features&gt;
+
+   --- Omitted output —--
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "opendaylight-inventory:nodes": {
+         "node": [
+             {
+                 "id": "openflow:1",
+                 "flow-node-inventory:serial-number": "None",
+                 "flow-node-inventory:port-number": 45170,
+                 "flow-node-inventory:description": "None",
+                 "flow-node-inventory:hardware": "Open vSwitch",
+                 "flow-node-inventory:manufacturer": "Nicira, Inc.",
+                 "flow-node-inventory:switch-features": {
+                     "max_tables": 254,
+                     "capabilities": [
+                         "flow-node-inventory:flow-feature-capability-queue-stats",
+                         "flow-node-inventory:flow-feature-capability-flow-stats",
+                         "flow-node-inventory:flow-feature-capability-port-stats",
+                         "flow-node-inventory:flow-feature-capability-table-stats"
+                     ],
+                     "max_buffers": 256
+                 },
+                 "flow-node-inventory:software": "2.0.2",
+                 "flow-node-inventory:ip-address": "192.168.56.106",
+                 "flow-node-inventory:table": [
+                     {
+                         "id": 88,
+                         "opendaylight-flow-table-statistics:flow-table-statistics": {
+                             "packets-looked-up": "0",
+                             "active-flows": 0,
+                             "packets-matched": "0"
+                         }
+                     },
+
+   --- Omitted output —--
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the OpenFlow node is represented as openflow:1
+where 1 is the datapath ID of the OpenFlow-enabled device.</p>
+</div>
+</section>
+<section id="example-of-port-description-and-port-statistics">
+<h3>Example of port description and port statistics<a class="headerlink" href="#example-of-port-description-and-port-statistics" title="Link to this heading"></a></h3>
+<p>To view the port description and port statistics of a connected node, send the
+following request to the controller:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/opendaylight-inventory:nodes/node/openflow:1/node-connector/openflow:1:2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/node-connector=openflow%3A1%3A2?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-2-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-2-2-0" name="2-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-2-2-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-2-2-1" name="2-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-2-2-0" class="sphinx-tabs-panel" id="panel-2-2-0" name="2-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;node-connector xmlns="urn:opendaylight:inventory"&gt;
+    &lt;id&gt;openflow:1:2&lt;/id&gt;
+    &lt;supported xmlns="urn:opendaylight:flow:inventory"&gt;&lt;/supported&gt;
+    &lt;peer-features xmlns="urn:opendaylight:flow:inventory"&gt;&lt;/peer-features&gt;
+    &lt;port-number xmlns="urn:opendaylight:flow:inventory"&gt;2&lt;/port-number&gt;
+    &lt;hardware-address xmlns="urn:opendaylight:flow:inventory"&gt;4e:92:4a:c8:4c:fa&lt;/hardware-address&gt;
+    &lt;current-feature xmlns="urn:opendaylight:flow:inventory"&gt;ten-gb-fd copper&lt;/current-feature&gt;
+    &lt;maximum-speed xmlns="urn:opendaylight:flow:inventory"&gt;0&lt;/maximum-speed&gt;
+    &lt;reason xmlns="urn:opendaylight:flow:inventory"&gt;update&lt;/reason&gt;
+    &lt;configuration xmlns="urn:opendaylight:flow:inventory"&gt;&lt;/configuration&gt;
+    &lt;advertised-features xmlns="urn:opendaylight:flow:inventory"&gt;&lt;/advertised-features&gt;
+    &lt;current-speed xmlns="urn:opendaylight:flow:inventory"&gt;10000000&lt;/current-speed&gt;
+    &lt;name xmlns="urn:opendaylight:flow:inventory"&gt;s1-eth2&lt;/name&gt;
+    &lt;state xmlns="urn:opendaylight:flow:inventory"&gt;
+        &lt;link-down&gt;false&lt;/link-down&gt;
+        &lt;blocked&gt;false&lt;/blocked&gt;
+        &lt;live&gt;true&lt;/live&gt;
+    &lt;/state&gt;
+    &lt;flow-capable-node-connector-statistics xmlns="urn:opendaylight:port:statistics"&gt;
+        &lt;receive-errors&gt;0&lt;/receive-errors&gt;
+        &lt;packets&gt;
+            &lt;transmitted&gt;444&lt;/transmitted&gt;
+            &lt;received&gt;444&lt;/received&gt;
+        &lt;/packets&gt;
+        &lt;receive-over-run-error&gt;0&lt;/receive-over-run-error&gt;
+        &lt;transmit-drops&gt;0&lt;/transmit-drops&gt;
+        &lt;collision-count&gt;0&lt;/collision-count&gt;
+        &lt;receive-frame-error&gt;0&lt;/receive-frame-error&gt;
+        &lt;bytes&gt;
+            &lt;transmitted&gt;37708&lt;/transmitted&gt;
+            &lt;received&gt;37708&lt;/received&gt;
+        &lt;/bytes&gt;
+        &lt;receive-drops&gt;0&lt;/receive-drops&gt;
+        &lt;transmit-errors&gt;0&lt;/transmit-errors&gt;
+        &lt;duration&gt;
+            &lt;second&gt;2181&lt;/second&gt;
+            &lt;nanosecond&gt;550000000&lt;/nanosecond&gt;
+        &lt;/duration&gt;
+        &lt;receive-crc-error&gt;0&lt;/receive-crc-error&gt;
+    &lt;/flow-capable-node-connector-statistics&gt;
+&lt;/node-connector&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-2-1" class="sphinx-tabs-panel" hidden="true" id="panel-2-2-1" name="2-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "node-connector": [
+         {
+             "id": "openflow:1:2",
+             "flow-node-inventory:hardware-address": "ca:56:91:bf:07:c9",
+             "flow-node-inventory:supported": "",
+             "flow-node-inventory:peer-features": "",
+             "flow-node-inventory:advertised-features": "",
+             "flow-node-inventory:name": "s1-eth2",
+             "flow-node-inventory:port-number": 2,
+             "flow-node-inventory:current-speed": 10000000,
+             "flow-node-inventory:configuration": "",
+             "flow-node-inventory:current-feature": "ten-gb-fd copper",
+             "flow-node-inventory:maximum-speed": 0,
+             "flow-node-inventory:state": {
+                 "blocked": false,
+                 "link-down": false,
+                 "live": false
+             },
+             "opendaylight-port-statistics:flow-capable-node-connector-statistics": {
+                 "packets": {
+                     "transmitted": 203,
+                     "received": 203
+                 },
+                 "receive-frame-error": 0,
+                 "collision-count": 0,
+                 "receive-errors": 0,
+                 "transmit-errors": 0,
+                 "bytes": {
+                     "transmitted": 17255,
+                     "received": 17255
+                 },
+                 "receive-crc-error": 0,
+                 "duration": {
+                     "nanosecond": 246000000,
+                     "second": 1008
+                 },
+                 "receive-drops": 0,
+                 "transmit-drops": 0,
+                 "receive-over-run-error": 0
+             }
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the OpenFlow node connector is represented as
+openflow:1:2 where 1 is the datapath ID and 2 is the port ID of the
+OpenFlow-enabled device.</p>
+</div>
+</section>
+<section id="example-of-flow-table-and-aggregated-statistics">
+<span id="example-of-table-statistics"></span><h3>Example of flow table and aggregated statistics<a class="headerlink" href="#example-of-flow-table-and-aggregated-statistics" title="Link to this heading"></a></h3>
+<p>To view the flow table and flow aggregated statistics for a connected node,
+send the following request to the controller:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/opendaylight-inventory:nodes/node/openflow:1/table/0/</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/table=0?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-3-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-3-3-0" name="3-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-3-3-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-3-3-1" name="3-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-3-3-0" class="sphinx-tabs-panel" id="panel-3-3-0" name="3-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;table xmlns="urn:opendaylight:flow:inventory"&gt;
+     &lt;id&gt;0&lt;/id&gt;
+     &lt;flow-table-statistics xmlns="urn:opendaylight:flow:table:statistics"&gt;
+         &lt;packets-looked-up&gt;1570&lt;/packets-looked-up&gt;
+         &lt;active-flows&gt;1&lt;/active-flows&gt;
+         &lt;packets-matched&gt;1570&lt;/packets-matched&gt;
+     &lt;/flow-table-statistics&gt;
+     &lt;flow&gt;
+         &lt;id&gt;#UF$TABLE*0-1&lt;/id&gt;
+         &lt;table_id&gt;0&lt;/table_id&gt;
+         &lt;flow-statistics xmlns="urn:opendaylight:flow:statistics"&gt;
+             &lt;duration&gt;
+                 &lt;second&gt;4004&lt;/second&gt;
+                 &lt;nanosecond&gt;706000000&lt;/nanosecond&gt;
+             &lt;/duration&gt;
+             &lt;packet-count&gt;786&lt;/packet-count&gt;
+             &lt;byte-count&gt;66810&lt;/byte-count&gt;
+         &lt;/flow-statistics&gt;
+         &lt;priority&gt;0&lt;/priority&gt;
+         &lt;hard-timeout&gt;0&lt;/hard-timeout&gt;
+         &lt;match/&gt;
+         &lt;cookie_mask&gt;0&lt;/cookie_mask&gt;
+         &lt;cookie&gt;10&lt;/cookie&gt;
+         &lt;flags&gt;SEND_FLOW_REM&lt;/flags&gt;
+         &lt;instructions&gt;
+             &lt;instruction&gt;
+                 &lt;order&gt;0&lt;/order&gt;
+                 &lt;apply-actions&gt;
+                     &lt;action&gt;
+                         &lt;order&gt;0&lt;/order&gt;
+                         &lt;output-action&gt;
+                             &lt;output-node-connector&gt;CONTROLLER&lt;/output-node-connector&gt;
+                             &lt;max-length&gt;65535&lt;/max-length&gt;
+                         &lt;/output-action&gt;
+                     &lt;/action&gt;
+                 &lt;/apply-actions&gt;
+             &lt;/instruction&gt;
+         &lt;/instructions&gt;
+         &lt;idle-timeout&gt;0&lt;/idle-timeout&gt;
+     &lt;/flow&gt;
+ &lt;/table&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-3-1" class="sphinx-tabs-panel" hidden="true" id="panel-3-3-1" name="3-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:table": [
+         {
+             "id": 0,
+             "opendaylight-flow-table-statistics:flow-table-statistics": {
+                 "packets-looked-up": 1581,
+                 "active-flows": 1,
+                 "packets-matched": 1581
+             },
+             "flow": [
+                 {
+                     "id": "#UF$TABLE*0-1",
+                     "table_id": 0,
+                     "opendaylight-flow-statistics:flow-statistics": {
+                         "duration": {
+                             "second": 4056,
+                             "nanosecond": 4000000
+                         },
+                         "packet-count": 797,
+                         "byte-count": 67745
+                     },
+                     "priority": 0,
+                     "hard-timeout": 0,
+                     "cookie_mask": 0,
+                     "cookie": 10,
+                     "flags": "SEND_FLOW_REM",
+                     "instructions": {
+                         "instruction": [
+                             {
+                                 "order": 0,
+                                 "apply-actions": {
+                                     "action": [
+                                         {
+                                             "order": 0,
+                                             "output-action": {
+                                                 "output-node-connector": "CONTROLLER",
+                                                 "max-length": 65535
+                                             }
+                                         }
+                                     ]
+                                 }
+                             }
+                         ]
+                     },
+                     "idle-timeout": 0
+                 }
+             ]
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the OpenFlow node table is 0.</p>
+</div>
+</section>
+<section id="example-of-flow-description-and-flow-statistics">
+<span id="example-of-individual-flow-statistics"></span><h3>Example of flow description and flow statistics<a class="headerlink" href="#example-of-flow-description-and-flow-statistics" title="Link to this heading"></a></h3>
+<p>To view the individual flow statistics, send the following request to the
+controller but before that :</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/opendaylight-inventory:nodes/node/openflow:1/table/0/flow/fm-sr-link-discovery</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/table=0/flow=fm-sr-link-discovery?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-4-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-4-4-0" name="4-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-4-4-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-4-4-1" name="4-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-4-4-0" class="sphinx-tabs-panel" id="panel-4-4-0" name="4-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;flow&gt;
+    &lt;id&gt;fm-sr-link-discovery&lt;/id&gt;
+    &lt;flow-statistics xmlns="urn:opendaylight:flow:statistics"&gt;
+        &lt;packet-count&gt;536&lt;/packet-count&gt;
+        &lt;duration&gt;
+            &lt;nanosecond&gt;174000000&lt;/nanosecond&gt;
+            &lt;second&gt;2681&lt;/second&gt;
+        &lt;/duration&gt;
+        &lt;byte-count&gt;45560&lt;/byte-count&gt;
+    &lt;/flow-statistics&gt;
+    &lt;priority&gt;99&lt;/priority&gt;
+    &lt;table_id&gt;0&lt;/table_id&gt;
+    &lt;cookie_mask&gt;0&lt;/cookie_mask&gt;
+    &lt;hard-timeout&gt;0&lt;/hard-timeout&gt;
+    &lt;match&gt;
+        &lt;ethernet-match&gt;
+            &lt;ethernet-type&gt;
+                &lt;type&gt;35020&lt;/type&gt;
+            &lt;/ethernet-type&gt;
+        &lt;/ethernet-match&gt;
+    &lt;/match&gt;
+    &lt;cookie&gt;1000000000000001&lt;/cookie&gt;
+    &lt;flags&gt;&lt;/flags&gt;
+    &lt;instructions&gt;
+        &lt;instruction&gt;
+            &lt;order&gt;0&lt;/order&gt;
+            &lt;apply-actions&gt;
+                &lt;action&gt;
+                    &lt;order&gt;0&lt;/order&gt;
+                    &lt;output-action&gt;
+                        &lt;max-length&gt;65535&lt;/max-length&gt;
+                        &lt;output-node-connector&gt;CONTROLLER&lt;/output-node-connector&gt;
+                    &lt;/output-action&gt;
+                &lt;/action&gt;
+            &lt;/apply-actions&gt;
+        &lt;/instruction&gt;
+    &lt;/instructions&gt;
+    &lt;idle-timeout&gt;0&lt;/idle-timeout&gt;
+&lt;/flow&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-4-4-1" class="sphinx-tabs-panel" hidden="true" id="panel-4-4-1" name="4-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:flow": [
+         {
+             "id": "fm-sr-link-discovery",
+             "table_id": 0,
+             "opendaylight-flow-statistics:flow-statistics": {
+                 "duration": {
+                     "second": 2681,
+                     "nanosecond": 174000000
+                 },
+                 "packet-count": 536,
+                 "byte-count": 45560
+             },
+             "priority": 99,
+             "hard-timeout": 0,
+             "match": {
+                 "ethernet-match": {
+                     "ethernet-type": {
+                         "type": 35020
+                     }
+                 }
+             },
+             "cookie_mask": 0,
+             "cookie": 1000000000000001,
+             "flags": "",
+             "instructions": {
+                 "instruction": [
+                     {
+                         "order": 0,
+                         "apply-actions": {
+                             "action": [
+                                 {
+                                     "order": 0,
+                                     "output-action": {
+                                         "output-node-connector": "CONTROLLER",
+                                         "max-length": 65535
+                                     }
+                                 }
+                             ]
+                         }
+                     }
+                 ]
+             },
+             "idle-timeout": 0
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the flow ID fm-sr-link-discovery is internal to
+the controller and has to match the datastore configured flow ID.
+For more information see flow ID match section
+<a class="reference internal" href="#flow-id-match-function"><span class="std std-ref">Flow ID match function</span></a>.</p>
+</div>
+</section>
+<section id="example-of-group-description-and-group-statistics">
+<span id="id1"></span><h3>Example of group description and group statistics<a class="headerlink" href="#example-of-group-description-and-group-statistics" title="Link to this heading"></a></h3>
+<p>To view the group description and group statistics, send the following request
+to the controller:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/opendaylight-inventory:nodes/node/openflow:1/group/2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/group=2?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-5-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-5-5-0" name="5-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-5-5-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-5-5-1" name="5-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-5-5-0" class="sphinx-tabs-panel" id="panel-5-5-0" name="5-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;group xmlns="urn:opendaylight:flow:inventory"&gt;
+   &lt;group-id&gt;2&lt;/group-id&gt;
+   &lt;buckets&gt;
+        &lt;bucket&gt;
+            &lt;bucket-id&gt;0&lt;/bucket-id&gt;
+            &lt;action&gt;
+                &lt;order&gt;1&lt;/order&gt;
+                &lt;output-action&gt;
+                    &lt;max-length&gt;0&lt;/max-length&gt;
+                    &lt;output-node-connector&gt;2&lt;/output-node-connector&gt;
+                &lt;/output-action&gt;
+            &lt;/action&gt;
+            &lt;action&gt;
+                &lt;order&gt;0&lt;/order&gt;
+                &lt;pop-mpls-action&gt;
+                    &lt;ethernet-type&gt;34887&lt;/ethernet-type&gt;
+                &lt;/pop-mpls-action&gt;
+            &lt;/action&gt;
+            &lt;watch_group&gt;4294967295&lt;/watch_group&gt;
+            &lt;weight&gt;0&lt;/weight&gt;
+            &lt;watch_port&gt;2&lt;/watch_port&gt;
+        &lt;/bucket&gt;
+   &lt;/buckets&gt;
+   &lt;group-type&gt;group-ff&lt;/group-type&gt;
+   &lt;group-statistics xmlns="urn:opendaylight:group:statistics"&gt;
+        &lt;buckets&gt;
+            &lt;bucket-counter&gt;
+                &lt;bucket-id&gt;0&lt;/bucket-id&gt;
+                &lt;packet-count&gt;0&lt;/packet-count&gt;
+                &lt;byte-count&gt;0&lt;/byte-count&gt;
+            &lt;/bucket-counter&gt;
+        &lt;/buckets&gt;
+        &lt;group-id&gt;2&lt;/group-id&gt;
+        &lt;packet-count&gt;0&lt;/packet-count&gt;
+        &lt;byte-count&gt;0&lt;/byte-count&gt;
+        &lt;duration&gt;
+            &lt;second&gt;4116&lt;/second&gt;
+            &lt;nanosecond&gt;746000000&lt;/nanosecond&gt;
+        &lt;/duration&gt;
+        &lt;ref-count&gt;1&lt;/ref-count&gt;
+   &lt;/group-statistics&gt;
+&lt;/group&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-5-1" class="sphinx-tabs-panel" hidden="true" id="panel-5-5-1" name="5-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:group": [
+         {
+             "group-id": 2,
+             "buckets": {
+                 "bucket": [
+                     {
+                         "bucket-id": 0,
+                         "watch_group": 4294967295,
+                         "action": [
+                             {
+                                 "order": 0,
+                                 "pop-mpls-action": {
+                                     "ethernet-type": 34887
+                                 }
+                             },
+                             {
+                                 "order": 1,
+                                 "output-action": {
+                                     "output-node-connector": "2",
+                                     "max-length": 0
+                                 }
+                             }
+                         ],
+                         "weight": 0,
+                         "watch_port": 2
+                     }
+                 ]
+             },
+             "group-type": "group-ff",
+             "opendaylight-group-statistics:group-statistics": {
+                 "byte-count": 0,
+                 "group-id": 2,
+                 "buckets": {
+                     "bucket-counter": [
+                         {
+                             "bucket-id": 0,
+                             "packet-count": 0,
+                             "byte-count": 0
+                         }
+                     ]
+                 },
+                 "duration": {
+                     "nanosecond": 746000000,
+                     "second": 4116
+                 },
+                 "ref-count": 1,
+                 "packet-count": 0
+             }
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the group ID 2 matches the switch stored
+group ID.</p>
+</div>
+</section>
+<section id="example-of-meter-description-and-meter-statistics">
+<span id="id2"></span><h3>Example of meter description and meter statistics<a class="headerlink" href="#example-of-meter-description-and-meter-statistics" title="Link to this heading"></a></h3>
+<p>To view the meter description and meter statistics, send the following request
+to the controller:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/opendaylight-inventory:nodes/node/openflow:1/meter/2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/meter=2?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-6-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-6-6-0" name="6-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-6-6-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-6-6-1" name="6-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-6-6-0" class="sphinx-tabs-panel" id="panel-6-6-0" name="6-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0"?&gt;
+&lt;meter xmlns="urn:opendaylight:flow:inventory"&gt;
+  &lt;meter-id&gt;2&lt;/meter-id&gt;
+  &lt;flags&gt;meter-kbps&lt;/flags&gt;
+  &lt;meter-statistics xmlns="urn:opendaylight:meter:statistics"&gt;
+    &lt;packet-in-count&gt;0&lt;/packet-in-count&gt;
+    &lt;byte-in-count&gt;0&lt;/byte-in-count&gt;
+    &lt;meter-band-stats&gt;
+      &lt;band-stat&gt;
+        &lt;band-id&gt;0&lt;/band-id&gt;
+        &lt;byte-band-count&gt;0&lt;/byte-band-count&gt;
+        &lt;packet-band-count&gt;0&lt;/packet-band-count&gt;
+      &lt;/band-stat&gt;
+    &lt;/meter-band-stats&gt;
+    &lt;duration&gt;
+      &lt;nanosecond&gt;364000000&lt;/nanosecond&gt;
+      &lt;second&gt;114&lt;/second&gt;
+    &lt;/duration&gt;
+    &lt;meter-id&gt;2&lt;/meter-id&gt;
+    &lt;flow-count&gt;0&lt;/flow-count&gt;
+  &lt;/meter-statistics&gt;
+  &lt;meter-band-headers&gt;
+    &lt;meter-band-header&gt;
+      &lt;band-id&gt;0&lt;/band-id&gt;
+      &lt;band-rate&gt;100&lt;/band-rate&gt;
+      &lt;band-burst-size&gt;0&lt;/band-burst-size&gt;
+      &lt;meter-band-types&gt;
+        &lt;flags&gt;ofpmbt-drop&lt;/flags&gt;
+      &lt;/meter-band-types&gt;
+      &lt;drop-burst-size&gt;0&lt;/drop-burst-size&gt;
+      &lt;drop-rate&gt;100&lt;/drop-rate&gt;
+    &lt;/meter-band-header&gt;
+  &lt;/meter-band-headers&gt;
+&lt;/meter&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-6-1" class="sphinx-tabs-panel" hidden="true" id="panel-6-6-1" name="6-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:meter": [
+        {
+             "meter-id": 2,
+             "meter-band-headers": {
+                 "meter-band-header": [
+                     {
+                         "band-id": 0,
+                         "drop-rate": 100,
+                         "drop-burst-size": 0,
+                         "band-rate": 100,
+                         "band-burst-size": 0,
+                         "meter-band-types": {
+                             "flags": "ofpmbt-drop"
+                         }
+                     }
+                 ]
+             },
+             "opendaylight-meter-statistics:meter-statistics": {
+                 "packet-in-count": 0,
+                 "flow-count": 0,
+                 "meter-id": 2,
+                 "byte-in-count": 0,
+                 "meter-band-stats": {
+                     "band-stat": [
+                         {
+                             "band-id": 0,
+                             "packet-band-count": 0,
+                             "byte-band-count": 0
+                         }
+                     ]
+                 },
+                 "duration": {
+                     "nanosecond": 364000000,
+                     "second": 114
+                 }
+             },
+             "flags": "meter-kbps"
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the meter ID 2 matches the switch stored
+meter ID.</p>
+</div>
+</section>
+</section>
+<section id="openflow-programming">
+<span id="openflow-programming-overview"></span><h2>OpenFlow Programming<a class="headerlink" href="#openflow-programming" title="Link to this heading"></a></h2>
+<p>The controller provides interfaces that can be used to program the connected
+OpenFlow devices. These interfaces interact with the OpenFlow southbound plugin
+that uses OpenFlow modification messages to program flows, groups and meters
+in the switch.</p>
+<p>The controller provides the following RESTCONF interfaces:</p>
+<ul class="simple">
+<li><p><strong>Configuration Datastore:</strong> allows user to configure flows, groups and
+meters. The configuration is stored in the controller datastore, persisted
+in disk and replicated in the controller cluster. The OpenFlow southbound
+plugin reads the configuration and sends the appropriate OpenFlow
+modification messages to the connected devices.</p></li>
+<li><p><strong>RPC Operations:</strong> allows user to configure flows, groups and meters
+overriding the datastore. In this case the OpenFlow southbound plugin
+translates the use configuration straight into an OpenFlow modification
+message that is sent to the connected device.</p></li>
+</ul>
+<section id="example-of-flow-programming-by-using-config-datastore">
+<h3>Example of flow programming by using config datastore<a class="headerlink" href="#example-of-flow-programming-by-using-config-datastore" title="Link to this heading"></a></h3>
+<p>This example programs a flow that matches IPv4 packets (ethertype 0x800)
+with destination address in the 10.0.10.0/24 subnet and sends them to port 1.
+The flow is installed in table 0 of the switch with datapath ID 1.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/table/0/flow/1</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/table=0/flow=1</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">PUT</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-7-7-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-7-7-0" name="7-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-7-7-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-7-7-1" name="7-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-7-7-0" class="sphinx-tabs-panel" id="panel-7-7-0" name="7-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;flow xmlns="urn:opendaylight:flow:inventory"&gt;
+    &lt;hard-timeout&gt;0&lt;/hard-timeout&gt;
+    &lt;idle-timeout&gt;0&lt;/idle-timeout&gt;
+    &lt;cookie&gt;1&lt;/cookie&gt;
+    &lt;priority&gt;2&lt;/priority&gt;
+    &lt;flow-name&gt;flow1&lt;/flow-name&gt;
+    &lt;match&gt;
+        &lt;ethernet-match&gt;
+            &lt;ethernet-type&gt;
+                &lt;type&gt;2048&lt;/type&gt;
+            &lt;/ethernet-type&gt;
+        &lt;/ethernet-match&gt;
+        &lt;ipv4-destination&gt;10.0.10.0/24&lt;/ipv4-destination&gt;
+    &lt;/match&gt;
+    &lt;id&gt;1&lt;/id&gt;
+    &lt;table_id&gt;0&lt;/table_id&gt;
+    &lt;instructions&gt;
+        &lt;instruction&gt;
+            &lt;order&gt;0&lt;/order&gt;
+            &lt;apply-actions&gt;
+                &lt;action&gt;
+                    &lt;output-action&gt;
+                        &lt;output-node-connector&gt;1&lt;/output-node-connector&gt;
+                    &lt;/output-action&gt;
+                    &lt;order&gt;0&lt;/order&gt;
+                &lt;/action&gt;
+            &lt;/apply-actions&gt;
+        &lt;/instruction&gt;
+    &lt;/instructions&gt;
+&lt;/flow&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-7-7-1" class="sphinx-tabs-panel" hidden="true" id="panel-7-7-1" name="7-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:flow": [
+         {
+             "id": "1",
+             "priority": 2,
+             "table_id": 0,
+             "hard-timeout": 0,
+             "match": {
+                 "ethernet-match": {
+                     "ethernet-type": {
+                         "type": 2048
+                     }
+                 },
+                 "ipv4-destination": "10.0.10.0/24"
+             },
+             "cookie": 1,
+             "flow-name": "flow1",
+             "instructions": {
+                 "instruction": [
+                     {
+                         "order": 0,
+                         "apply-actions": {
+                             "action": [
+                                 {
+                                     "order": 0,
+                                     "output-action": {
+                                         "output-node-connector": "1"
+                                     }
+                                 }
+                             ]
+                         }
+                     }
+                 ]
+             },
+             "idle-timeout": 0
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the examples above the flow ID 1 is internal to the controller and
+the same ID can be found when retrieving the flow statistics if
+controller finds a match between the configured flow and the flow
+received from switch. For more information see flow ID match section
+<a class="reference internal" href="#flow-id-match-function"><span class="std std-ref">Flow ID match function</span></a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To use a different flow ID or table ID, ensure that the URL and the
+request body are synchronized.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For more examples of flow programming using datastore, refer to
+the OpenDaylight OpenFlow plugin <a class="reference internal" href="flow-examples.html#ofp-flow-examples"><span class="std std-ref">Flow Examples</span></a>.</p>
+</div>
+<p>For more information about flow configuration options check the
+<a class="reference external" href="https://wiki.opendaylight.org/view/OpenDaylight_Controller:Config:Model_Reference">opendaylight_models</a>.</p>
+<p>To verify that the flow has been correctly programmed in the switch, issue the
+RESTCONF request as provided in <a class="reference internal" href="#example-of-individual-flow-statistics"><span class="std std-ref">Example of flow description and flow statistics</span></a>.</p>
+</section>
+<section id="deleting-flows-from-config-datastore">
+<h3>Deleting flows from config datastore:<a class="headerlink" href="#deleting-flows-from-config-datastore" title="Link to this heading"></a></h3>
+<p>This example deletes the flow with ID 1 in table 0 of the switch with datapath
+ID 1.</p>
+<p><strong>Headers:</strong></p>
+<ul class="simple">
+<li><p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p></li>
+<li><p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p></li>
+<li><p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p></li>
+</ul>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/table/0/flow/1</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/table=0/flow=1</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p>
+<p>You can also use the below URL to delete all flows in table 0 of the switch
+with datapath ID 1:</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/table/0</span></code></p>
+<p>To verify that the flow has been correctly removed in the switch, issue the
+RESTCONF request as provided in <a class="reference internal" href="#example-of-table-statistics"><span class="std std-ref">Example of flow table and aggregated statistics</span></a>.</p>
+</section>
+<section id="example-of-flow-programming-by-using-rpc-operation">
+<h3>Example of flow programming by using RPC operation<a class="headerlink" href="#example-of-flow-programming-by-using-rpc-operation" title="Link to this heading"></a></h3>
+<p>This example programs a flow that matches IPv4 packets (ethertype 0x800)
+with destination address in the 10.0.10.0/24 subnet and sends them to port 1.
+The flow is installed in table 0 of the switch with datapath ID 1.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operations/sal-flow:add-flow</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/operations/sal-flow:add-flow</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">POST</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-8-8-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-8-8-0" name="8-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-8-8-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-8-8-1" name="8-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-8-8-0" class="sphinx-tabs-panel" id="panel-8-8-0" name="8-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;input xmlns="urn:opendaylight:flow:service"&gt;
+    &lt;node xmlns:inv="urn:opendaylight:inventory"&gt;/inv:nodes/inv:node[inv:id="openflow:1"]&lt;/node&gt;
+    &lt;table_id&gt;0&lt;/table_id&gt;
+    &lt;priority&gt;2&lt;/priority&gt;
+    &lt;match&gt;
+        &lt;ethernet-match&gt;
+            &lt;ethernet-type&gt;
+                &lt;type&gt;2048&lt;/type&gt;
+            &lt;/ethernet-type&gt;
+        &lt;/ethernet-match&gt;
+        &lt;ipv4-destination&gt;10.0.1.0/24&lt;/ipv4-destination&gt;
+    &lt;/match&gt;
+    &lt;instructions&gt;
+        &lt;instruction&gt;
+            &lt;order&gt;0&lt;/order&gt;
+            &lt;apply-actions&gt;
+                &lt;action&gt;
+                    &lt;output-action&gt;
+                        &lt;output-node-connector&gt;1&lt;/output-node-connector&gt;
+                    &lt;/output-action&gt;
+                    &lt;order&gt;0&lt;/order&gt;
+                &lt;/action&gt;
+            &lt;/apply-actions&gt;
+        &lt;/instruction&gt;
+    &lt;/instructions&gt;
+&lt;/input&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-8-8-1" class="sphinx-tabs-panel" hidden="true" id="panel-8-8-1" name="8-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "input": {
+         "node": "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:1']",
+         "table_id": 0,
+         "priority": 2,
+         "match": {
+             "ipv4-destination": "10.0.1.0/24",
+             "ethernet-match": {
+                 "ethernet-type": {
+                     "type": 2048
+                 }
+             }
+         },
+         "instructions": {
+             "instruction": [
+                 {
+                     "order": 0,
+                     "apply-actions": {
+                         "action": [
+                             {
+                                 "order": 0,
+                                 "output-action": {
+                                     "output-node-connector": "1",
+                                     "max-length": 0
+                                 }
+                             }
+                         ]
+                     }
+                 }
+             ]
+         }
+     }
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This payload does not require flow ID as this value is internal to
+controller and only used to store flows in the datastore. When
+retrieving flow statistics users will see an alien flow ID for flows
+created this way. For more information see flow ID match section
+<a class="reference internal" href="#flow-id-match-function"><span class="std std-ref">Flow ID match function</span></a>.</p>
+</div>
+<p>To verify that the flow has been correctly programmed in the switch, issue the
+RESTCONF request as provided in <a class="reference internal" href="#example-of-table-statistics"><span class="std std-ref">Example of flow table and aggregated statistics</span></a>.</p>
+</section>
+<section id="deleting-flows-from-switch-using-rpc-operation">
+<h3>Deleting flows from switch using RPC operation:<a class="headerlink" href="#deleting-flows-from-switch-using-rpc-operation" title="Link to this heading"></a></h3>
+<p>This example removes a flow that matches IPv4 packets (ethertype 0x800)
+with destination address in the 10.0.10.0/24 subnet from table 0 of the switch
+with datapath ID 1.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operations/sal-flow:remove-flow</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/operations/sal-flow:remove-flow</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">POST</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-9-9-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-9-9-0" name="9-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-9-9-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-9-9-1" name="9-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-9-9-0" class="sphinx-tabs-panel" id="panel-9-9-0" name="9-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;input xmlns="urn:opendaylight:flow:service"&gt;
+    &lt;node xmlns:inv="urn:opendaylight:inventory"&gt;/inv:nodes/inv:node[inv:id="openflow:1"]&lt;/node&gt;
+    &lt;table_id&gt;0&lt;/table_id&gt;
+    &lt;priority&gt;2&lt;/priority&gt;
+    &lt;strict&gt;true&lt;/strict&gt;
+    &lt;match&gt;
+        &lt;ethernet-match&gt;
+            &lt;ethernet-type&gt;
+                &lt;type&gt;2048&lt;/type&gt;
+            &lt;/ethernet-type&gt;
+        &lt;/ethernet-match&gt;
+        &lt;ipv4-destination&gt;10.0.10.0/24&lt;/ipv4-destination&gt;
+    &lt;/match&gt;
+&lt;/input&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-9-9-1" class="sphinx-tabs-panel" hidden="true" id="panel-9-9-1" name="9-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "input": {
+         "node": "/opendaylight-inventory:nodes/opendaylight-inventory:node[opendaylight-inventory:id='openflow:1']",
+         "table_id": 0,
+         "priority": 2,
+         "strict": true,
+         "match": {
+             "ipv4-destination": "10.0.1.0/24",
+             "ethernet-match": {
+                 "ethernet-type": {
+                     "type": 2048
+                 }
+             }
+         }
+     }
+ }
+</pre></div>
+</div>
+</div></div>
+<p>To verify that the flow has been correctly programmed in the switch, issue the
+RESTCONF request as provided in <a class="reference internal" href="#example-of-table-statistics"><span class="std std-ref">Example of flow table and aggregated statistics</span></a>.</p>
+</section>
+<section id="example-of-a-group-programming-by-using-config-datastore">
+<h3>Example of a group programming by using config datastore<a class="headerlink" href="#example-of-a-group-programming-by-using-config-datastore" title="Link to this heading"></a></h3>
+<p>This example programs a select group to equally load balance traffic across
+port 1 and port 2 in switch with datapath ID 1.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/group/2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/group=2</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">PUT</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-10-10-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-10-10-0" name="10-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-10-10-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-10-10-1" name="10-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-10-10-0" class="sphinx-tabs-panel" id="panel-10-10-0" name="10-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;group xmlns="urn:opendaylight:flow:inventory"&gt;
+  &lt;group-type&gt;group-select&lt;/group-type&gt;
+  &lt;buckets&gt;
+      &lt;bucket&gt;
+       &lt;weight&gt;1&lt;/weight&gt;
+          &lt;action&gt;
+              &lt;output-action&gt;
+                  &lt;output-node-connector&gt;1&lt;/output-node-connector&gt;
+              &lt;/output-action&gt;
+              &lt;order&gt;1&lt;/order&gt;
+          &lt;/action&gt;
+          &lt;bucket-id&gt;1&lt;/bucket-id&gt;
+      &lt;/bucket&gt;
+      &lt;bucket&gt;
+        &lt;weight&gt;1&lt;/weight&gt;
+          &lt;action&gt;
+              &lt;output-action&gt;
+                  &lt;output-node-connector&gt;2&lt;/output-node-connector&gt;
+              &lt;/output-action&gt;
+              &lt;order&gt;1&lt;/order&gt;
+          &lt;/action&gt;
+          &lt;bucket-id&gt;2&lt;/bucket-id&gt;
+      &lt;/bucket&gt;
+  &lt;/buckets&gt;
+  &lt;barrier&gt;false&lt;/barrier&gt;
+  &lt;group-name&gt;SelectGroup&lt;/group-name&gt;
+  &lt;group-id&gt;2&lt;/group-id&gt;
+&lt;/group&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-10-10-1" class="sphinx-tabs-panel" hidden="true" id="panel-10-10-1" name="10-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:group": [
+         {
+             "group-id": 2,
+             "barrier": false,
+             "group-name": "SelectGroup",
+             "buckets": {
+                 "bucket": [
+                     {
+                         "bucket-id": 1,
+                         "weight": 1,
+                         "action": [
+                             {
+                                 "order": 1,
+                                 "output-action": {
+                                     "output-node-connector": "1"
+                                 }
+                             }
+                         ]
+                     },
+                     {
+                         "bucket-id": 2,
+                         "weight": 1,
+                         "action": [
+                             {
+                                 "order": 1,
+                                 "output-action": {
+                                     "output-node-connector": "2"
+                                 }
+                             }
+                         ]
+                     }
+                 ]
+             },
+             "group-type": "group-select"
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the example above the group ID 1 will be stored in the switch
+and will be used by the switch to report group statistics.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To use a different group ID, ensure that the URL and the request
+body are synchronized.</p>
+</div>
+<p>For more information about group configuration options check the
+<a class="reference external" href="https://wiki.opendaylight.org/view/OpenDaylight_Controller:Config:Model_Reference">opendaylight_models</a>.</p>
+<p>To verify that the group has been correctly programmed in the switch,
+issue the RESTCONF request as provided in
+<a class="reference internal" href="#example-of-group-description-and-group-statistics"><span class="std std-ref">Example of group description and group statistics</span></a>.</p>
+<p>To add a group action in a flow just add this statement in the flow body:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;apply-actions&gt;
+    &lt;action&gt;
+        &lt;group-action&gt;
+            &lt;group-id&gt;1&lt;/group-id&gt;
+        &lt;/group-action&gt;
+        &lt;order&gt;1&lt;/order&gt;
+    &lt;/action&gt;
+&lt;/apply-actions&gt;
+</pre></div>
+</div>
+</section>
+<section id="deleting-groups-from-config-datastore">
+<h3>Deleting groups from config datastore<a class="headerlink" href="#deleting-groups-from-config-datastore" title="Link to this heading"></a></h3>
+<p>This example deletes the group ID 1 in the switch with datapath ID 1.</p>
+<p><strong>Headers:</strong></p>
+<ul class="simple">
+<li><p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p></li>
+<li><p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p></li>
+<li><p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p></li>
+</ul>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/group/2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/group=2</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p>
+</section>
+<section id="example-of-a-meter-programming-by-using-config-datastore">
+<h3>Example of a meter programming by using config datastore<a class="headerlink" href="#example-of-a-meter-programming-by-using-config-datastore" title="Link to this heading"></a></h3>
+<p>This example programs a meter to drop traffic exceeding 256 kbps with a burst
+size of 512 in switch with datapath ID 1.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/meter/2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/meter=2</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">PUT</span></code></p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-11-11-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-11-11-0" name="11-0" role="tab" tabindex="0">XML</button><button aria-controls="panel-11-11-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-11-11-1" name="11-1" role="tab" tabindex="-1">JSON</button></div><div aria-labelledby="tab-11-11-0" class="sphinx-tabs-panel" id="panel-11-11-0" name="11-0" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;meter xmlns="urn:opendaylight:flow:inventory"&gt;
+    &lt;flags&gt;meter-kbps&lt;/flags&gt;
+    &lt;meter-band-headers&gt;
+        &lt;meter-band-header&gt;
+            &lt;band-id&gt;0&lt;/band-id&gt;
+            &lt;drop-rate&gt;256&lt;/drop-rate&gt;
+            &lt;drop-burst-size&gt;512&lt;/drop-burst-size&gt;
+            &lt;meter-band-types&gt;
+                &lt;flags&gt;ofpmbt-drop&lt;/flags&gt;
+            &lt;/meter-band-types&gt;
+        &lt;/meter-band-header&gt;
+    &lt;/meter-band-headers&gt;
+    &lt;meter-id&gt;2&lt;/meter-id&gt;
+    &lt;meter-name&gt;Foo&lt;/meter-name&gt;
+&lt;/meter&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-11-11-1" class="sphinx-tabs-panel" hidden="true" id="panel-11-11-1" name="11-1" role="tabpanel" tabindex="0"><p><strong>Headers:</strong></p>
+<p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p>
+<p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+     "flow-node-inventory:meter": [
+         {
+             "meter-id": 2,
+             "meter-band-headers": {
+                 "meter-band-header": [
+                     {
+                         "band-id": 0,
+                         "drop-rate": 256,
+                         "drop-burst-size": 512,
+                         "meter-band-types": {
+                             "flags": "ofpmbt-drop"
+                         }
+                     }
+                 ]
+             },
+             "flags": "meter-kbps",
+             "meter-name": "Foo"
+         }
+     ]
+ }
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the example above the meter ID 1 will be stored in the switch
+and will be used by the switch to report group statistics.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To use a different meter ID, ensure that the URL and the request
+body are synchronized.</p>
+</div>
+<p>For more information about meter configuration options check the
+<a class="reference external" href="https://wiki.opendaylight.org/view/OpenDaylight_Controller:Config:Model_Reference">opendaylight_models</a>.</p>
+<p>To verify that the meter has been correctly programmed in the switch,
+issue the RESTCONF request as provided in
+<a class="reference internal" href="#example-of-meter-description-and-meter-statistics"><span class="std std-ref">Example of meter description and meter statistics</span></a>.</p>
+<p>To add a meter instruction in a flow just add this statement in the flow body:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;instructions&gt;
+   &lt;instruction&gt;
+       &lt;order&gt;1&lt;/order&gt;
+       &lt;meter&gt;
+         &lt;meter-id&gt;1&lt;/meter-id&gt;
+       &lt;/meter&gt;
+   &lt;/instruction&gt;
+&lt;/instructions&gt;
+</pre></div>
+</div>
+</section>
+<section id="deleting-meters-from-config-datastore">
+<h3>Deleting meters from config datastore<a class="headerlink" href="#deleting-meters-from-config-datastore" title="Link to this heading"></a></h3>
+<p>This example deletes the meter ID 1 in the switch with datapath ID 1.</p>
+<p><strong>Headers:</strong></p>
+<ul class="simple">
+<li><p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p></li>
+<li><p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/xml</span></code></p></li>
+<li><p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p></li>
+</ul>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/config/opendaylight-inventory:nodes/node/openflow:1/meter/2</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/opendaylight-inventory:nodes/node=openflow%3A1/meter=2</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p>
+</section>
+</section>
+<section id="flow-id-match-function">
+<span id="id3"></span><h2>Flow ID match function<a class="headerlink" href="#flow-id-match-function" title="Link to this heading"></a></h2>
+<p>When the controller receives flow information from a switch, this information
+is compared with all flows stored in the configuration datastore, in case of
+a match the flow ID in the flow configuration is automatically added to the
+flow operational information. This way we can easily relate flows stored
+in controller with flows received from the switch.</p>
+<p>However in case of flows added via RPC or in general when the controller
+cannot match received flow information with any flow in datastore, it adds
+an alien ID in the flow operational information like in the example below.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;flow&gt;
+    &lt;id&gt;#UF$TABLE*0-555&lt;/id&gt;
+    &lt;flow-statistics xmlns="urn:opendaylight:flow:statistics"&gt;
+        &lt;packet-count&gt;5227&lt;/packet-count&gt;
+        &lt;duration&gt;
+            &lt;nanosecond&gt;642000000&lt;/nanosecond&gt;
+            &lt;second&gt;26132&lt;/second&gt;
+        &lt;/duration&gt;
+        &lt;byte-count&gt;444295&lt;/byte-count&gt;
+    &lt;/flow-statistics&gt;
+    &lt;priority&gt;99&lt;/priority&gt;
+    &lt;table_id&gt;0&lt;/table_id&gt;
+    &lt;cookie_mask&gt;0&lt;/cookie_mask&gt;
+    &lt;hard-timeout&gt;0&lt;/hard-timeout&gt;
+    &lt;match&gt;
+        &lt;ethernet-match&gt;
+            &lt;ethernet-type&gt;
+                &lt;type&gt;35020&lt;/type&gt;
+            &lt;/ethernet-type&gt;
+        &lt;/ethernet-match&gt;
+    &lt;/match&gt;
+    &lt;cookie&gt;1000000000000001&lt;/cookie&gt;
+    &lt;flags&gt;&lt;/flags&gt;
+    &lt;instructions&gt;
+        &lt;instruction&gt;
+            &lt;order&gt;0&lt;/order&gt;
+            &lt;apply-actions&gt;
+                &lt;action&gt;
+                    &lt;order&gt;0&lt;/order&gt;
+                    &lt;output-action&gt;
+                        &lt;max-length&gt;65535&lt;/max-length&gt;
+                        &lt;output-node-connector&gt;CONTROLLER&lt;/output-node-connector&gt;
+                    &lt;/output-action&gt;
+                &lt;/action&gt;
+            &lt;/apply-actions&gt;
+        &lt;/instruction&gt;
+    &lt;/instructions&gt;
+    &lt;idle-timeout&gt;0&lt;/idle-timeout&gt;
+&lt;/flow&gt;
+</pre></div>
+</div>
+</section>
+<section id="openflow-clustering">
+<h2>OpenFlow clustering<a class="headerlink" href="#openflow-clustering" title="Link to this heading"></a></h2>
+<p>For high availability, it is recommended a three-node cluster setup in
+which each switch is connected to all nodes in the controller cluster.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Normal OpenFlow operations, such as adding a flow, can be done on
+any cluster member. For more information about OpenFlow operations,
+refer to <a class="reference internal" href="#openflow-programming-overview"><span class="std std-ref">OpenFlow Programming</span></a>.</p>
+</div>
+<p>In OpenFlow 1.3, one of the following roles is assigned to each
+switch-controller connection:</p>
+<ul class="simple">
+<li><p>Master: All synchronous and asynchronous messages are sent to the
+master controller. This controller has write privileges on the
+switch.</p></li>
+<li><p>Slave: Only synchronous messages are sent to this controller. Slave
+controllers have only read privileges on the switch.</p></li>
+<li><p>Equal: When the equal role is assigned to a controller, it has the
+same privileges as the master controller. By default, a controller is
+assigned the equal role when it first connects to the switch.</p></li>
+</ul>
+<p>A switch can be connected to one or more controllers. Each controller
+communicates the OpenFlow channel role through an OFTP_ROLE_REQUEST
+message. The switch must retain the role of each switch connection; a
+controller may change this role at any time.</p>
+<p>If a switch connects to multiple controllers in the cluster, the cluster
+selects one controller as the master controller; the remaining
+controllers assume the slave role. The election of a master controller
+proceeds as follows.</p>
+<ol class="arabic">
+<li><p>Each controller in the cluster that is handling switch connections
+registers to the Entity Ownership Service (EOS) as a candidate for
+switch ownership.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The EOS is a clustering service that plays the role of the
+arbiter to elect an owner (master) of an entity from a registered
+set of candidates.</p>
+</div>
+</li>
+<li><p>The EOS then selects one controller as the owner.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Master ownership is for each device; each individual controller
+can be a master for a set of connected devices and a slave for the
+remaining set of connected devices.</p>
+</div>
+</li>
+<li><p>The selected owner then sends an OFTP_ROLE_REQUEST message to the
+switch to set the connection to the master role, and the other
+controllers send the role message to set the slave role.</p></li>
+</ol>
+<p>When the switch master connection goes down, the election of a new
+master controller proceeds as follows.</p>
+<ol class="arabic simple">
+<li><p>The related controller deregisters itself as a candidate for Entity
+Ownership from the EOS.</p></li>
+<li><p>The EOS then selects a new owner from the remaining candidates.</p></li>
+<li><p>The new owner accordingly sends an OFTP_ROLE_REQUEST message to the
+switch to set the connection to the master role.</p></li>
+</ol>
+<p>If a controller that currently has the master role is shut down, a new
+master from the remaining candidate controllers is selected.</p>
+</section>
+<section id="verifying-the-eos-owner-and-candidates-by-using-restconf">
+<h2>Verifying the EOS owner and candidates by using RESTCONF<a class="headerlink" href="#verifying-the-eos-owner-and-candidates-by-using-restconf" title="Link to this heading"></a></h2>
+<p>To verify the EOS owner and candidates in an OpenFlow cluster, send the
+following request to the controller:</p>
+<p><strong>Headers:</strong></p>
+<ul class="simple">
+<li><p><strong>Content-type:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p></li>
+<li><p><strong>Accept:</strong> <code class="docutils literal notranslate"><span class="pre">application/json</span></code></p></li>
+<li><p><strong>Authentication:</strong> <code class="docutils literal notranslate"><span class="pre">admin:admin</span></code></p></li>
+</ul>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/restconf/operational/entity-owners:entity-owners</span></code></p>
+<p><strong>RFC8040 URL:</strong> <code class="docutils literal notranslate"><span class="pre">/rests/data/entity-owners:entity-owners?content=nonconfig</span></code></p>
+<p><strong>Method:</strong> <code class="docutils literal notranslate"><span class="pre">GET</span></code></p>
+<p><strong>Sample JSON output:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>{
+       "entity-owners":{
+          "entity-type":[
+             {
+                "type":"org.opendaylight.mdsal.ServiceEntityType",
+                "entity":[
+                   {
+                      "id":"/odl-general-entity:entity[odl-general-entity:name='openflow:1']",
+                      "candidate":[
+                         {
+                            "name":"member-3"
+                         },
+                         {
+                            "name":"member-2"
+                         },
+                         {
+                            "name":"member-1"
+                         }
+                      ],
+                      "owner":"member-3"
+                   },
+                   {
+                      "id":"/odl-general-entity:entity[odl-general-entity:name='openflow:2']",
+                      "candidate":[
+                         {
+                            "name":"member-1"
+                         },
+                         {
+                            "name":"member-3"
+                         },
+                         {
+                            "name":"member-2"
+                         }
+                      ],
+                      "owner":"member-1"
+                   },
+                   {
+                      "id":"/odl-general-entity:entity[odl-general-entity:name='openflow:3']",
+                      "candidate":[
+                         {
+                            "name":"member-1"
+                         },
+                         {
+                            "name":"member-2"
+                         },
+                         {
+                            "name":"member-3"
+                         }
+                      ],
+                      "owner":"member-1"
+                   }
+                ]
+             },
+             {
+                "type":"org.opendaylight.mdsal.AsyncServiceCloseEntityType",
+                "entity":[
+                   {
+                      "id":"/odl-general-entity:entity[odl-general-entity:name='openflow:1']",
+                      "candidate":[
+                         {
+                            "name":"member-3"
+                         }
+                      ],
+                      "owner":"member-3"
+                   },
+                   {
+                      "id":"/odl-general-entity:entity[odl-general-entity:name='openflow:2']",
+                      "candidate":[
+                         {
+                            "name":"member-1"
+                         }
+                      ],
+                      "owner":"member-1"
+                   },
+                   {
+                      "id":"/odl-general-entity:entity[odl-general-entity:name='openflow:3']",
+                      "candidate":[
+                         {
+                            "name":"member-1"
+                         }
+                      ],
+                      "owner":"member-1"
+                   }
+                ]
+             }
+          ]
+       }
+    }
+</pre></div>
+</div>
+<p>In the above sample outputs, <code class="docutils literal notranslate"><span class="pre">member</span> <span class="pre">3</span></code> is the master controller
+(EOS owner) for the OpenFlow device with datapath ID <code class="docutils literal notranslate"><span class="pre">1</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">member-1</span></code> is the master controller (EOS owner) for the OpenFlow
+devices with the datapath IDs of <code class="docutils literal notranslate"><span class="pre">2</span></code> and <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p>
+</section>
+<section id="configuring-the-openflow-plugin">
+<h2>Configuring the OpenFlow Plugin<a class="headerlink" href="#configuring-the-openflow-plugin" title="Link to this heading"></a></h2>
+<p>OpenFlow plugin configuration file is in the opendaylight /etc folder:
+<code class="docutils literal notranslate"><span class="pre">opendaylight-0.9.0/etc/org.opendaylight.openflowplugin.cfg</span></code></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">org.opendaylight.openflowplugin.cfg</span></code> file can be modified at any
+time, however a controller restart is required for the changes to take
+effect.</p>
+<p>This configuration is local to a given node. You must repeat these steps
+on each node to enable the same functionality across the cluster.</p>
+</section>
+<section id="configuring-openflow-tls">
+<span id="ofp-tls-guide"></span><h2>Configuring OpenFlow TLS<a class="headerlink" href="#configuring-openflow-tls" title="Link to this heading"></a></h2>
+<p>This section describes how to secure OpenFlow connections between
+controller and OpenFlow devices using Transport Layer Security (TLS).</p>
+<section id="tls-concepts">
+<h3>TLS Concepts<a class="headerlink" href="#tls-concepts" title="Link to this heading"></a></h3>
+<p>TLS uses digital certificates to perform remote peer authentication,
+message integrity and data encryption. Public Key Infrastructure (PKI)
+is required to create, manage and verify digital certificates.</p>
+<p>For OpenFlow symmetric authentication (controller authenticates device
+and device authenticates controller) both controller and device require:</p>
+<ol class="arabic simple">
+<li><p>A private key: used to generate own public certificate and therefore
+required for own authentication at the other end.</p></li>
+<li><p>A public certificate or a chain of certificates if public certificate
+is signed by an intermediate (not root) CA: the chain contains the public
+certificate as well as all the intermediate CA certificates used to
+validate the public certificate, this public information is sent to the
+other peer during the TLS negotiation and it is used for own
+authentication at the other end.</p></li>
+<li><p>A list of root CA certificates: this contains the root CA certificate
+that signed the remote peer certificate or the remote peer intermediate
+CA certificate (in case of certificate chain). This public information
+is used to authenticate the other end.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some devices like Open vSwitch (OVS) do not support certificate
+chains, this means controller can only send its own certificate
+and receive the switch certificate without any intermediate CA
+certificates. For TLS negotiation to be successful in this scenario
+both ends need to store all intermediate CA certificates used by
+the other end (in addition to the remote peer root CA certificate).</p>
+</div>
+</section>
+<section id="generate-controller-private-key-and-certificate">
+<h3>Generate Controller Private Key and Certificate<a class="headerlink" href="#generate-controller-private-key-and-certificate" title="Link to this heading"></a></h3>
+<p>You may skip this step if you already have the required key and certificate
+from an external Public Key Infrastructure (PKI). In the examples below we
+use openSSL tool to generate private key and certificates for controller.</p>
+<ol class="arabic">
+<li><p>Generate controller private key</p>
+<p>The command below generates 2048 bytes RSA key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openssl genrsa -out controller.key 2048
+</pre></div>
+</div>
+<p>This will generate the private key file controller.key</p>
+</li>
+<li><p>Generate controller certificate</p>
+<p>The command below creates a certificate sign request:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openssl req -new -sha256 -key controller.key -out controller.csr
+</pre></div>
+</div>
+<p>This will generate the certificate signing request file controller.csr</p>
+<p>Submit the file to the desired Certificate Authority (CA) and get the CA
+signed certificate along with any intermediate CA certificate in the file
+controller.crt (X.509 format).</p>
+<p>The following is not recommended for production but if you want to just
+check the TLS communication you can create a “self-signed” certificate for
+the controller using below command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openssl req -new -x509 -nodes -sha1 -days 1825 -key controller.key -out controller.crt
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="create-controller-key-stores">
+<h3>Create Controller Key Stores<a class="headerlink" href="#create-controller-key-stores" title="Link to this heading"></a></h3>
+<p>Controller requires 2 Key Stores for OpenFlow TLS:</p>
+<ul class="simple">
+<li><p>Keystore: Used for controller authentication in the remote device. This
+contains the controller private key (controller.key) and the controller
+certificate or the controller certificate chain (controller.crt) in case
+of an intermediate CA signs the controller certificate.</p></li>
+<li><p>Truststore: Used to authenticate remote devices. This contains the root
+CA certificates signing the OpenFlow devices certificates or the
+intermediate CA certificates (in case of certificate chain).</p></li>
+</ul>
+<p>You may skip this step if you already generated the Key Stores from a
+previous TLS installation. In the examples below we will use openSSL and
+Java keytool tooling to create the Key Stores.</p>
+<ol class="arabic">
+<li><p>Create the controller Keystore</p>
+<p>The command below generates the controller Keystore in PKCS12 format:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openssl pkcs12 -export -in controller.crt -inkey controller.key -out keystore.p12 -name controller
+</pre></div>
+</div>
+<p>When asked for a password select ‘opendaylight’ (or anything else).</p>
+<p>This will generate the keystore.p12 file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If device (e.g. Open vSwitch) does not support certificate chains,
+make sure controller.crt only contains the controller certificate
+with no extra intermediate CA certificates.</p>
+</div>
+</li>
+<li><p>Create the controller Truststore</p>
+<p>The command below generates the controller Truststore in PKCS12 format
+and adds the device root CA certificates rootca1.crt and rootca2.crt:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>keytool -importcert -storetype pkcs12 -file rootca1.crt -keystore truststore.p12 -storepass opendaylight -alias root-ca-1
+keytool -importcert -storetype pkcs12 -file rootca2.crt -keystore truststore.p12 -storepass opendaylight -alias root-ca-2
+</pre></div>
+</div>
+<p>Note in the examples we use ‘opendaylight’ as the store password.</p>
+<p>This will generate the truststore.p12 file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If device (e.g. Open vSwitch) does not support certificate chains,
+make sure you add all device intermediate CA certificates in the
+controller Truststore.</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="enable-controller-tls">
+<h3>Enable Controller TLS<a class="headerlink" href="#enable-controller-tls" title="Link to this heading"></a></h3>
+<p>Controller listens for OpenFlow connections on ports 6633 and 6653 (TCP).
+You can enable TLS in both or just one of the ports.</p>
+<ol class="arabic">
+<li><p>Copy the Key Stores to a controller folder (e.g. opendaylight /etc folder)</p></li>
+<li><p>Enable TLS on port 6633:</p>
+<p>Create file legacy-openflow-connection-config.xml with following content:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;switch-connection-config xmlns="urn:opendaylight:params:xml:ns:yang:openflow:switch:connection:config"&gt;
+  &lt;instance-name&gt;openflow-switch-connection-provider-legacy-impl&lt;/instance-name&gt;
+  &lt;port&gt;6633&lt;/port&gt;
+  &lt;transport-protocol&gt;TLS&lt;/transport-protocol&gt;
+  &lt;tls&gt;
+    &lt;keystore&gt;etc/keystore.p12&lt;/keystore&gt;
+    &lt;keystore-type&gt;PKCS12&lt;/keystore-type&gt;
+    &lt;keystore-path-type&gt;PATH&lt;/keystore-path-type&gt;
+    &lt;keystore-password&gt;opendaylight&lt;/keystore-password&gt;
+    &lt;truststore&gt;etc/truststore.p12&lt;/truststore&gt;
+    &lt;truststore-type&gt;PKCS12&lt;/truststore-type&gt;
+    &lt;truststore-path-type&gt;PATH&lt;/truststore-path-type&gt;
+    &lt;truststore-password&gt;opendaylight&lt;/truststore-password&gt;
+    &lt;certificate-password&gt;opendaylight&lt;/certificate-password&gt;
+  &lt;/tls&gt;
+&lt;/switch-connection-config&gt;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Change password ‘opendaylight’ above if you used different password.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Change the path above of you used different folder than opendaylight /etc.</p>
+</div>
+<p>Copy the file to opendaylight folder: /etc/opendaylight/datastore/initial/config</p>
+</li>
+<li><p>Enable TLS on port 6653:</p>
+<p>Create file default-openflow-connection-config.xml with following content:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;switch-connection-config xmlns="urn:opendaylight:params:xml:ns:yang:openflow:switch:connection:config"&gt;
+  &lt;instance-name&gt;openflow-switch-connection-provider-default-impl&lt;/instance-name&gt;
+  &lt;port&gt;6653&lt;/port&gt;
+  &lt;transport-protocol&gt;TLS&lt;/transport-protocol&gt;
+  &lt;tls&gt;
+    &lt;keystore&gt;etc/keystore.p12&lt;/keystore&gt;
+    &lt;keystore-type&gt;PKCS12&lt;/keystore-type&gt;
+    &lt;keystore-path-type&gt;PATH&lt;/keystore-path-type&gt;
+    &lt;keystore-password&gt;opendaylight&lt;/keystore-password&gt;
+    &lt;truststore&gt;etc/truststore.p12&lt;/truststore&gt;
+    &lt;truststore-type&gt;PKCS12&lt;/truststore-type&gt;
+    &lt;truststore-path-type&gt;PATH&lt;/truststore-path-type&gt;
+    &lt;truststore-password&gt;opendaylight&lt;/truststore-password&gt;
+    &lt;certificate-password&gt;opendaylight&lt;/certificate-password&gt;
+  &lt;/tls&gt;
+&lt;/switch-connection-config&gt;
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Change password ‘opendaylight’ above if you used different password.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Change the path above of you used different folder than opendaylight /etc.</p>
+</div>
+<p>Copy the file to opendaylght folder /etc/opendaylight/datastore/initial/config</p>
+</li>
+<li><p>Restart Controller</p></li>
+</ol>
+<p>For changes to take effect, controller has to be restarted.</p>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<p>Controller log is in opendaylight /data/log folder:
+<code class="docutils literal notranslate"><span class="pre">opendaylight-0.9.0/data/log/karaf.log</span></code></p>
+<p>Logs can be also displayed on karaf console:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>log:display
+</pre></div>
+</div>
+<p>To troubleshoot OpenFlow plugin enable this TRACE in karaf console:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>log:set TRACE org.opendaylight.openflowplugin.openflow.md.core
+log:set TRACE org.opendaylight.openflowplugin.impl
+</pre></div>
+</div>
+<p>To restore log settings:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>log:set INFO org.opendaylight.openflowplugin.openflow.md.core
+log:set INFO org.opendaylight.openflowplugin.impl
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="OpenFlow Plugin Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="flow-examples.html" class="btn btn-neutral float-right" title="Flow Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026, OpenDaylight Project.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

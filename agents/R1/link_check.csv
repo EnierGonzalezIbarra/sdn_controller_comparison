@@ -1,0 +1,63 @@
+url,fuente,resultado,fecha,coincide_titulo,respalda
+api.crossref.org/works/10.54361/ajmas.269112,X1/ajmas2026,HTTP 200 re-descargado,2026-12-10,parcial,sí
+api.crossref.org/works/10.1145/3012426.3015763,X1/bailey2016,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1145/2620728.2620744,X1/berde2014,HTTP 200 re-descargado,2026-12-10,sí,sí
+export.arxiv.org id_list=2609.35585,X1/chakkour2026,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1145/1297027.1297033,X1/georges2007,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.3390/electronics11172715,X1/gupta2022,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1145/2807591.2807644,X1/hoefler2015,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1186/s43067-026-00343-z,X1/jesi2026,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1109/JPROC.2014.2371999,X1/kreutz2015,HTTP 200 re-descargado,2026-12-10,parcial,sí
+api.crossref.org/works/10.1145/1868447.1868466,X1/lantz2010,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1109/netsoft48620.2020.9165377,X1/manso2020,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/pfaff,X1/pfaff2015,HTTP 200 re-descargado,2026-12-10,sí,sí
+rfc-editor.org/rfc/rfc8456.txt,X1/rfc8456,HTTP 200 re-descargado,2026-12-10,sí,sí
+export.arxiv.org id_list=1902.04491,X1/zhu2019,HTTP 200 re-descargado,2026-12-10,sí,sí
+api.crossref.org/works/10.1145/3421764,X1/zhu2021,HTTP 200 re-descargado,2026-12-10,parcial,sí
+https://api.crossref.org/works/10.1109/padsw.2014.7097868,X1/khattak2014,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.1145/3009828,X1/bailey2016b,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.1109/netsoft.2018.8460099,X1/vilchez2018,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.1364/ofc.2022.m3z.15,X1/gifre2022,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.17487/RFC7047,X1/rfc7047,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.1016/j.micpro.2022.104715,X1/singh2022,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.2139/ssrn.5271868,X1/montazerolghaem2025,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.1007/978-981-96-6938-7_5,X1/springer2025,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.crossref.org/works/10.1109/netwks.2016.7751150,X1/arbettu2016,HTTP 200 re-descargado,2026-12-10,sí,sí
+https://api.semanticscholar.org/graph/v1/paper/search?query=SDN+controller+benchmarking+comparison,X1/Q7 (reintento R1),HTTP 429 (confirmado),2026-12-10,no comprobable,n/d
+https://pypi.org/pypi/ryu/json,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://pypi.org/pypi/os-ken/json,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/faucetsdn/ryu/commits?sha=master&per_page=1,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/faucetsdn/faucet/commits?sha=main&per_page=1,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/openstack/os-ken/commits?sha=master&per_page=1,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/opennetworkinglab/onos/commits?sha=master&per_page=1,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/faucetsdn/ryu,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/faucetsdn/faucet,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/opennetworkinglab/onos,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://api.github.com/repos/faucetsdn/faucet/releases?per_page=5,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://git ls-remote --tags github.com/faucetsdn/ryu,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://git ls-remote --tags github.com/openstack/os-ken,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://git ls-remote --tags github.com/faucetsdn/faucet,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://git ls-remote --tags github.com/opennetworkinglab/onos,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://repo1.maven.org/maven2/org/onosproject/onos-api/maven-metadata.xml,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/tags,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/commits?ref_name=develop&per_page=1,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/languages,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/files/LICENSE/raw?ref=master,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/tree?path=src/device/service/drivers&ref=master,X2,HTTP 200 re-abierto,2026-12-10,sí,sí
+https://raw.githubusercontent.com/faucetsdn/ryu/master/README.rst,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/openstack/os-ken/master/README.rst,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/faucetsdn/faucet/main/README.rst,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/faucetsdn/faucet/main/requirements.txt,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/faucetsdn/faucet/main/setup.py,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/faucetsdn/ryu/master/setup.cfg,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/opennetworkinglab/onos/master/README.md,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/openstack/os-ken/master/LICENSE,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://raw.githubusercontent.com/opendaylight/controller/master/LICENSE,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://docs.opendaylight.org/en/latest/downloads.html,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://docs.opendaylight.org/en/latest/release-notes/index.html,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://tfs.etsi.org/documentation/v8.0.0/supported_sbis_and_network_elements/,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+https://tfs.etsi.org/documentation/v8.0.0/supported_nbis/,X2,NO COMPROBADO en esta sesión,2026-12-10,no comprobable,n/d
+"https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/commits (paginado, ventana 12m)",X2/C-X2-051,HTTP 200 (7 páginas),2026-12-10,sí,sí
+evidencia cruda de X1 (https://arxiv.org/search?query=os-ken),X1/Q5,verificado sobre evidencia cruda (re-descargada),2026-12-10,sí,sí
+evidencia cruda de X1 (https://api.crossref.org/works?query=os-ken+controller),X1/Q13,verificado sobre evidencia cruda (re-descargada),2026-12-10,sí,sí
+evidencia cruda de X1 (https://arxiv.org/search?query=TeraFlowSDN),X1/Q14,verificado sobre evidencia cruda (re-descargada),2026-12-10,sí,sí

@@ -1,0 +1,104 @@
+# Propuesta de congelación de versiones — agente X2 (v1.1, tras revisión R1)
+# Fecha de congelación: 2026-12-10 (UTC)
+# Semántica de campos (F-4, R1):
+#   tag            : nombre del tag/release congelado
+#   tag_object_sha : SHA del OBJETO del tag anotado (refs/tags/X, cuando el tag es anotado)
+#   commit_sha     : SHA del COMMIT dereferenciado (refs/tags/X^{} en git ls-remote;
+#                    en un tag LIGERO coincide con la única línea de ls-remote)
+# Fuentes de los SHAs: git ls-remote (evidence/*_tags_lsremote.txt y las copias de R1),
+# API GitHub /tags (commit = dereferenciado) y API GitLab (commit.id = dereferenciado).
+frozen_date: "2026-12-10"
+window_12m_start: "2026-12-10T22:01:24Z"   # ventana de la corrida final de scripts/audit.py
+projects:
+
+  ryu:
+    canonical_repo: "https://github.com/faucetsdn/ryu"
+    frozen_version: "4.34"
+    pypi_upload_utc: "2020-05-27T21:45:25Z"
+    tag: "v4.34"
+    tag_type: "ligero (una sola línea en git ls-remote, sin ^{})"   # F-3 (R1)
+    tag_object_sha: null        # n/a: los tags ligeros no tienen objeto de tag
+    commit_sha: "c776e4cb68600b2ee0a4f38364f4a355502777f1"
+    source: "https://pypi.org/pypi/ryu/json + git ls-remote --tags (evidence/ryu_tags_lsremote.txt)"
+    language: Python
+    python_required: "sin python_requires explícito (pbr); clasificadores 3.5-3.9 en setup.cfg de master; hasta 3.7 en PyPI 4.34"
+    license_spdx: "Apache-2.0"
+    last_commit_master: {sha: "d6cda4f427ff", date: "2022-06-09T23:09:40Z"}
+    status: "sin commits en los últimos 12 meses (0); README «NOT CURRENTLY MAINTAINED»"
+
+  os-ken:
+    canonical_repo: "https://opendev.org/openstack/os-ken"
+    github_mirror: "https://github.com/openstack/os-ken"
+    frozen_version: "5.0.0"
+    pypi_upload_utc: "2026-11-18T19:01:33Z"
+    tag: "5.0.0"
+    tag_type: "anotado (dos líneas en git ls-remote: tag y ^{})"
+    tag_object_sha: "584eae20b756699439a67b18686079c55f50dc4a"
+    commit_sha: "1f6cf5221c69584ed1b09cf150c2321d26486ea2"   # dereferenciado (^{})
+    source: "https://pypi.org/pypi/os-ken/json + git ls-remote --tags (evidence/osken_tags_lsremote.txt)"
+    language: Python
+    python_required: ">=3.10 (requires_python PyPI 5.0.0; classifiers 3.10-3.13)"
+    license_spdx: "Apache-2.0"
+    last_commit_master: {sha: "0315d97ea2cc", date: "2026-11-25T13:48:51Z"}
+    status: "5.0.0 supera la 4.2.2 del plan v1; eventlet eliminado de master (parche 2026-10-21, merge 2026-11-18)"
+
+  faucet:
+    canonical_repo: "https://github.com/faucetsdn/faucet"
+    frozen_version: "1.10.12"
+    release_published_at: "2026-03-05T01:17:57Z"
+    tag: "1.10.12"
+    tag_type: "ligero (una sola línea en git ls-remote, sin ^{})"
+    tag_object_sha: null        # n/a: los tags ligeros no tienen objeto de tag
+    commit_sha: "29b167bd92b35431ff678e1e3677823405de7636"
+    source: "https://api.github.com/repos/faucetsdn/faucet/releases + git ls-remote --tags (evidence/faucet_tags_lsremote.txt)"
+    language: Python
+    python_required: ">=3.11 (python_requires en setup.py de main)"
+    license_spdx: "Apache-2.0"
+    dependency_note: "requirements.txt de main fija os_ken==3.1.0; eventlet>=0.34.3 solo con Python >= 3.12"
+    status: "última release 1.10.12 (5-mar-2026); main activo (último commit 2026-12-09T20:41:35Z, f01f62bb18ad)"
+
+  onos:
+    canonical_repo: "https://github.com/opennetworkinglab/onos"
+    upstream_gerrit: "https://gerrit.onosproject.org/onos"
+    frozen_version: "2.7.0"
+    tag: "2.7.0"
+    tag_type: "anotado (dos líneas en git ls-remote: tag y ^{}; ls-remote de R1)"
+    tag_object_sha: "c8f380d5e13756a65aa1a7b3739d4636cb7fa066"
+    commit_sha: "a821487ebbac55f2d7703e9dc36839ae60800288"   # dereferenciado (^{})
+    source: "https://repo.maven.apache.org/maven2/org/onosproject/onos-api/maven-metadata.xml (espejo de repo1.maven.org) + git ls-remote --tags (agents/R1/evidence/live/r1_lsremote_onos.txt)"
+    license_spdx: "Apache-2.0"
+    language: Java
+    java_required: "NO_VERIFICADO: ni el pom de onos-api 2.7.0 en Maven Central ni el README de master declaran la versión de Java"
+    last_commit_master: {sha: "dd5172e5a6e1", date: "2022-08-23T00:19:05Z", source: "feed Atom https://github.com/opennetworkinglab/onos/commits/master.atom"}
+    status: "sin commits en master desde 2022-08-23; sin tags 3.x en GitHub ni Maven"
+
+  opendaylight:
+    canonical_site: "https://docs.opendaylight.org/en/latest/downloads.html"
+    canonical_gerrit: "https://git.opendaylight.org/gerrit"
+    frozen_version: "Chromium (GA 29-jul-2026; SR1 24-oct-2026)"
+    tag: null
+    tag_type: "n/a: distribución agregada Karaf, no un único repositorio"
+    tag_object_sha: null
+    commit_sha: null
+    source: "https://docs.opendaylight.org/en/latest/downloads.html"
+    license_spdx: "EPL-1.0 (espejo GitHub del proyecto controller, verificado)"
+    license_status: "verificado por proyecto en sus mirrors; la distribución agregada no declara un único SPDX"
+    language: Java
+    java_required: "Java 21 (ejecución) y JDK 21 + Maven >= 3.9.5 (desarrollo), según release notes"
+    last_commit_mirrors: "yangtools 3c8d5fb26184 (2026-12-10T08:26:53Z) es el más reciente de los 6 mirrors consultados"
+    status: "plataforma activa; 3.352 commits en 12 meses sumando 6 mirrors Gerrit"
+
+  tfs:
+    canonical_repo: "https://labs.etsi.org/rep/tfs/controller"
+    frozen_version: "v8.0.0"
+    tag: "v8.0.0"
+    tag_type: "tipo no determinado sin ls-remote de GitLab; la API GitLab entrega el commit dereferenciado"
+    tag_object_sha: "NO_VERIFICADO (requeriría git ls-remote del repositorio ETSI)"
+    commit_sha: "05ecc5eb3d7d7211a8d19be1a5420d509194a88e"   # commit.id de la API GitLab (dereferenciado)
+    tag_created_at: "2026-11-11T19:33:32Z"
+    source: "https://labs.etsi.org/rep/api/v4/projects/tfs%2Fcontroller/repository/tags (evidence/tfs_tags.json)"
+    language: "Python (91.89 % del repo, API GitLab); microservicios sobre Kubernetes/MicroK8s"
+    python_required: "NO_VERIFICADO como versión única (microservicios heterogéneos); guía oficial exige MicroK8s v1.29.15"
+    license_spdx: "Apache-2.0"
+    license_source: "LICENSE de master vía API GitLab (evidence/tfs_license_api.json)"
+    status: "R8 congelada: tag v8.0.0 en GitLab confirmado (ya no solo «anunciada»); driver ryu presente en master; 9 autores normalizados en 12 meses (F-1 de R1)"

@@ -1,0 +1,73 @@
+% references.bib — revisor R5 (Seguridad, licencias y reproducibilidad)
+% Fuentes re-abiertas por R5 durante la revisión de X8. Todas x-tier 3 salvo la API
+% de NVD (x-tier 2). x-retrieved = fecha UTC de re-apertura por R5 (2026-12-10/11).
+
+@misc{ref_nvdapi_r5,
+  title       = {NVD CVE Search API 2.0 — re-verificación por CVE (cveId) y keywordSearch},
+  howpublished= {\url{https://services.nvd.nist.gov/rest/json/cves/2.0}},
+  note        = {R5 re-descargó 15 CVEs (cveId) y re-ejecutó keywordSearch=ryu; JSON en agents/R5/evidence/nvd/},
+  x-tier      = {2},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl directo; comparación programática contra cve_history.csv de X8 (scripts/recheck_nvd.py)},
+  x-verified-by = {R5},
+}
+
+@misc{ref_ryutls_r5,
+  title       = {Ryu docs — Setup TLS Connection (re-abierta por R5)},
+  howpublished= {\url{https://ryu.readthedocs.io/en/latest/tls.html}},
+  note        = {HTTP 200; 16964 B; sha256 idéntica a la copia de X8; contiene «ryu-manager --ctl-privkey ctl-privkey.pem --ctl-cert ctl-cert.pem --ca-certs ...» y ovs-vsctl set-ssl},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl; copia agents/R5/evidence/sources/ryu_tls.html; comparación sha256 con agents/X8/evidence/sources/ryu_tls.html},
+  x-verified-by = {R5},
+}
+
+@misc{ref_odlofp_r5,
+  title       = {OpenDaylight OpenFlow Plugin — Users/Operation guide (re-abierta por R5)},
+  howpublished= {\url{https://docs.opendaylight.org/projects/openflowplugin/en/latest/users/operation.html}},
+  note        = {HTTP 200; 118787 B; idéntica a la copia de X8; contiene «Configuring OpenFlow TLS», PKCS12, switch-connection-config, truststore},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl; copia agents/R5/evidence/sources/odl_ofp_operation.html},
+  x-verified-by = {R5},
+}
+
+@misc{ref_odlaaa_r5,
+  title       = {OpenDaylight AAA user guide (re-abierta por R5)},
+  howpublished= {\url{https://docs.opendaylight.org/projects/aaa/en/latest/user-guide.html}},
+  note        = {HTTP 200; 140775 B; idéntica a la copia de X8; contiene TokenAuthRealm, LDAP, Keystone, JWT, AAA CLI},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl; copia agents/R5/evidence/sources/odl_aaa_userguide.html},
+  x-verified-by = {R5},
+}
+
+@misc{ref_onosctl_r5,
+  title       = {ONOS Controller.java (protocols/openflow/ctl, master) — re-abierta por R5},
+  howpublished= {\url{https://raw.githubusercontent.com/opennetworkinglab/onos/master/protocols/openflow/ctl/src/main/java/org/onosproject/openflow/controller/impl/Controller.java}},
+  note        = {HTTP 200; 25865 B; idéntica a la copia de X8; contiene TlsMode {DISABLED, ENABLED, STRICT} y propiedad tlsMode},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl; copia agents/R5/evidence/sources/onos_Controller.java},
+  x-verified-by = {R5},
+}
+
+@misc{ref_faucetcfg_r5,
+  title       = {Faucet configuration reference (re-abierta por R5)},
+  howpublished= {\url{https://docs.faucet.nz/en/latest/configuration.html}},
+  note        = {HTTP 200; 103867 B; idéntica a la copia de X8; única mención TLS = EAP Types de 802.1X (MD5/PEAP/TLS/TTLS); sin opciones TLS para el canal OpenFlow},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl; copia agents/R5/evidence/sources/faucet_configuration.html},
+  x-verified-by = {R5},
+}
+
+@misc{ref_tfsnbis_r5,
+  title       = {TeraFlowSDN — Supported NBIs (re-abierta por R5)},
+  howpublished= {\url{https://tfs.etsi.org/documentation/latest/supported_nbis/}},
+  note        = {HTTP 200; 45859 B; idéntica a la copia de X8; documenta TFS API (gRPC + REST /tfs-api/); sin declaraciones de autenticación NBI},
+  x-tier      = {3},
+  x-retrieved = {2026-12-11},
+  x-method    = {curl; copia agents/R5/evidence/sources/tfs_nbis.html},
+  x-verified-by = {R5},
+}

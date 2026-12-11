@@ -1,0 +1,16 @@
+# Salida del validador (validate_agent_dir.py) sobre agents/R3 — R3
+
+=== Ciclo v1.0 (2026-12-10) ===
+--- Pasada 1 (antes de manifest.json e inputs.json)
+falta manifest.json
+falta inputs.json
+exit: 1
+
+--- Pasada 2 (con todos los archivos de control)
+OK
+exit: 0
+
+=== Ciclo v1.1 (re-verificación, 2026-12-11) ===
+--- Pasada 3 (manifest regenerado con 12 archivos, incluye evidencia de la re-verificación)
+OK
+exit: 0

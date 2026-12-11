@@ -1,0 +1,424 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>ryu.services.protocols.bgp.application &mdash; Ryu 4.34 documentation</title>
+  
+
+  
+  
+  
+  
+
+  
+  <script type="text/javascript" src="../_static/js/modernizr.min.js"></script>
+  
+    
+      <script type="text/javascript" id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script type="text/javascript" src="../_static/jquery.js"></script>
+        <script type="text/javascript" src="../_static/underscore.js"></script>
+        <script type="text/javascript" src="../_static/doctools.js"></script>
+        <script type="text/javascript" src="../_static/language_data.js"></script>
+        
+    
+    <script type="text/javascript" src="../_static/js/theme.js"></script>
+
+    
+
+  
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="ryu.app.rest_vtep" href="rest_vtep.html" /> 
+
+<!-- RTD Extra Head -->
+
+
+
+<script type="application/json" id="READTHEDOCS_DATA">{"ad_free": false, "api_host": "https://readthedocs.org", "build_date": "2022-06-09T23:10:30Z", "builder": "sphinx", "canonical_url": null, "commit": "d6cda4f4", "docroot": "/doc/source/", "features": {"docsearch_disabled": false}, "global_analytics_code": "UA-17997319-1", "language": "en", "page": "app/bgp_application", "programming_language": "words", "project": "ryu", "proxied_api_host": "/_", "source_suffix": ".rst", "subprojects": {}, "theme": "sphinx_rtd_theme", "user_analytics_code": "", "version": "latest"}</script>
+
+<!--
+Using this variable directly instead of using `JSON.parse` is deprecated.
+The READTHEDOCS_DATA global variable will be removed in the future.
+-->
+<script type="text/javascript">
+READTHEDOCS_DATA = JSON.parse(document.getElementById('READTHEDOCS_DATA').innerHTML);
+</script>
+
+
+
+<!-- end RTD <extrahead> -->
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="ryu" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/app/bgp_application.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+          
+
+          
+            <a href="../index.html" class="icon icon-home"> Ryu
+          
+
+          
+          </a>
+
+          
+            
+            
+            
+              <div class="version">
+                latest
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developing.html">Writing Your Ryu Application</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tests.html">Tests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../snort_integrate.html">Snort Intergration</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../app.html">Built-in Ryu applications</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ofctl.html">ryu.app.ofctl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ofctl_rest.html">ryu.app.ofctl_rest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rest_vtep.html">ryu.app.rest_vtep</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ryu.services.protocols.bgp.application</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ssh-console">SSH Console</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#integration-with-other-applications">Integration with Other Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#api-reference">API Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Ryu</a>
+        
+      </nav>
+
+
+      <div class="wy-nav-content">
+        
+        <div class="rst-content">
+        
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="../index.html">Docs</a> &raquo;</li>
+        
+          <li><a href="../app.html">Built-in Ryu applications</a> &raquo;</li>
+        
+      <li>ryu.services.protocols.bgp.application</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+            
+              <a href="https://github.com/faucetsdn/ryu/blob/master/doc/source/app/bgp_application.rst" class="fa fa-github"> Edit on GitHub</a>
+            
+          
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="section" id="module-ryu.services.protocols.bgp.application">
+<span id="ryu-services-protocols-bgp-application"></span><h1>ryu.services.protocols.bgp.application<a class="headerlink" href="#module-ryu.services.protocols.bgp.application" title="Permalink to this headline">¶</a></h1>
+<p>This module provides a convenient application for using Ryu BGPSpeaker and for
+writing your BGP application.</p>
+<p>It reads a configuration file which includes settings for neighbors, routes
+and some others.
+Please refer to <code class="docutils literal notranslate"><span class="pre">ryu/services/protocols/bgp/bgp_sample_conf.py</span></code> for the
+sample configuration.</p>
+<p>Usage Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ryu-manager ryu/services/protocols/bgp/application.py \
+    --bgp-app-config-file ryu/services/protocols/bgp/bgp_sample_conf.py
+</pre></div>
+</div>
+<div class="section" id="ssh-console">
+<h2>SSH Console<a class="headerlink" href="#ssh-console" title="Permalink to this headline">¶</a></h2>
+<p>You can also use the SSH console and see the RIB and do some operations from
+this console.
+The SSH port and username/password can be configured by the configuration file.
+You can check the help by hitting '?' key in this interface.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ssh localhost -p 4990
+
+Hello, this is Ryu BGP speaker (version 4.19).
+
+bgpd&gt; # Hit &#39;?&#39; key
+ clear - allows to reset BGP connections
+ help - show this help
+ quit - exit this session
+ set - set runtime settings
+ show - shows runtime state information
+bgpd&gt;
+bgpd&gt; show rib all
+Status codes: * valid, &gt; best
+Origin codes: i - IGP, e - EGP, ? - incomplete
+     Network        Labels   Next Hop   Reason      Metric LocPrf Path
+ *&gt;  10.10.1.0/24   None     0.0.0.0    Only Path                 i
+bgpd&gt;
+</pre></div>
+</div>
+</div>
+<div class="section" id="integration-with-other-applications">
+<h2>Integration with Other Applications<a class="headerlink" href="#integration-with-other-applications" title="Permalink to this headline">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ryu.services.protocols.bgp.application.RyuBGPSpeaker</span></code> will notifies the
+following events to other Ryu applications.</p>
+<blockquote>
+<div><ul class="simple">
+<li><code class="docutils literal notranslate"><span class="pre">EventBestPathChanged</span></code></li>
+<li><code class="docutils literal notranslate"><span class="pre">EventAdjRibInChanged</span></code></li>
+<li><code class="docutils literal notranslate"><span class="pre">EventPeerDown</span></code></li>
+<li><code class="docutils literal notranslate"><span class="pre">EventPeerUp</span></code></li>
+</ul>
+</div></blockquote>
+<p>To catch these events, specify <code class="docutils literal notranslate"><span class="pre">&#64;set_ev_cls()</span></code> decorator to the event
+handlers in the Ryu applications.</p>
+<p>Example Application:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># my_bgp_app.py</span>
+
+<span class="kn">from</span> <span class="nn">ryu.base</span> <span class="kn">import</span> <span class="n">app_manager</span>
+<span class="kn">from</span> <span class="nn">ryu.controller.handler</span> <span class="kn">import</span> <span class="n">set_ev_cls</span>
+<span class="kn">from</span> <span class="nn">ryu.services.protocols.bgp</span> <span class="kn">import</span> <span class="n">application</span> <span class="k">as</span> <span class="n">bgp_application</span>
+
+
+<span class="k">class</span> <span class="nc">MyBGPApp</span><span class="p">(</span><span class="n">app_manager</span><span class="o">.</span><span class="n">RyuApp</span><span class="p">):</span>
+    <span class="n">_CONTEXTS</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;ryubgpspeaker&#39;</span><span class="p">:</span> <span class="n">bgp_application</span><span class="o">.</span><span class="n">RyuBGPSpeaker</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">MyBGPApp</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="c1"># Stores &quot;ryu.services.protocols.bgp.application.RyuBGPSpeaker&quot;</span>
+        <span class="c1"># instance in order to call the APIs of</span>
+        <span class="c1"># &quot;ryu.services.protocols.bgp.bgpspeaker.BGPSpeaker&quot; via</span>
+        <span class="c1"># &quot;self.app.speaker&quot;.</span>
+        <span class="c1"># Please note at this time, &quot;BGPSpeaker&quot; is NOT instantiated yet.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">app</span> <span class="o">=</span> <span class="n">kwargs</span><span class="p">[</span><span class="s1">&#39;ryubgpspeaker&#39;</span><span class="p">]</span>
+
+    <span class="nd">@set_ev_cls</span><span class="p">(</span><span class="n">bgp_application</span><span class="o">.</span><span class="n">EventBestPathChanged</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_best_patch_changed_handler</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ev</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="s1">&#39;Best path changed: is_withdraw=</span><span class="si">%s</span><span class="s1">, path=</span><span class="si">%s</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="n">ev</span><span class="o">.</span><span class="n">is_withdraw</span><span class="p">,</span> <span class="n">ev</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Usage Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ryu-manager my_bgp_app.py \
+    --bgp-app-config-file ryu/services/protocols/bgp/bgp_sample_conf.py
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">For the APIs for <code class="docutils literal notranslate"><span class="pre">ryu.services.protocols.bgp.bgpspeaker.BGPSpeaker</span></code>,
+please refer to <a class="reference internal" href="../library_bgp_speaker_ref.html"><span class="doc">BGP speaker library API Reference</span></a>.</p>
+</div>
+</div>
+<div class="section" id="api-reference">
+<h2>API Reference<a class="headerlink" href="#api-reference" title="Permalink to this headline">¶</a></h2>
+<dl class="exception">
+<dt id="ryu.services.protocols.bgp.application.ApplicationException">
+<em class="property">exception </em><code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">ApplicationException</code><span class="sig-paren">(</span><em>desc=None</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.ApplicationException" title="Permalink to this definition">¶</a></dt>
+<dd><p>Specific Base exception related to <cite>BSPSpeaker</cite>.</p>
+</dd></dl>
+
+<dl class="class">
+<dt id="ryu.services.protocols.bgp.application.EventAdjRibInChanged">
+<em class="property">class </em><code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">EventAdjRibInChanged</code><span class="sig-paren">(</span><em>path</em>, <em>is_withdraw</em>, <em>peer_ip</em>, <em>peer_as</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.EventAdjRibInChanged" title="Permalink to this definition">¶</a></dt>
+<dd><p>Event called when any adj-RIB-in path is changed due to UPDATE messages
+or remote peer's down.</p>
+<p>This event is the wrapper for <code class="docutils literal notranslate"><span class="pre">adj_rib_in_change_handler</span></code> of
+<code class="docutils literal notranslate"><span class="pre">bgpspeaker.BGPSpeaker</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> attribute contains an instance of <code class="docutils literal notranslate"><span class="pre">info_base.base.Path</span></code>
+subclasses.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">is_withdraw</span></code> attribute is <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code> attribute has the
+information of the withdraw route.</p>
+<p><code class="docutils literal notranslate"><span class="pre">peer_ip</span></code> is the peer's IP address who sent this path.</p>
+<p><code class="docutils literal notranslate"><span class="pre">peer_as</span></code> is the peer's AS number who sent this path.</p>
+</dd></dl>
+
+<dl class="class">
+<dt id="ryu.services.protocols.bgp.application.EventBestPathChanged">
+<em class="property">class </em><code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">EventBestPathChanged</code><span class="sig-paren">(</span><em>path</em>, <em>is_withdraw</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.EventBestPathChanged" title="Permalink to this definition">¶</a></dt>
+<dd><p>Event called when any best remote path is changed due to UPDATE messages
+or remote peer's down.</p>
+<p>This event is the wrapper for <code class="docutils literal notranslate"><span class="pre">best_path_change_handler</span></code> of
+<code class="docutils literal notranslate"><span class="pre">bgpspeaker.BGPSpeaker</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> attribute contains an instance of <code class="docutils literal notranslate"><span class="pre">info_base.base.Path</span></code>
+subclasses.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">is_withdraw</span></code> attribute is <code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code> attribute has the
+information of the withdraw route.</p>
+</dd></dl>
+
+<dl class="class">
+<dt id="ryu.services.protocols.bgp.application.EventPeerDown">
+<em class="property">class </em><code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">EventPeerDown</code><span class="sig-paren">(</span><em>remote_ip</em>, <em>remote_as</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.EventPeerDown" title="Permalink to this definition">¶</a></dt>
+<dd><p>Event called when the session to the remote peer goes down.</p>
+<p>This event is the wrapper for <code class="docutils literal notranslate"><span class="pre">peer_down_handler</span></code> of
+<code class="docutils literal notranslate"><span class="pre">bgpspeaker.BGPSpeaker</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">remote_ip</span></code> attribute is the IP address of the remote peer.</p>
+<p><code class="docutils literal notranslate"><span class="pre">remote_as</span></code> attribute is the AS number of the remote peer.</p>
+</dd></dl>
+
+<dl class="class">
+<dt id="ryu.services.protocols.bgp.application.EventPeerUp">
+<em class="property">class </em><code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">EventPeerUp</code><span class="sig-paren">(</span><em>remote_ip</em>, <em>remote_as</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.EventPeerUp" title="Permalink to this definition">¶</a></dt>
+<dd><p>Event called when the session to the remote peer goes up.</p>
+<p>This event is the wrapper for <code class="docutils literal notranslate"><span class="pre">peer_up_handler</span></code> of
+<code class="docutils literal notranslate"><span class="pre">bgpspeaker.BGPSpeaker</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">remote_ip</span></code> attribute is the IP address of the remote peer.</p>
+<p><code class="docutils literal notranslate"><span class="pre">remote_as</span></code> attribute is the AS number of the remote peer.</p>
+</dd></dl>
+
+<dl class="class">
+<dt id="ryu.services.protocols.bgp.application.RyuBGPSpeaker">
+<em class="property">class </em><code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">RyuBGPSpeaker</code><span class="sig-paren">(</span><em>*args</em>, <em>**kwargs</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.RyuBGPSpeaker" title="Permalink to this definition">¶</a></dt>
+<dd><p>Base application for implementing BGP applications.</p>
+<dl class="method">
+<dt id="ryu.services.protocols.bgp.application.RyuBGPSpeaker.start">
+<code class="descname">start</code><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.RyuBGPSpeaker.start" title="Permalink to this definition">¶</a></dt>
+<dd><p>Hook that is called after startup initialization is done.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="function">
+<dt id="ryu.services.protocols.bgp.application.load_config">
+<code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">load_config</code><span class="sig-paren">(</span><em>config_file</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.load_config" title="Permalink to this definition">¶</a></dt>
+<dd><p>Validates the given file for use as the settings file for BGPSpeaker
+and loads the configuration from the given file as a module instance.</p>
+</dd></dl>
+
+<dl class="function">
+<dt id="ryu.services.protocols.bgp.application.validate_rpc_host">
+<code class="descclassname">ryu.services.protocols.bgp.application.</code><code class="descname">validate_rpc_host</code><span class="sig-paren">(</span><em>ip</em><span class="sig-paren">)</span><a class="headerlink" href="#ryu.services.protocols.bgp.application.validate_rpc_host" title="Permalink to this definition">¶</a></dt>
+<dd><p>Validates the given ip for use as RPC server address.</p>
+</dd></dl>
+
+</div>
+</div>
+
+
+           </div>
+           
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+      
+        <a href="rest_vtep.html" class="btn btn-neutral float-left" title="ryu.app.rest_vtep" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2011-2014 Nippon Telegraph and Telephone Corporation
+      
+        <span class="commit">
+          Revision <code>d6cda4f4</code>.
+        </span>
+      
+
+    </p>
+  </div>
+  Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a <a href="https://github.com/rtfd/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>. 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+  
+
+
+
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+
+  
+   
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+ "note": "Comparacion de conteos: tfs_author_emails.json (X2) vs raw final con canon TFS_AUTHOR_CANON (recalculo propio R1)",
+ "email_file_by_person": {
+  "gifrerenom(lluis.gifre@cttc.es)": 705,
+  "wakbar(wakbar@cttc.es)": 164,
+  "armingol": 91,
+  "katsikas(gkatsikas@ubitech.eu)": 35,
+  "katsikas(noreply)": 13,
+  "rahhal": 48,
+  "sgambelluri": 42,
+  "natalino": 10,
+  "velazquez": 2,
+  "babischat": 1
+ },
+ "raw_final_canonical": {
+  "gifrerenom": 714,
+  "Carlos Natalino": 4,
+  "Georgios P. Katsikas": 47,
+  "sgambelluri": 42,
+  "wakbar": 164,
+  "rahhal": 47,
+  "velazquez": 1,
+  "armingol": 91,
+  "BabisChat": 1
+ },
+ "both_total": 1111,
+ "raw_total": 1111
+}

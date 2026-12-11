@@ -1,0 +1,149 @@
+{
+  "crossref": [
+    {
+      "doi": "10.1145/1868447.1868466",
+      "source": "crossref",
+      "status": 200,
+      "title": "A network in a laptop",
+      "container": "Proceedings of the 9th ACM SIGCOMM Workshop on Hot Topics in Networks",
+      "authors": [
+        "Bob Lantz",
+        "Brandon Heller",
+        "Nick McKeown"
+      ],
+      "year": 2010,
+      "type": "proceedings-article",
+      "evidence": "crossref_10.1145_1868447.1868466.json",
+      "note": "Lantz et al., Mininet (HotNets-XIX)"
+    },
+    {
+      "doi": "10.1145/2620728.2620744",
+      "source": "crossref",
+      "status": 200,
+      "title": "ONOS",
+      "container": "Proceedings of the third workshop on Hot topics in software defined networking",
+      "authors": [
+        "Pankaj Berde",
+        "Matteo Gerola",
+        "Jonathan Hart",
+        "Yuta Higuchi",
+        "Masayoshi Kobayashi",
+        "Toshio Koide",
+        "Bob Lantz",
+        "Brian O'Connor",
+        "Pavlin Radoslavov",
+        "William Snow",
+        "Guru Parulkar"
+      ],
+      "year": 2014,
+      "type": "proceedings-article",
+      "evidence": "crossref_10.1145_2620728.2620744.json",
+      "note": "Berde et al., ONOS (SIGCOMM demo)"
+    },
+    {
+      "doi": "10.3390/electronics11172715",
+      "source": "crossref",
+      "status": 200,
+      "title": "A Comparative Study of Software Defined Networking Controllers Using Mininet",
+      "container": "Electronics",
+      "authors": [
+        "Neelam Gupta",
+        "Mashael S. Maashi",
+        "Sarvesh Tanwar",
+        "Sumit Badotra",
+        "Mohammed Aljebreen",
+        "Salil Bharany"
+      ],
+      "year": 2022,
+      "type": "journal-article",
+      "evidence": "crossref_10.3390_electronics11172715.json",
+      "note": "Gupta et al. 2022 (Electronics)"
+    },
+    {
+      "doi": "10.1145/2807591.2807644",
+      "source": "crossref",
+      "status": 200,
+      "title": "Scientific benchmarking of parallel computing systems",
+      "container": "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis",
+      "authors": [
+        "Torsten Hoefler",
+        "Roberto Belli"
+      ],
+      "year": 2015,
+      "type": "proceedings-article",
+      "evidence": "crossref_10.1145_2807591.2807644.json",
+      "note": "Hoefler y Belli (SC15)"
+    },
+    {
+      "doi": "10.1145/1297027.1297033",
+      "source": "crossref",
+      "status": 200,
+      "title": "Statistically rigorous java performance evaluation",
+      "container": "Proceedings of the 22nd annual ACM SIGPLAN conference on Object-oriented programming systems, languages and applications",
+      "authors": [
+        "Andy Georges",
+        "Dries Buytaert",
+        "Lieven Eeckhout"
+      ],
+      "year": 2007,
+      "type": "proceedings-article",
+      "evidence": "crossref_10.1145_1297027.1297033.json",
+      "note": "Georges et al. (OOPSLA 2007)"
+    },
+    {
+      "doi": "10.1109/JPROC.2014.2371999",
+      "source": "crossref",
+      "status": 200,
+      "title": "Software-Defined Networking: A Comprehensive Survey",
+      "container": "Proceedings of the IEEE",
+      "authors": [
+        "Diego Kreutz",
+        "Fernando M. V. Ramos",
+        "Paulo Esteves Verissimo",
+        "Christian Esteve Rothenberg",
+        "Siamak Azodolmolky",
+        "Steve Uhlig"
+      ],
+      "year": 2015,
+      "type": "journal-article",
+      "evidence": "crossref_10.1109_JPROC.2014.2371999.json",
+      "note": "Kreutz et al. (Proc. IEEE)"
+    },
+    {
+      "doi": "10.1145/3421764",
+      "source": "crossref",
+      "status": null,
+      "error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "note": "Zhu et al. (ACM CSUR)"
+    }
+  ],
+  "arxiv": {
+    "id": "arXiv:2609.35585",
+    "source": "arxiv",
+    "status": 200,
+    "title": "Resource versus Responsiveness: Benchmarking SDN Controller Runtimes for a Moving-Target-Defense Control Plane at Scale",
+    "authors": [
+      "Souhail Chakkour",
+      "Umesh Biswas",
+      "Charan Gudla"
+    ],
+    "published": "2026-09-28T16:38:30Z",
+    "updated": "2026-12-10T20:43:42Z",
+    "summary": "Network Moving Target Defense (MTD) built on Software-Defined Networking (SDN) continuously rotates host-facing addresses to invalidate an attacker's reconnaissance. Each rotation creates a burst of control-plane mutations, while new connections may simultaneously require reactive flow installation. Yet SDN controller runtime is usually treated as an implementation detail in the MTD literature. We show that it materially affects performance. We port the same Continuity-Preserving Address Mutation (CPAM) logic to three widely used controllers: Ryu (single-threaded cooperative Python), OpenDaylight, and ONOS (both multi-threaded JVM), and evaluate them on an identical 500-host campus fabric using an RFC 8456-aligned methodology with ten runs per controller. All three provide near-zero loss, sub-millisecond jitter, and preserve established sessions, but their control-plane behavior differs sharply. OpenDaylight and ONOS keep reactive latency low and stable, whereas Ryu serializes reactive flow installation behind periodic rotation work, increasing reactive RTT by about 100x and causing a small number of setup-time failures. Ryu uses far less memory, while ONOS achieves OpenDaylight-class reactive latency with the lowest CPU utilization of the three and a smaller live heap than OpenDaylight. These results expose distinct resource-versus-responsiveness operating points and show that controller selection should be treated as a first-class design decision in SDN-based MTD.",
+    "abs_url": "https://arxiv.org/abs/2609.35585",
+    "evidence": "arxiv_api_2609.35585.xml",
+    "abs_title": "[2609.35585] Resource versus Responsiveness: Benchmarking SDN Controller Runtimes for a Moving-Target-Defense Control Plane at Scale",
+    "abs_status": 200
+  },
+  "rfc": {
+    "id": "RFC 8456",
+    "source": "rfc-editor",
+    "status": 200,
+    "title": "Benchmarking Methodology for Software-Defined Networking (SDN) Controller Performance",
+    "header_authors": [],
+    "category": "Informational Veryx Technologies",
+    "abstract": "This document defines methodologies for benchmarking the control- plane performance of Software-Defined Networking (SDN) Controllers. The SDN Controller is a core component in the SDN architecture that controls the behavior of the network. SDN Controllers have been implemented with many varying designs in order to achieve their intended network functionality. Hence, the authors of this document have taken the approach of considering an SDN Controller to be a black box, defining the methodology in a manner that is agnostic to protocols and network services supported by controllers. This document provides a method for measuring the performance of all controller implementations.",
+    "evidence": "rfc8456.txt"
+  },
+  "retrieved_utc": "2026-12-10T20:46:15Z"
+}
