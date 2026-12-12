@@ -1,6 +1,6 @@
 {
   "name": "Docker + Full VM QEMU",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu24.04",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu26.04",
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "version": "latest",
@@ -15,5 +15,5 @@
     "--init",
     "--device=/dev/net/tun"
   ],
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils cloud-image-utils"
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils cloud-image-utils && curl -fsSL https://opencode.ai/v2/install | bash"
 }
