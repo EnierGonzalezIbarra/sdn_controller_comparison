@@ -30,7 +30,8 @@ INSTALL_LOG = AGENT / "install_log.md"
 IMAGE_TAG = "sdn-cmp/faucet:1.10.12"
 BASE = "python:3.11-slim"
 FAUCET_VERSION = "1.10.12"
-PULL_RETRIES = 5
+PULL_RETRIES = 8
+PULL_TIMEOUT = 2400
 
 
 def utc() -> str:
@@ -47,17 +48,22 @@ def log_line(command: str, rc: int, note: str = "") -> None:
 def run(command: str, evidence_name: str | None = None, check: bool = False,
         timeout: int = 900, note: str = "") -> int:
     """Ejecuta comando de shell, registra <UTC>\t<cmd>\t<rc> y guarda stdout+stderr."""
-    proc = subprocess.run(command, shell=True, text=True, capture_output=True, timeout=timeout)
-    out = (proc.stdout or "") + (proc.stderr or "")
-    log_line(command, proc.returncode, note)
+    try:
+        proc = subprocess.run(command, shell=True, text=True,
+                              capture_output=True, timeout=timeout)
+        rc, out = proc.returncode, (proc.stdout or "") + (proc.stderr or "")
+    except subprocess.TimeoutExpired as exc:
+        rc, out = 124, f"TIMEOUT {timeout}s\n{(exc.stdout or '')}{(exc.stderr or '')}"
+        note = (note + " " if note else "") + "timeout: matado"
+    log_line(command, rc, note)
     print(out[-2000:], end="" if out.endswith("\n") else "\n", flush=True)
     if evidence_name:
         (EVIDENCE / evidence_name).write_text(
-            f"# comando: {command}\n# rc: {proc.returncode}\n# fecha: {utc()}\n\n{out}",
+            f"# comando: {command}\n# rc: {rc}\n# fecha: {utc()}\n\n{out}",
             encoding="utf-8")
-    if check and proc.returncode != 0:
-        raise SystemExit(f"FALLO ({proc.returncode}): {command}")
-    return proc.returncode
+    if check and rc != 0:
+        raise SystemExit(f"FALLO ({rc}): {command}")
+    return rc
 
 
 def main() -> int:
@@ -68,25 +74,30 @@ def main() -> int:
         f"# Ejecución desde cero por scripts/build_faucet_image.py\n\n",
         encoding="utf-8")
 
-    # 1. pull de la base con reintentos (la red de la máquina efímera corta conexiones)
+    # 1. pull de la base con reintentos (la red de la máquina efímera corta conexiones;
+    #    en 2 intentos previos falló con «connection reset by peer» y 1 con timeout 900 s)
     for attempt in range(1, PULL_RETRIES + 1):
         rc = run(f"docker pull {BASE}", evidence_name="docker_pull_python311slim.txt",
-                 note=f"intento {attempt}/{PULL_RETRIES}")
+                 timeout=PULL_TIMEOUT, note=f"intento {attempt}/{PULL_RETRIES}")
         if rc == 0:
             break
         time.sleep(10 * attempt)
     if rc != 0:
+        log_line("LISTO", 1, "ABORTADO: pull de la base imposible tras los reintentos")
         return 1
 
     # 2. RepoDigest REAL de la base → fija FROM …@sha256:… en el Dockerfile
     run(f"docker image inspect {BASE} --format '{{{{.RepoDigests}}}}'",
         evidence_name="base_image_inspect.txt", check=True)
     repodigest = (EVIDENCE / "base_image_inspect.txt").read_text().strip().splitlines()
-    repodigest = [l for l in repodigest if l.startswith("[") or "@sha256:" in l]
+    repodigest = [l for l in repodigest if "@sha256:" in l]
     repodigest = repodigest[-1].strip("[]") if repodigest else ""
-    if "@sha256:" not in repodigest:
+    # {{.RepoDigests}} usa el nombre canónico del repo («python@sha256:…»); se reconstruye
+    # la referencia tag@digest para el FROM (python:3.11-slim@sha256:… es válida y precisa).
+    digest_sha = repodigest.split("@sha256:")[-1].strip() if "@sha256:" in repodigest else ""
+    base_digest = f"{BASE}@sha256:{digest_sha}" if digest_sha else ""
+    if not base_digest:
         raise SystemExit("no hay RepoDigest real para la imagen base; abortando (no se inventa)")
-    base_digest = [d for d in repodigest.split() if d.startswith(f"{BASE}@sha256:")][0]
     dockerfile = AGENT / "Dockerfile"
     text = dockerfile.read_text(encoding="utf-8")
     if "FROM python:3.11-slim@sha256:PENDING_PULL_REPODIGEST" in text:

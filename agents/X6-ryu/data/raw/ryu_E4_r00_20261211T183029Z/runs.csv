@@ -1,0 +1,2 @@
+run_id,controller,scenario,repetition,param_n_switches,param_n_flows,param_mode,param_extra,started_at,ended_at,warmup_s,status,discard_reason,env_fingerprint
+ryu_E4_r00_20261211T183029Z,ryu,E4,0,1,,,,2026-12-11T18:30:30.864422Z,2026-12-11T18:30:37.824786Z,2,ok,,6fd445f89ff159cefbcd9283a6ac5ad592681f8d719b10ffce6599e55d927e11

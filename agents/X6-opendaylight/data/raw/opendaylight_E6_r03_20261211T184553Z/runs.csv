@@ -1,0 +1,2 @@
+run_id,controller,scenario,repetition,param_n_switches,param_n_flows,param_mode,param_extra,started_at,ended_at,warmup_s,status,discard_reason,env_fingerprint
+opendaylight_E6_r03_20261211T184553Z,opendaylight,E6,3,1,,proactive,,2026-12-11T18:45:55.101918Z,2026-12-11T18:45:58.180758Z,2,crashed,uninduced_crash,6fd445f89ff159cefbcd9283a6ac5ad592681f8d719b10ffce6599e55d927e11

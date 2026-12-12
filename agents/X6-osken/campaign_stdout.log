@@ -1,0 +1,103 @@
+lease adquirido por X6-os-ken en /home/gonzalezibarraenier/sdn_controller_comparison/shared/locks/hw.lease
+lease refrescado: 2026-12-11T18:52:53Z
+{"i": 1, "scenario": "E2", "repetition": 4, "run_id": "os-ken_E2_r04", "status": "ok", "discard_reason": "", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:52:59Z
+{"i": 2, "scenario": "E1", "repetition": 3, "run_id": "os-ken_E1_r03", "status": "ok", "discard_reason": "", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:53:04Z
+{"i": 3, "scenario": "E7", "repetition": 3, "run_id": "os-ken_E7_r03", "status": "ok", "discard_reason": "", "duration_s": 66.4}
+lease refrescado: 2026-12-11T18:54:10Z
+{"i": 4, "scenario": "E3", "repetition": 2, "run_id": "os-ken_E3_r02", "status": "ok", "discard_reason": "", "duration_s": 11.5}
+lease refrescado: 2026-12-11T18:54:22Z
+{"i": 5, "scenario": "E2", "repetition": 2, "run_id": "os-ken_E2_r02", "status": "ok", "discard_reason": "", "duration_s": 7.0}
+lease refrescado: 2026-12-11T18:54:29Z
+{"i": 6, "scenario": "E6", "repetition": 0, "run_id": "os-ken_E6_r00", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 6.0}
+lease refrescado: 2026-12-11T18:54:35Z
+{"i": 7, "scenario": "E1", "repetition": 4, "run_id": "os-ken_E1_r04", "status": "ok", "discard_reason": "", "duration_s": 6.9}
+lease refrescado: 2026-12-11T18:54:42Z
+{"i": 8, "scenario": "E6", "repetition": 4, "run_id": "os-ken_E6_r04", "status": "ok", "discard_reason": "", "duration_s": 6.4}
+lease refrescado: 2026-12-11T18:54:48Z
+{"i": 9, "scenario": "E0", "repetition": 3, "run_id": "os-ken_E0_r03", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.2}
+lease refrescado: 2026-12-11T18:54:53Z
+{"i": 10, "scenario": "E2", "repetition": 4, "run_id": "os-ken_E2_r04", "status": "ok", "discard_reason": "", "duration_s": 5.6}
+lease refrescado: 2026-12-11T18:54:59Z
+{"i": 11, "scenario": "E6", "repetition": 3, "run_id": "os-ken_E6_r03", "status": "ok", "discard_reason": "", "duration_s": 5.6}
+lease refrescado: 2026-12-11T18:55:05Z
+{"i": 12, "scenario": "E1", "repetition": 1, "run_id": "os-ken_E1_r01", "status": "ok", "discard_reason": "", "duration_s": 7.3}
+lease refrescado: 2026-12-11T18:55:12Z
+{"i": 13, "scenario": "E3", "repetition": 4, "run_id": "os-ken_E3_r04", "status": "ok", "discard_reason": "", "duration_s": 35.5}
+lease refrescado: 2026-12-11T18:55:47Z
+{"i": 14, "scenario": "E7", "repetition": 4, "run_id": "os-ken_E7_r04", "status": "ok", "discard_reason": "", "duration_s": 66.2}
+lease refrescado: 2026-12-11T18:56:54Z
+{"i": 15, "scenario": "E0", "repetition": 1, "run_id": "os-ken_E0_r01", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:56:59Z
+{"i": 16, "scenario": "E1", "repetition": 1, "run_id": "os-ken_E1_r01", "status": "ok", "discard_reason": "", "duration_s": 5.8}
+lease refrescado: 2026-12-11T18:57:05Z
+{"i": 17, "scenario": "E7", "repetition": 1, "run_id": "os-ken_E7_r01", "status": "ok", "discard_reason": "", "duration_s": 66.2}
+lease refrescado: 2026-12-11T18:58:11Z
+{"i": 18, "scenario": "E2", "repetition": 2, "run_id": "os-ken_E2_r02", "status": "ok", "discard_reason": "", "duration_s": 6.2}
+lease refrescado: 2026-12-11T18:58:17Z
+{"i": 19, "scenario": "E4", "repetition": 3, "run_id": "os-ken_E4_r03", "status": "ok", "discard_reason": "", "duration_s": 9.2}
+lease refrescado: 2026-12-11T18:58:26Z
+{"i": 20, "scenario": "E2", "repetition": 0, "run_id": "os-ken_E2_r00", "status": "ok", "discard_reason": "", "duration_s": 6.9}
+lease refrescado: 2026-12-11T18:58:33Z
+{"i": 21, "scenario": "E6", "repetition": 0, "run_id": "os-ken_E6_r00", "status": "ok", "discard_reason": "", "duration_s": 6.9}
+lease refrescado: 2026-12-11T18:58:40Z
+{"i": 22, "scenario": "E2", "repetition": 3, "run_id": "os-ken_E2_r03", "status": "ok", "discard_reason": "", "duration_s": 5.9}
+lease refrescado: 2026-12-11T18:58:46Z
+{"i": 23, "scenario": "E4", "repetition": 1, "run_id": "os-ken_E4_r01", "status": "ok", "discard_reason": "", "duration_s": 8.6}
+lease refrescado: 2026-12-11T18:58:55Z
+{"i": 24, "scenario": "E1", "repetition": 4, "run_id": "os-ken_E1_r04", "status": "ok", "discard_reason": "", "duration_s": 6.4}
+lease refrescado: 2026-12-11T18:59:01Z
+{"i": 25, "scenario": "E6", "repetition": 3, "run_id": "os-ken_E6_r03", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.8}
+lease refrescado: 2026-12-11T18:59:07Z
+{"i": 26, "scenario": "E2", "repetition": 1, "run_id": "os-ken_E2_r01", "status": "ok", "discard_reason": "", "duration_s": 5.6}
+lease refrescado: 2026-12-11T18:59:12Z
+{"i": 27, "scenario": "E1", "repetition": 0, "run_id": "os-ken_E1_r00", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:59:18Z
+{"i": 28, "scenario": "E6", "repetition": 2, "run_id": "os-ken_E6_r02", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:59:23Z
+{"i": 29, "scenario": "E2", "repetition": 1, "run_id": "os-ken_E2_r01", "status": "ok", "discard_reason": "", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:59:29Z
+{"i": 30, "scenario": "E6", "repetition": 2, "run_id": "os-ken_E6_r02", "status": "ok", "discard_reason": "", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:59:34Z
+{"i": 31, "scenario": "E1", "repetition": 3, "run_id": "os-ken_E1_r03", "status": "ok", "discard_reason": "", "duration_s": 6.6}
+lease refrescado: 2026-12-11T18:59:41Z
+{"i": 32, "scenario": "E2", "repetition": 0, "run_id": "os-ken_E2_r00", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T18:59:46Z
+{"i": 33, "scenario": "E4", "repetition": 2, "run_id": "os-ken_E4_r02", "status": "ok", "discard_reason": "", "duration_s": 8.3}
+lease refrescado: 2026-12-11T18:59:55Z
+{"i": 34, "scenario": "E3", "repetition": 3, "run_id": "os-ken_E3_r03", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T19:00:00Z
+{"i": 35, "scenario": "E1", "repetition": 2, "run_id": "os-ken_E1_r02", "status": "ok", "discard_reason": "", "duration_s": 6.6}
+lease refrescado: 2026-12-11T19:00:07Z
+{"i": 36, "scenario": "E3", "repetition": 0, "run_id": "os-ken_E3_r00", "status": "ok", "discard_reason": "", "duration_s": 35.3}
+lease refrescado: 2026-12-11T19:00:42Z
+{"i": 37, "scenario": "E0", "repetition": 0, "run_id": "os-ken_E0_r00", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 4.9}
+lease refrescado: 2026-12-11T19:00:47Z
+{"i": 38, "scenario": "E4", "repetition": 0, "run_id": "os-ken_E4_r00", "status": "ok", "discard_reason": "", "duration_s": 8.8}
+lease refrescado: 2026-12-11T19:00:56Z
+{"i": 39, "scenario": "E2", "repetition": 3, "run_id": "os-ken_E2_r03", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T19:01:01Z
+{"i": 40, "scenario": "E1", "repetition": 2, "run_id": "os-ken_E1_r02", "status": "ok", "discard_reason": "", "duration_s": 5.6}
+lease refrescado: 2026-12-11T19:01:07Z
+{"i": 41, "scenario": "E6", "repetition": 1, "run_id": "os-ken_E6_r01", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.3}
+lease refrescado: 2026-12-11T19:01:12Z
+{"i": 42, "scenario": "E7", "repetition": 2, "run_id": "os-ken_E7_r02", "status": "ok", "discard_reason": "", "duration_s": 65.4}
+lease refrescado: 2026-12-11T19:02:18Z
+{"i": 43, "scenario": "E4", "repetition": 4, "run_id": "os-ken_E4_r04", "status": "ok", "discard_reason": "", "duration_s": 8.7}
+lease refrescado: 2026-12-11T19:02:26Z
+{"i": 44, "scenario": "E7", "repetition": 0, "run_id": "os-ken_E7_r00", "status": "ok", "discard_reason": "", "duration_s": 65.4}
+lease refrescado: 2026-12-11T19:03:32Z
+{"i": 45, "scenario": "E6", "repetition": 4, "run_id": "os-ken_E6_r04", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.4}
+lease refrescado: 2026-12-11T19:03:37Z
+{"i": 46, "scenario": "E3", "repetition": 1, "run_id": "os-ken_E3_r01", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T19:03:42Z
+{"i": 47, "scenario": "E0", "repetition": 2, "run_id": "os-ken_E0_r02", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 4.9}
+lease refrescado: 2026-12-11T19:03:47Z
+{"i": 48, "scenario": "E6", "repetition": 1, "run_id": "os-ken_E6_r01", "status": "ok", "discard_reason": "", "duration_s": 5.3}
+lease refrescado: 2026-12-11T19:03:53Z
+{"i": 49, "scenario": "E0", "repetition": 4, "run_id": "os-ken_E0_r04", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 4.9}
+lease refrescado: 2026-12-11T19:03:58Z
+{"i": 50, "scenario": "E1", "repetition": 0, "run_id": "os-ken_E1_r00", "status": "ok", "discard_reason": "", "duration_s": 6.4}
+lease liberado
+campaña os-ken: 50 corridas

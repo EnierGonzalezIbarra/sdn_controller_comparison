@@ -1,0 +1,3 @@
+run_id,metric,value,source
+ryu_E4_r04_20261211T182644Z,t_reconverge_ms,1008.1,ping
+ryu_E4_r04_20261211T182644Z,pkts_lost_reconverge,0,ping

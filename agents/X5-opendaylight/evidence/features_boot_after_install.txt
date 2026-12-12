@@ -1,0 +1,7 @@
+featuresBoot = 8bf679b4-5ab7-42c4-a4ee-be532e7e3fee
+
+#
+--
+featuresBootAsynchronous=false
+
+#

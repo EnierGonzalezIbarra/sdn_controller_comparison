@@ -142,7 +142,7 @@ reales. `bootstrap.log` se declara en `inputs.json` pero **no se copia** (D-005)
 
 | Ruta (relativa a `agents/X3/`) | Qué demuestra | sha256 |
 | --- | --- | --- |
-| `evidence/install_log.tsv` | Bitácora `<UTC>\t<comando>\t<rc>` del bootstrap (C-X3-001, C-X3-011) | `485a84258b6a6f58e73a8a9f6f092137898a6ed8ac66bb8eb5d754c3b998e5f1` |
+| `evidence/install_log.tsv` | Bitácora `<UTC>\t<comando>\t<rc>` del bootstrap (C-X3-001, C-X3-011). **Actualizada por M0 de forma concurrente** (14:14–14:24Z, re-ejecución del bootstrap) tras el primer manifest; hash verificado de nuevo al cerrar la entrega | `46999fc05dc84cf63b018496184c44d37fd59645b7ffd3278841ab0a5371362e` |
 | `evidence/env.json` | Caracterización del entorno; copia literal de `env_bootstrap.json` (C-X3-002, C-X3-012) | `d5199ccb346a99a222653b45815efc84834ccc644925a887967b7a1de6711eac` |
 | `evidence/isolation_threshold.md` | Umbral 5 % y partición 0/1 escritos antes de medir (C-X3-003) | `d4e61e57afa43fe60be383a9ddaa5962bc738f1d0010633db27a9e1d9712804d` |
 | `evidence/isolation_threshold.sha256` | Hash del umbral y del script usado | `ff51bd8c39213cc456b6622d57915b49da64f0d33b6f22d7fefb41e802497fd4` |
@@ -168,10 +168,15 @@ entrega, con `<UTC>\tcomando\trc`.
    **D-009** reduce además la matriz operativa a E0/E1(n=1,5), E2(10 s), E3(1000 flujos),
    E4/E6/E7(60 s), calentamiento 2 s, con E5/E8 condicionados a comandos reales y TFS
    excluido. No cambia hipótesis ni umbrales; X3 no ejecutó esa matriz.
-4. **RB-01 no cumple literalmente su criterio de salida:** `install_log.tsv` tiene dos
-   códigos ≠ 0 (`usermod` rc=6, `cpupower` rc=127) y no hay fila final `LISTO` (C-X3-011);
-   `bootstrap.log` termina con «Bootstrap terminado… / done.». La instalación sí quedó
-   operativa, verificada por `collect_env.py` y por los comandos de versión.
+4. **RB-01 no cumple literalmente su criterio de salida:** `install_log.tsv` tiene
+   códigos ≠ 0 (en la corrida original: `usermod` rc=6 y `cpupower` rc=127; la
+   re-ejecución concurrente de M0 del 14:14–14:24Z añadió `apt-get update` rc=100 y
+   `cpupower` rc=127 de nuevo) y no hay fila final `LISTO` (C-X3-011); `bootstrap.log`
+   termina con «Bootstrap terminado… / done.». La instalación sí quedó operativa,
+   verificada por `collect_env.py` y por los comandos de versión. El cambio concurrente
+   del archivo fue detectado por el propio validador (hash del manifest) al re-ejecutarlo
+   antes de cerrar la entrega; los ocho archivos de evidencia restantes conservan el hash
+   del reporte.
 5. **Campos NO_VERIFICADO en el entorno:** `temperature_c`, gobernador vacío y
    `mininet_version` vacío (C-X3-012). No se inventaron valores.
 6. **Marcas de tiempo de los umbrales (C-X3-014, menor, para R2):** el cuerpo de
@@ -218,7 +223,7 @@ con su confianza y, cuando procede, `status=unverified`.
 | C-X3-008 | fact | G3 cruzada: 5 + 5, semilla 20261210 | `X3_decisions` |
 | C-X3-009 | fact | Digests pendientes de humano | `X3_rb01` |
 | C-X3-010 | fact | Correcciones del kit documentadas | `kit_diff.md`; `X3_agentctl` |
-| C-X3-011 | measurement | rc≠0 y sin fila LISTO en bitácora | `install_log.tsv`; `X3_rb01` |
+| C-X3-011 | measurement | rc≠0 (4 tras re-ejecución concurrente de M0) y sin fila LISTO | `install_log.tsv`; `X3_rb01` |
 | C-X3-012 | measurement | Campos NO_VERIFICADO del entorno | `env.json` |
 | C-X3-013 | inference | RB-03/RB-04 no ejecutados: NO VERIFICADO | `X3_rb03`; `X3_rb04` |
 | C-X3-014 | inference | Discrepancia de marcas de tiempo de umbrales | `isolation_threshold.md`; `X3_decisions` |

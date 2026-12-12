@@ -1,0 +1,5 @@
+run_id,metric,value,source
+faucet_E0_r03_20261211T182001Z,t_ready_s,0.0,time
+faucet_E0_r03_20261211T182001Z,rss_rest_mb,91.374,psutil
+faucet_E0_r03_20261211T182001Z,install_steps,14,logs
+faucet_E0_r03_20261211T182001Z,install_success,1,logs

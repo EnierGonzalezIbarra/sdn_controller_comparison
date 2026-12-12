@@ -1,0 +1,2 @@
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                46873               46849               0                   15:59               ?                   00:00:00            /usr/local/bin/python /usr/local/bin/ryu-manager --config-file /app/ryu.conf /app/simple_switch_13.py

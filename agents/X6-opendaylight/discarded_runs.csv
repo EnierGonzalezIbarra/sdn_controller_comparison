@@ -1,0 +1,6 @@
+run_id,scenario,repetition,status,discard_reason,duration_s
+opendaylight_E6_r02,E6,2,crashed,uninduced_crash,6.1
+opendaylight_E6_r00,E6,0,crashed,uninduced_crash,5.5
+opendaylight_E6_r01,E6,1,crashed,uninduced_crash,5.5
+opendaylight_E6_r03,E6,3,crashed,uninduced_crash,5.6
+opendaylight_E6_r04,E6,4,crashed,uninduced_crash,5.3

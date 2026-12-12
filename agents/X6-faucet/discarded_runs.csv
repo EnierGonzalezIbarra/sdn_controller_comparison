@@ -1,0 +1,7 @@
+run_id,scenario,repetition,status,discard_reason,duration_s
+faucet_E3_r01_20261211T181503Z,E3,1,crashed,uninduced_crash,
+faucet_E6_r00_20261211T181404Z,E6,0,crashed,uninduced_crash,
+faucet_E6_r01_20261211T181937Z,E6,1,crashed,uninduced_crash,
+faucet_E6_r02_20261211T181629Z,E6,2,crashed,uninduced_crash,
+faucet_E6_r03_20261211T181125Z,E6,3,crashed,uninduced_crash,
+faucet_E6_r04_20261211T181148Z,E6,4,crashed,uninduced_crash,

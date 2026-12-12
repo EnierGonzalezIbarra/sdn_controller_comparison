@@ -1,0 +1,2 @@
+run_id,controller,scenario,repetition,param_n_switches,param_n_flows,param_mode,param_extra,started_at,ended_at,warmup_s,status,discard_reason,env_fingerprint
+faucet_E6_r00_20261211T181404Z,faucet,E6,0,1,,proactive,,2026-12-11T18:14:05.901149Z,2026-12-11T18:14:09.083102Z,2,crashed,uninduced_crash,6fd445f89ff159cefbcd9283a6ac5ad592681f8d719b10ffce6599e55d927e11

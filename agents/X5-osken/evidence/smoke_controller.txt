@@ -1,0 +1,14 @@
+sonda: connect 127.0.0.1:16653 (switch mínimo OpenFlow 1.3)
+  <- version=0x04 type=0 (OFPT_HELLO) len=8 xid=1965553937
+  -> OFPT_HELLO (v0x04, xid=1)
+  <- version=0x04 type=5 (OFPT_FEATURES_REQUEST) len=8 xid=1965553938
+  -> OFPT_FEATURES_REPLY (dpid=1, n_tables=2, xid=2)
+  <- version=0x04 type=18 (OFPT_MULTIPART_REQUEST) len=16 xid=1965553939
+  <- version=0x04 type=14 (OFPT_FLOW_MOD) len=80 xid=1965553940
+sonda: HELLO=OK FEATURES_REQUEST=OK FLOW_MOD=OK mensajes=4
+smoke_controlador: PASS (handshake OF1.3 y handler de la app ejecutado: table-miss instalado)
+--- estado y mapeo durante el humo final ---
+x5-osken-smoke x5-osken:5.0.0 Up About a minute 127.0.0.1:16653->6653/tcp
+--- ss -ltn (host): 16653 publicado; 6653 ocupado por el humo concurrente de X5-FA ---
+LISTEN 0      4096       127.0.0.1:16653      0.0.0.0:*          
+LISTEN 0      50           0.0.0.0:6653       0.0.0.0:*          

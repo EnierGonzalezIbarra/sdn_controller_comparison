@@ -1,0 +1,22 @@
+2026-12-11T16:14:37Z	cp testbed/provision/collect_env.py agents/X4/provision/collect_env.py (Diff 3, copia byte a byte)	0
+2026-12-11T16:14:38Z	sync scenarios.py e1 stdout.readline + hunks psutil try/except desde kit corregido (diff final: idéntico, sha256 701e9232...)	0
+2026-12-11T16:14:38Z	tshark -i lo -f 'tcp port 66530' sin root (prueba de permisos de captura)	1
+2026-12-11T16:14:38Z	synthetic_controller.py --port 6653 (EADDRINUSE: puerto ocupado por instancia ajena pid 20614 de otra sesión; no se detuvo)	1
+2026-12-11T16:14:38Z	synthetic_controller.py --port 46654 --delay-ms 50 --jitter-ms 5 --seed 20261210 en background (externo)	0
+2026-12-11T16:14:38Z	tshark -i lo -f 'tcp port 46654' -w <archivo> como root: Permission denied de dumpcap en sandbox (hallazgo)	1
+2026-12-11T16:14:38Z	tshark -i lo -f 'tcp port 46654' -a duration:15 -w - > probe_external_46654.pcap (stdout; 22 tramas)	0
+2026-12-11T16:14:38Z	sw.run(3, port=46654) sonda contra controlador externo: 3/3 pares, RTT 52-55 ms	0
+2026-12-11T16:14:38Z	capture.extract_events pcap 46654 SIN decode-as: 0 tramas OF extraídas (hallazgo real, disector solo en 6653/6633)	0
+2026-12-11T16:14:38Z	tshark -r probe.pcap -d tcp.port==46654,openflow: 8 mensajes OF verificados (decode-as correcto)	0
+2026-12-11T16:14:38Z	fix capture.py: -d tcp.port=={port},openflow si puerto no es 6653/6633 (Diff 2)	0
+2026-12-11T16:14:38Z	extract_events corregido sobre pcap 46654: 8 tramas, pairing 3/3 (pairing_qa_probe_46654.json)	0
+2026-12-11T16:14:38Z	validate_synthetic.py --port 46653 --n 50 --out ../../agents/X4/evidence/... (FileNotFoundError: ruta relativa del encargo resuelve a agents/agents/...; la medición interna sí corrió)	1
+2026-12-11T16:14:39Z	tshark -i lo -f 'tcp port 46653' -a duration:20 -w - > validation_46653.pcap (210 tramas)	0
+2026-12-11T16:14:39Z	sudo -n /opt/arnes-venv/bin/python validate_synthetic.py --port 46653 --n 50 --delay-ms 50 --jitter-ms 5 --out <abs> => PASS mediana |error| 0.54058 ms, IC95 [0.531, 0.755], pares 50/50	0
+2026-12-11T16:14:39Z	extract_events pcap 46653 con fix: 102 tramas OF, pairing 50/50 QA limpio (pairing_qa_validation_46653.json)	0
+2026-12-11T16:14:39Z	pytest tests/ -v (pre-fix orchestrator): 12 passed	0
+2026-12-11T16:14:39Z	guardián de lease verificado en ejecución real: run_one sin hw.lease => RuntimeError (regla 5); DEFAULT_LEASE apuntaba a agents/shared/locks (hallazgo)	0
+2026-12-11T16:14:39Z	fix orchestrator.py DEFAULT_LEASE: 4 parents hasta la raíz (Diff 4); verificado que resuelve a <raíz>/shared/locks/hw.lease	0
+2026-12-11T16:14:39Z	pytest tests/ -v con código final: 12 passed, 0 skipped (evidence/logs/pytest_output.txt); cachés .pytest_cache/__pycache__ eliminadas	0
+2026-12-11T16:14:39Z	agentctl input X4 (20 entradas), report.md, claims.csv, references.bib	0
+2026-12-11T16:14:40Z	agentctl manifest X4 + validate_agent_dir agents/X4	0

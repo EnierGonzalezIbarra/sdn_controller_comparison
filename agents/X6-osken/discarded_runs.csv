@@ -1,0 +1,11 @@
+run_id,scenario,repetition,status,discard_reason,duration_s
+os-ken_E0_r00_20261211T190042Z,E0,0,crashed,uninduced_crash,
+os-ken_E0_r01_20261211T185654Z,E0,1,crashed,uninduced_crash,
+os-ken_E0_r02_20261211T190342Z,E0,2,crashed,uninduced_crash,
+os-ken_E0_r03_20261211T185448Z,E0,3,crashed,uninduced_crash,
+os-ken_E0_r04_20261211T190353Z,E0,4,crashed,uninduced_crash,
+os-ken_E6_r00_20261211T185429Z,E6,0,crashed,uninduced_crash,
+os-ken_E6_r01_20261211T190107Z,E6,1,crashed,uninduced_crash,
+os-ken_E6_r02_20261211T185918Z,E6,2,crashed,uninduced_crash,
+os-ken_E6_r03_20261211T185901Z,E6,3,crashed,uninduced_crash,
+os-ken_E6_r04_20261211T190332Z,E6,4,crashed,uninduced_crash,

@@ -5,3 +5,28 @@
 2026-12-11T14:16:03Z	python3 -m venv /tmp/opencode/venv-j312	0
 2026-12-11T14:16:03Z	/tmp/opencode/venv-j312/bin/pip install --no-cache-dir --upgrade pip > agents/X5-ryu/evidence/logs/j_py312_pip_install.log	0
 2026-12-11T14:16:03Z	/tmp/opencode/venv-j312/bin/pip install --no-cache-dir ryu==4.34 >> agents/X5-ryu/evidence/logs/j_py312_pip_install.log	1
+2026-12-11T16:22:48Z	docker build --pull -t ryu-sdn:4.34 agents/X5-ryu  # build 1: deps por defecto (eventlet 0.38.2)	0
+2026-12-11T16:22:48Z	docker run -d --name ryu-sdn -p 6653:6653 ryu-sdn:4.34	125
+2026-12-11T16:22:48Z	docker rm -f ryu-sdn	0
+2026-12-11T16:22:48Z	docker run -d --name ryu-sdn -p 127.0.0.2:6653:6653 ryu-sdn:4.34	0
+2026-12-11T16:22:49Z	docker build --pull -t ryu-sdn:4.34 agents/X5-ryu  # build 2: pins eventlet==0.30.1 greenlet==0.4.17	0
+2026-12-11T16:22:49Z	docker run -d --name ryu-sdn -p 127.0.0.2:6653:6653 ryu-sdn:4.34	125
+2026-12-11T16:22:49Z	docker rm -f ryu-sdn	0
+2026-12-11T16:22:49Z	docker run -d --name ryu-sdn -p 127.0.0.2:6653:6653 ryu-sdn:4.34  # falla import ether_types de la app del kit	0
+2026-12-11T16:22:49Z	diff -u testbed/controllers/ryu_app/simple_switch_13.py agents/X5-ryu/reference_app/simple_switch_13.py > agents/X5-ryu/evidence/app_diff_vs_kit.patch	1
+2026-12-11T16:22:49Z	docker build -t ryu-sdn:4.34 agents/X5-ryu  # build 3: app corregida (cache)	0
+2026-12-11T16:22:49Z	docker run -d --name ryu-sdn -p 127.0.0.2:6653:6653 ryu-sdn:4.34	125
+2026-12-11T16:22:49Z	docker run -d --name ryu-sdn -p 127.0.0.2:16653:6653 ryu-sdn:4.34	0
+2026-12-11T16:22:49Z	python3 agents/X5-ryu/scripts/check_port.py 127.0.0.2 16653 172.17.0.2  # primer HELLO: criterio xid incorrecto	1
+2026-12-11T16:22:49Z	python3 agents/X5-ryu/scripts/check_port.py 127.0.0.2 16653 172.17.0.2  # HELLO OF1.3 OK	0
+2026-12-11T16:22:49Z	docker compose config  # valida límites cpus=2 memory=4G	0
+2026-12-11T16:22:49Z	docker top ryu-sdn > agents/X5-ryu/evidence/logs/docker_top.out	0
+2026-12-11T16:22:49Z	docker stats --no-stream --format '{{.Name}} | CPU {{.CPUPerc}} | MEM {{.MemUsage}}' ryu-sdn > agents/X5-ryu/evidence/logs/docker_stats.out	0
+2026-12-11T16:22:49Z	docker rm -f ryu-sdn  # teardown; imagen ryu-sdn:4.34 conservada para M0	0
+2026-12-11T16:22:49Z	cloc --csv --quiet agents/X5-ryu/reference_app/ > agents/X5-ryu/loc.csv	0
+2026-12-11T16:22:50Z	docker run --rm python:3.7-slim sh -c "pip install -q --no-cache-dir ryu==4.34 2>/dev/null; python -c 'import ryu.app.wsgi'" > agents/X5-ryu/evidence/logs/j_eventlet_0382_import_error.log	1
+2026-12-11T16:22:50Z	docker run --rm ryu-sdn:4.34 python -c 'from ryu.lib import ether_types' > agents/X5-ryu/evidence/logs/j_ether_types_import_error.log	1
+2026-12-11T16:22:50Z	pip download --no-deps -q --python-version 37 --only-binary :all: -d /tmp/opencode/evsrc-default eventlet	0
+2026-12-11T16:35:45Z	python3 shared/tools/agentctl.py manifest X5-ryu	0
+2026-12-11T16:35:45Z	python3 -I shared/tools/validate_agent_dir.py agents/X5-ryu	0
+2026-12-11T16:38:18Z	python3 shared/tools/agentctl.py manifest X5-ryu && python3 -I shared/tools/validate_agent_dir.py agents/X5-ryu  # tras mover LISTO a fila final	0

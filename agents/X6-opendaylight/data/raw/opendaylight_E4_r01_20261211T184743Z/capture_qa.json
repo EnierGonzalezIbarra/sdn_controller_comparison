@@ -1,0 +1,6 @@
+{
+  "frames_openflow_kept": 7,
+  "frames_dropped": 38,
+  "pcap": "/home/gonzalezibarraenier/sdn_controller_comparison/agents/X6-opendaylight/data/raw/opendaylight_E4_r01_20261211T184743Z/capture.pcap",
+  "filter": "tcp port 6653 on lo"
+}

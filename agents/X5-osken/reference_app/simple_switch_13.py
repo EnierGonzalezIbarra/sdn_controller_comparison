@@ -1,16 +1,19 @@
 # simple_switch_13.py — Aplicación de referencia del plan v1 (os-ken 5.0.0, hub native).
 #
-# PARIDAD: lógica idéntica a ryu_app/simple_switch_13.py; la ÚNICA diferencia permitida es el
-# paquete de import (osken en vez de ryu). os-ken reexporta la API de Ryu con el prefijo osken.
-# R3 verifica esta paridad byte a nivel lógico (diff de funciones) al revisar X5-OK vs X5-RY.
+# PARIDAD: lógica idéntica a ryu_app/simple_switch_13.py. Diferencias mínimas verificadas
+# empíricamente contra el wheel 5.0.0 (todas renombraciones upstream, documentadas en
+# report.md §7 e install_log.md; revisa R3 con scripts/parity_check.py):
+#   1) prefijo de import: os_ken (con guion bajo; el kit decía `osken`, incorrecto en 5.0.0);
+#   2) clase base renombrada: app_manager.OSKenApp (en Ryu: app_manager.RyuApp);
+#   3) ether_types movido: os_ken.lib.packet.ether_types (en Ryu: ryu.lib.ether_types).
 """OpenFlow 1.3 learning switch de referencia (os-ken 5.0.0, hub native sin eventlet)."""
-from osken.base import app_manager
-from osken.controller import ofp_event
-from osken.controller.handler import CONFIG_DISPATCHER, MAIN_DISPATCHER, set_ev_cls
-from osken.ofproto import ofproto_v1_3
+from os_ken.base import app_manager
+from os_ken.controller import ofp_event
+from os_ken.controller.handler import CONFIG_DISPATCHER, MAIN_DISPATCHER, set_ev_cls
+from os_ken.ofproto import ofproto_v1_3
 
 
-class SimpleSwitch13(app_manager.RyuApp):
+class SimpleSwitch13(app_manager.OSKenApp):
     OFP_VERSIONS = [ofproto_v1_3.OFP_VERSION]
 
     def __init__(self, *args, **kwargs):
@@ -64,5 +67,5 @@ class SimpleSwitch13(app_manager.RyuApp):
         dp.send_msg(out)
 
 
-from osken.lib import ether_types                     # noqa: E402
-from osken.lib.packet import ethernet, packet         # noqa: E402
+from os_ken.lib.packet import ether_types             # noqa: E402
+from os_ken.lib.packet import ethernet, packet         # noqa: E402

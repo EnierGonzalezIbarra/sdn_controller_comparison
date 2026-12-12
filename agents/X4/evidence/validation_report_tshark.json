@@ -1,0 +1,33 @@
+{
+  "schema": "validation/1.0",
+  "test_id": "validation.synthetic.50.delay50",
+  "seed": 10838390842700366654,
+  "n": 50,
+  "delay_configured_ms": 50.0,
+  "jitter_configured_ms": 5.0,
+  "pairs_recovered": 50,
+  "pairing_qa": {
+    "packet_in": 50,
+    "flow_mod": 50,
+    "matched": 50,
+    "unmatched": [],
+    "ambiguous": 0,
+    "out_of_order": 0
+  },
+  "latency_measured_ms": {
+    "median": 52.610636,
+    "p95": 55.298805
+  },
+  "error_ms": {
+    "median_abs": 0.592988,
+    "mean": 0.620979,
+    "ci95_mean": [
+      0.585123,
+      0.663341
+    ],
+    "max_abs": 1.279638
+  },
+  "threshold_median_abs_ms": 5.0,
+  "pass": true,
+  "note": "Error medido en reloj del cliente (Python puro). En testbed se repite con captura tshark (RB-05 \u00a72); el error de resoluci\u00f3n de tshark se reporta aparte."
+}

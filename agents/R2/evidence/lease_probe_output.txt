@@ -1,0 +1,17 @@
+--- inexistente: archivo que no existe ---
+  lease_path = /home/gonzalezibarraenier/sdn_controller_comparison/agents/R2/evidence/repro/lease_probe/no_such_hw.lease
+  lease_is_held() = False
+  run_one() -> RuntimeError: hw.lease sin lease vigente: el arnés no mide sin lease (regla 5)
+--- caducado: mtime con 3 h de antigüedad ---
+  lease_path = /home/gonzalezibarraenier/sdn_controller_comparison/agents/R2/evidence/repro/lease_probe/stale.lease
+  lease_is_held() = False
+  run_one() -> RuntimeError: hw.lease sin lease vigente: el arnés no mide sin lease (regla 5)
+--- sin_titular: contenido 'sin titular' ---
+  lease_path = /home/gonzalezibarraenier/sdn_controller_comparison/agents/R2/evidence/repro/lease_probe/empty.lease
+  lease_is_held() = False
+  run_one() -> RuntimeError: hw.lease sin lease vigente: el arnés no mide sin lease (regla 5)
+--- DEFAULT_LEASE del módulo copiado: /home/gonzalezibarraenier/sdn_controller_comparison/agents/R2/shared/locks/hw.lease ---
+--- DEFAULT_LEASE existe en la copia: False ---
+--- directorios de corrida creados: [] ---
+RESUMEN: {'inexistente': 'OK', 'caducado': 'OK', 'sin_titular': 'OK'}
+VEREDICTO R2: guardián de lease CONFIRMADO (bloquea antes de cualquier medición)

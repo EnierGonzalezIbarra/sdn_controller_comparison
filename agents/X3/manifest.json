@@ -2,14 +2,14 @@
   "files": [
     {
       "path": "claims.csv",
-      "sha256": "a2d62ebd88e37a720ccacf09ea50c6aabbc5a638237476cb78fdc4892b6ce6c8",
-      "bytes": 3688,
+      "sha256": "0876f3252a769a15fd18e90942e7f125f597b7d2a3c97ea3c115b6628271dccf",
+      "bytes": 3826,
       "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "0c447c0903df07ca383c9bc650f8216de246f0f55ca59eab600ef5f755a23a9d",
-      "bytes": 808,
+      "sha256": "031ac0d810df46d24457feb52a59961387820483fa70e0cb5e5dd763b7472cb3",
+      "bytes": 1129,
       "description": "commands.log"
     },
     {
@@ -20,8 +20,8 @@
     },
     {
       "path": "evidence/install_log.tsv",
-      "sha256": "485a84258b6a6f58e73a8a9f6f092137898a6ed8ac66bb8eb5d754c3b998e5f1",
-      "bytes": 1489,
+      "sha256": "df6ab4e032e981f7f520b152fdf7825d7608caeedc823fb59a033211db308d67",
+      "bytes": 6704,
       "description": "install_log.tsv"
     },
     {
@@ -80,8 +80,8 @@
     },
     {
       "path": "report.md",
-      "sha256": "66f0e29cea6d0d3710d71f4b9bb3887e8672400c5faeeca35f98660413f1ee9f",
-      "bytes": 19934,
+      "sha256": "2fd4a9927d7f26442133e15583486ba430223ca245729b8e129804c269c10e6c",
+      "bytes": 20486,
       "description": "report.md"
     }
   ]

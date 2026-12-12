@@ -1,0 +1,316 @@
+{
+  "files": [
+    {
+      "path": "claims.csv",
+      "sha256": "487040e893328b964a21cf6f1e5a8562eb64c87d9987754c55a5dc747755a366",
+      "bytes": 4255,
+      "description": "claims.csv"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "42acf6ef43ab9f53974ff0c7dafebf9e905dd1beb72b4afe3b8d6c30ed202855",
+      "bytes": 2825,
+      "description": "commands.log"
+    },
+    {
+      "path": "evidence/logs/apt_install_snapd.txt",
+      "sha256": "42ceb75eba89b36e749232244a49ecf34e8477a7983c8048bd86a82d382ad7a3",
+      "bytes": 5054,
+      "description": "apt_install_snapd.txt"
+    },
+    {
+      "path": "evidence/logs/apt_update.txt",
+      "sha256": "8c644e4a0eddc87691965eb3d05c492aa3e8312d7772adb59d4b96a1c48c9d7e",
+      "bytes": 889,
+      "description": "apt_update.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_apt_install_snapd.txt",
+      "sha256": "badf4e57bc7c833010999c597febfdb2fcb7b48dc68e1a7cb8b6d5095052f158",
+      "bytes": 5055,
+      "description": "a2_apt_install_snapd.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_apt_update.txt",
+      "sha256": "8c644e4a0eddc87691965eb3d05c492aa3e8312d7772adb59d4b96a1c48c9d7e",
+      "bytes": 889,
+      "description": "a2_apt_update.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_kvm.txt",
+      "sha256": "6dbac7e08ffd7f0f64cda283917030da31ed11d4c5165eb5be9db5b894466c71",
+      "bytes": 347,
+      "description": "a2_host_kvm.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_nproc_mem.txt",
+      "sha256": "86e87b1bf25fe4ba34e7ebaaeb7f6c6177e021d1cac6580dcc276a3cf4565223",
+      "bytes": 528,
+      "description": "a2_host_nproc_mem.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_pid1.txt",
+      "sha256": "16804bafe7e0c15aea7e81709b8b0fba11c9df92d1dc35048a70cd7b736673a2",
+      "bytes": 401,
+      "description": "a2_host_pid1.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_snap_socket.txt",
+      "sha256": "f8360a3734542a4217f32b20e909bf00ee10c532f5fd2b3b30aecac3c39b1aef",
+      "bytes": 365,
+      "description": "a2_host_snap_socket.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_snap_which.txt",
+      "sha256": "89f7dc3a09dd9a9ddd845762d55cd48968af07021e6c227e0c7013ca440331ec",
+      "bytes": 292,
+      "description": "a2_host_snap_which.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_systemd.txt",
+      "sha256": "dabd2c9a201aebaaf10144dbd82591aedaaf9f330e6478a2dce77ee6fb9a5385",
+      "bytes": 312,
+      "description": "a2_host_systemd.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_host_uname.txt",
+      "sha256": "ebc3e83a3ac8a16c89d20cddf070e8077ae4b95bb777e920425799f91c899b96",
+      "bytes": 391,
+      "description": "a2_host_uname.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_snap_install_mk8s.txt",
+      "sha256": "1a46e9c0f29ccb0bce8ef26a347576a67a73acbd34fd447ffa41668c34d4380e",
+      "bytes": 490,
+      "description": "a2_snap_install_mk8s.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_snap_version.txt",
+      "sha256": "2ce40f8de9d11cfe5cd772f5934de415f13bda5e94cfef10cdc237950bd2429d",
+      "bytes": 431,
+      "description": "a2_snap_version.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_snapd_bin.txt",
+      "sha256": "2603fde89853ddced0c7864ca28b4e40cc8ddf3d7bfb307d3cb2d6039056d01d",
+      "bytes": 369,
+      "description": "a2_snapd_bin.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_snapd_daemon_start.txt",
+      "sha256": "9f99e448b442bc5a5a203304191ed2beb52539c8529d4f1da319f87e2aa1300e",
+      "bytes": 528,
+      "description": "a2_snapd_daemon_start.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_snapd_pkg_version.txt",
+      "sha256": "b285fcf5b79c352cbe3b4c7e15428ca81c89e40450bd4badd5542f4e050db7c3",
+      "bytes": 368,
+      "description": "a2_snapd_pkg_version.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/a2_snapd_socket_wait.txt",
+      "sha256": "738540d5d32e5c7105495a6c806346f3e84347217dead525a3dbec2666625f39",
+      "bytes": 1505,
+      "description": "a2_snapd_socket_wait.txt"
+    },
+    {
+      "path": "evidence/logs/attempt2/snapd_daemon_live.txt",
+      "sha256": "8b4c3d5c53b284bb484cc78a9459e5fd0fa8e172686da0a0edbde1312bcbe23a",
+      "bytes": 1888,
+      "description": "snapd_daemon_live.txt"
+    },
+    {
+      "path": "evidence/logs/host_cpu_topology.txt",
+      "sha256": "2f5f76fff484b8d0ad5cec1d1652b25559d29e3292037abfff65d716afd9057f",
+      "bytes": 3406,
+      "description": "host_cpu_topology.txt"
+    },
+    {
+      "path": "evidence/logs/host_dev_kvm.txt",
+      "sha256": "6dbac7e08ffd7f0f64cda283917030da31ed11d4c5165eb5be9db5b894466c71",
+      "bytes": 347,
+      "description": "host_dev_kvm.txt"
+    },
+    {
+      "path": "evidence/logs/host_disk.txt",
+      "sha256": "6ea91a856293b302c420031b672234ecee1f042e3fe833b7320329407170da35",
+      "bytes": 373,
+      "description": "host_disk.txt"
+    },
+    {
+      "path": "evidence/logs/host_kubectl_which.txt",
+      "sha256": "60a84e5b77b8ec5ad3d979da8c1d4da59779113667fb41ae33c2dd7b1340aa57",
+      "bytes": 312,
+      "description": "host_kubectl_which.txt"
+    },
+    {
+      "path": "evidence/logs/host_mem.txt",
+      "sha256": "b2b0765636d80b35ae1ee7cdf85d324ef21f834943349a7415febe2245c9598d",
+      "bytes": 491,
+      "description": "host_mem.txt"
+    },
+    {
+      "path": "evidence/logs/host_nproc.txt",
+      "sha256": "281f03ee212a12cc13597e3e0cff8f36b9a8ec7b5bf66ff4c6765e4f752bd2a5",
+      "bytes": 284,
+      "description": "host_nproc.txt"
+    },
+    {
+      "path": "evidence/logs/host_os_release.txt",
+      "sha256": "f338f2464d35b976c9f159aa12fc540aa4ba2188993b4758783ef49f3d0ec828",
+      "bytes": 696,
+      "description": "host_os_release.txt"
+    },
+    {
+      "path": "evidence/logs/host_pid1.txt",
+      "sha256": "16804bafe7e0c15aea7e81709b8b0fba11c9df92d1dc35048a70cd7b736673a2",
+      "bytes": 401,
+      "description": "host_pid1.txt"
+    },
+    {
+      "path": "evidence/logs/host_python.txt",
+      "sha256": "a1d9fa1b10559848460fbc6be921a6c63c9ce501ce0b4ecf768b63ab83a08897",
+      "bytes": 308,
+      "description": "host_python.txt"
+    },
+    {
+      "path": "evidence/logs/host_snap_version.txt",
+      "sha256": "1e244ddcb23928058bb363966d58b7e43e48b05c4517b25fd860a889328ba9ee",
+      "bytes": 321,
+      "description": "host_snap_version.txt"
+    },
+    {
+      "path": "evidence/logs/host_snap_which.txt",
+      "sha256": "89f7dc3a09dd9a9ddd845762d55cd48968af07021e6c227e0c7013ca440331ec",
+      "bytes": 292,
+      "description": "host_snap_which.txt"
+    },
+    {
+      "path": "evidence/logs/host_systemd.txt",
+      "sha256": "dabd2c9a201aebaaf10144dbd82591aedaaf9f330e6478a2dce77ee6fb9a5385",
+      "bytes": 312,
+      "description": "host_systemd.txt"
+    },
+    {
+      "path": "evidence/logs/host_systemd_dir.txt",
+      "sha256": "f31e5f28c4f738234bdfa411b455dd56507750c164c8288c34a6a2cb33db0b68",
+      "bytes": 370,
+      "description": "host_systemd_dir.txt"
+    },
+    {
+      "path": "evidence/logs/host_uname.txt",
+      "sha256": "ebc3e83a3ac8a16c89d20cddf070e8077ae4b95bb777e920425799f91c899b96",
+      "bytes": 391,
+      "description": "host_uname.txt"
+    },
+    {
+      "path": "evidence/logs/microk8s_status.txt",
+      "sha256": "2276ea6dcc3f8c00e2ec127dc779eddafaf645d74ce07873d1696e2a2be8d722",
+      "bytes": 341,
+      "description": "microk8s_status.txt"
+    },
+    {
+      "path": "evidence/logs/microk8s_version.txt",
+      "sha256": "b68722aac9cf4c40e8b7c00747c3022fb267a7789d7bc6b877476925643b3550",
+      "bytes": 329,
+      "description": "microk8s_version.txt"
+    },
+    {
+      "path": "evidence/logs/microk8s_which.txt",
+      "sha256": "6c32c3bfbd22a4dc0ddfcff42807d9cd4ab90770fe38dbd53266f581411744ed",
+      "bytes": 296,
+      "description": "microk8s_which.txt"
+    },
+    {
+      "path": "evidence/logs/service_start_snapd.txt",
+      "sha256": "a7ab93922fb90ecdc4648ee4d1c3840149f922541b6a62fe21846182f8d103a8",
+      "bytes": 332,
+      "description": "service_start_snapd.txt"
+    },
+    {
+      "path": "evidence/logs/snap_install_microk8s_1.txt",
+      "sha256": "a78012e88a245131fb5a37ce1d58d716329393be04313890723ec92e9e28e62b",
+      "bytes": 368,
+      "description": "snap_install_microk8s_1.txt"
+    },
+    {
+      "path": "evidence/logs/snap_install_microk8s_2.txt",
+      "sha256": "31f198b652158995ce0629df47f974ae2ca9a81ce43dbda1a87ab68ef8250c97",
+      "bytes": 484,
+      "description": "snap_install_microk8s_2.txt"
+    },
+    {
+      "path": "evidence/logs/snap_list_microk8s.txt",
+      "sha256": "06324972a9b60f867b23cb515f633baa720593d3c7462a5adf53d7097249122d",
+      "bytes": 465,
+      "description": "snap_list_microk8s.txt"
+    },
+    {
+      "path": "evidence/logs/snap_version_after.txt",
+      "sha256": "19d8bf58035a8d6b154aad403e5a63f6c652cb49ff221abf7951bd66a7c88771",
+      "bytes": 344,
+      "description": "snap_version_after.txt"
+    },
+    {
+      "path": "evidence/logs/snapd_dpkg_version.txt",
+      "sha256": "66ef9c98466153234f91b8f2e42b0eeb231685ec169fc662abea91aac6082fba",
+      "bytes": 328,
+      "description": "snapd_dpkg_version.txt"
+    },
+    {
+      "path": "evidence/logs/systemctl_start_snapd.txt",
+      "sha256": "81635d80f10a7ffaf9f64e0422e110f42f440fa40f4ebbec15778883c77f38ca",
+      "bytes": 424,
+      "description": "systemctl_start_snapd.txt"
+    },
+    {
+      "path": "evidence/sources/tfs_deployment_guide_excerpt_2026-12-11.txt",
+      "sha256": "a3046f7393294eb05b7379a64e834165b7dad976dbe5c4bfa3a12fdd0657c793",
+      "bytes": 8368,
+      "description": "tfs_deployment_guide_excerpt_2026-12-11.txt"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "07ab1ac68e0277bac7b71ede364b19cd62192116ec743091b97a8707f2edbae7",
+      "bytes": 1203,
+      "description": "inputs.json"
+    },
+    {
+      "path": "install_log.md",
+      "sha256": "e81a2a26299a7c46892962a3a23a1bd775c025c31c45af2f4d70de3f789be0cc",
+      "bytes": 3754,
+      "description": "install_log.md"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "f9713697a319b169304beee58826bd673ede0ed599ec2f742494c7f4ffbb4bc5",
+      "bytes": 3147,
+      "description": "references.bib"
+    },
+    {
+      "path": "report.md",
+      "sha256": "21672628d8d9e96172bd9e483c23375dd1ae74f2bcfe0078a796e8b48d7a9fb6",
+      "bytes": 13300,
+      "description": "report.md"
+    },
+    {
+      "path": "scripts/attempt_microk8s.sh",
+      "sha256": "89808c7b2b22f8736ef071219cd36d408afeb5dcfba5bdb28f38abbc9fb404bb",
+      "bytes": 3154,
+      "description": "attempt_microk8s.sh"
+    },
+    {
+      "path": "scripts/attempt_snapd_manual.sh",
+      "sha256": "f94e9ae3a738e767c783445165bea2f70eda1294724541bd3747f2e18e7843a4",
+      "bytes": 6129,
+      "description": "attempt_snapd_manual.sh"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "sha256": "687c5daeb85f712d149dff1c7d13523d45b3e8ab8b7ff8ffa75536d07df0ce83",
+      "bytes": 362,
+      "description": "requirements.txt"
+    }
+  ]
+}

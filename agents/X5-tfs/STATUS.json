@@ -1,8 +1,10 @@
 {
   "agent": "X5-tfs",
-  "state": "PENDING",
+  "state": "BLOCKED",
   "version": "1.0",
-  "updated": "2026-12-11T02:15:39Z",
-  "blockers": [],
+  "updated": "2026-12-11T15:30:18Z",
+  "blockers": [
+    "Sin systemd (PID 1 = bash, Cloud Shell efímera, D-010), snapd 2.78+ubuntu24.04 arrancado a mano SÍ crea /run/snapd.socket pero se autoapaga en standby (5 s) durante «snap install microk8s --classic --channel=1.29/stable» asumiendo reactivación por socket de systemd (inexistente): el socket desaparece con el cambio 2 en curso y el install muere rc=1 («cannot communicate with server … /run/snapd.socket»); MicroK8s 1.29/stable no llega a instalarse. Sin /dev/kvm para crear la VM de RB-04. Host 2 vCPU/7.8 GB por debajo del mínimo oficial TFS (4 núcleos/8 GB/60 GB). TFS queda BLOCKED como resultado de la dimensión J (autorizado por D-007), sin datos simulados; excluido de la campaña (D-009). Evidencia: agents/X5-tfs/install_log.md (fila final BLOQUEADO) y evidence/logs/attempt2/."
+  ],
   "mode": "EXPLORATORY"
 }

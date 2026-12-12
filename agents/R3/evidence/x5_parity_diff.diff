@@ -1,0 +1,72 @@
+--- testbed/controllers/ryu_app/simple_switch_13.py	2026-12-11 01:31:52.203649102 +0000
++++ agents/X5-osken/reference_app/simple_switch_13.py	2026-12-11 02:17:25.910244036 +0000
+@@ -1,14 +1,13 @@
+-# simple_switch_13.py — Aplicación de referencia del plan v1 (Ryu, OpenFlow 1.3).
++# simple_switch_13.py — Aplicación de referencia del plan v1 (os-ken 5.0.0, hub native).
+ #
+-# Paridad obligatoria (plan v1, tabla «Aplicación de referencia»): la MISMA lógica existe en
+-# osken_app/simple_switch_13.py con los imports cambiados (osken en vez de ryu). Cualquier cambio
+-# aquí debe replicarse allí y viceversa; la paridad la revisa R3 (plan v2, X5-C).
+-# LOC de esta app se cuenta con cloc para la dimensión G (X5-RY/X5-OK → loc.csv).
+-"""OpenFlow 1.3 learning switch de referencia (Ryu 4.34, hub eventlet)."""
+-from ryu.base import app_manager
+-from ryu.controller import ofp_event
+-from ryu.controller.handler import CONFIG_DISPATCHER, MAIN_DISPATCHER, set_ev_cls
+-from ryu.ofproto import ofproto_v1_3
++# PARIDAD: lógica idéntica a ryu_app/simple_switch_13.py; la ÚNICA diferencia permitida es el
++# paquete de import (osken en vez de ryu). os-ken reexporta la API de Ryu con el prefijo osken.
++# R3 verifica esta paridad byte a nivel lógico (diff de funciones) al revisar X5-OK vs X5-RY.
++"""OpenFlow 1.3 learning switch de referencia (os-ken 5.0.0, hub native sin eventlet)."""
++from osken.base import app_manager
++from osken.controller import ofp_event
++from osken.controller.handler import CONFIG_DISPATCHER, MAIN_DISPATCHER, set_ev_cls
++from osken.ofproto import ofproto_v1_3
+ 
+ 
+ class SimpleSwitch13(app_manager.RyuApp):
+@@ -16,11 +15,10 @@
+ 
+     def __init__(self, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+-        self.mac_to_port = {}          # {dpid: {mac: puerto}} — aprendizaje MAC del plan v1
++        self.mac_to_port = {}
+ 
+     @set_ev_cls(ofp_event.EventOFPSwitchFeatures, CONFIG_DISPATCHER)
+     def switch_features_handler(self, ev):
+-        """Regla table-miss (prioridad 0) que envía PACKET_IN — pipeline reactivo estándar OF1.3."""
+         dp = ev.msg.datapath
+         ofp = dp.ofproto
+         parser = dp.ofproto_parser
+@@ -46,26 +44,25 @@
+         pkt = packet.Packet(msg.data)
+         eth = pkt.get_protocols(ethernet.ethernet)[0]
+         if eth.ethertype == ether_types.ETH_TYPE_LLDP:
+-            return                                    # ignorar LLDP (descubrimiento de Mininet)
++            return
+ 
+         dst = eth.dst
+         src = eth.src
+         dpid = dp.id
+         self.mac_to_port.setdefault(dpid, {})
+-        self.mac_to_port[dpid][src] = in_port         # aprender la MAC de origen
++        self.mac_to_port[dpid][src] = in_port
+ 
+         out_port = self.mac_to_port[dpid].get(dst, ofp.OFPP_FLOOD)
+         actions = [parser.OFPActionOutput(out_port)]
+ 
+-        if out_port != ofp.OFPP_FLOOD:                # instalar flujo cuando el destino es conocido
++        if out_port != ofp.OFPP_FLOOD:
+             match = parser.OFPMatch(in_port=in_port, eth_dst=dst, eth_src=src)
+-            self._add_flow(dp, 1, match, actions)     # FLOW_MOD: el par de esta PACKET_IN por xid
++            self._add_flow(dp, 1, match, actions)
+ 
+         out = parser.OFPPacketOut(datapath=dp, buffer_id=ofp.OFP_NO_BUFFER,
+                                   in_port=in_port, actions=actions, data=msg.data)
+         dp.send_msg(out)
+ 
+ 
+-# Imports de procesamiento de paquetes (declarados al final para no ofuscar la lógica central)
+-from ryu.lib import ether_types                      # noqa: E402
+-from ryu.lib.packet import ethernet, packet           # noqa: E402
++from osken.lib import ether_types                     # noqa: E402
++from osken.lib.packet import ethernet, packet         # noqa: E402

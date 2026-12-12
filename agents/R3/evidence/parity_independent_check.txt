@@ -1,0 +1,6 @@
+Paridad INDEPENDIENTE R3 entre las apps ENTREGADAS de X5-ryu y X5-osken
+ryu:   /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-ryu/reference_app/simple_switch_13.py
+osken: /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-osken/reference_app/simple_switch_13.py
+lineas de codigo tras normalizar: ryu=49 osken=49
+
+VEREDICTO: PARIDAD OK — 49 lineas de codigo ejecutable identicas tras las renombraciones documentadas del fork.

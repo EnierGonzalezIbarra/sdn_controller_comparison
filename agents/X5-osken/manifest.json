@@ -1,34 +1,184 @@
 {
   "files": [
     {
+      "path": "Dockerfile",
+      "sha256": "9d2d3cfabf40f58bba668ef3f73bba6ff826965f35138887fd29edd243ad462c",
+      "bytes": 1652,
+      "description": "Dockerfile"
+    },
+    {
       "path": "claims.csv",
-      "sha256": "7d77543d4ab5caa92eaae77ac8c57714d0664cd842cfb31bda89aa4949dc74a6",
-      "bytes": 64,
+      "sha256": "58e9ebac4bde6d8419397d51ab0c318e63cd9ccf9c47ca6019dabb575f33ee68",
+      "bytes": 781,
       "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "fbbc7453f2c1173c1cb57ad37a93adb9500a8639dfdd363e264e185ffcae5428",
+      "bytes": 6061,
       "description": "commands.log"
     },
     {
+      "path": "docker-compose.yml",
+      "sha256": "0037a280f3c91d4f0589e6bbc4721e5aec7145e8008df2f78d8e706ffe6539aa",
+      "bytes": 2438,
+      "description": "docker-compose.yml"
+    },
+    {
+      "path": "evidence/controller_log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "controller_log.txt"
+    },
+    {
+      "path": "evidence/image_digest.txt",
+      "sha256": "71eef3e7c1323961bd42e7b51a4eb9de1e55db3fff9adbf5791275ab024af1fc",
+      "bytes": 1447,
+      "description": "image_digest.txt"
+    },
+    {
+      "path": "evidence/install_log.tsv",
+      "sha256": "4268579af91cd281f3020ee8dea6b45b96336b7056dec717d7925f64245b551b",
+      "bytes": 4074,
+      "description": "install_log.tsv"
+    },
+    {
+      "path": "evidence/logs/cloc_install.log",
+      "sha256": "f88f3b73fa3eb78983f3391b64e93d7a16a12d179d70560e07ce5b0b9fce0d66",
+      "bytes": 742,
+      "description": "cloc_install.log"
+    },
+    {
+      "path": "evidence/osken_tag_lsremote.txt",
+      "sha256": "68c2487d7d4b4d8928bd581b9515e9d3e8b8681a96106370f0d1f4f3fe723558",
+      "bytes": 117,
+      "description": "osken_tag_lsremote.txt"
+    },
+    {
+      "path": "evidence/parity_normalized_check.txt",
+      "sha256": "7b3bb680c842a1cec8688e9e7845b5436c9835ba7f509d4cd17c8308a7bdac68",
+      "bytes": 955,
+      "description": "parity_normalized_check.txt"
+    },
+    {
+      "path": "evidence/parity_ryu_vs_osken.diff",
+      "sha256": "92eea5be399e807689ee6013daf9645dd52bc681ab894a712b175099a25c076f",
+      "bytes": 3788,
+      "description": "parity_ryu_vs_osken.diff"
+    },
+    {
+      "path": "evidence/puerto_6653_contenedor.txt",
+      "sha256": "22909dd84bb476fd3844a752f7d2d40457b0d5f7544b2a23d2fdc9501086af24",
+      "bytes": 76,
+      "description": "puerto_6653_contenedor.txt"
+    },
+    {
+      "path": "evidence/pypi_osken_500.json",
+      "sha256": "829e961326ffbc78ad448001dae4bfa73a2885ee2f6044025faafee9b349a173",
+      "bytes": 77508,
+      "description": "pypi_osken_500.json"
+    },
+    {
+      "path": "evidence/smoke_controller.txt",
+      "sha256": "bc433fdfef289661027ff2e856bc6a9e498ce845d6e77eab9ea19e1f48a52398",
+      "bytes": 902,
+      "description": "smoke_controller.txt"
+    },
+    {
+      "path": "evidence/version_check.txt",
+      "sha256": "c924c86c8b40151538c7600dd47c72d684df2446f27015c76463727f3db2ce07",
+      "bytes": 228,
+      "description": "version_check.txt"
+    },
+    {
+      "path": "evidence/version_check_failed_oskencmd.txt",
+      "sha256": "9b0abffb3fda17893067138eb189c37564623a7271abd3afcc8c39e2fe13469e",
+      "bytes": 39,
+      "description": "version_check_failed_oskencmd.txt"
+    },
+    {
       "path": "inputs.json",
-      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "bytes": 3,
+      "sha256": "c3345b048ca714010c6a050307e86118ac9ad2f8583bb5536245df5834313c49",
+      "bytes": 1721,
       "description": "inputs.json"
     },
     {
+      "path": "install_log.md",
+      "sha256": "b10edb0f9decbae9f4f7feee308c4ac510ad561735347970b732ea6cd9623769",
+      "bytes": 4103,
+      "description": "install_log.md"
+    },
+    {
+      "path": "loc.csv",
+      "sha256": "c006ed66b0b27509341cb4b80b4b9102f7762cb62653134b7ebd6992c40b6dea",
+      "bytes": 321,
+      "description": "loc.csv"
+    },
+    {
+      "path": "reference_app/simple_switch_13.py",
+      "sha256": "08e13f910f7abe7ac727ed2943f8d5f2525b8ff2452f3004ef88d2989162bf86",
+      "bytes": 2976,
+      "description": "simple_switch_13.py"
+    },
+    {
       "path": "references.bib",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "e27a3e5d1f4984c876cf5a3d1fff0c728b970903a67777ddf3e28134270fadaf",
+      "bytes": 2751,
       "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "217576f7f867781da1ecda2bae42c6ef59c44a612f9c142c84126a3147830bcf",
-      "bytes": 401,
+      "sha256": "fc19efe4e58f391ee418284c415f349ce86591b60e4e922bae33b1f7dfd21803",
+      "bytes": 3602,
       "description": "report.md"
+    },
+    {
+      "path": "scripts/compose.smoke-override.yml",
+      "sha256": "9856cb3574db5b3b8045922dff6453acaee1e6da9b147ebf0277551bbc06be4b",
+      "bytes": 941,
+      "description": "compose.smoke-override.yml"
+    },
+    {
+      "path": "scripts/make_install_log.py",
+      "sha256": "3090671ad0cdcced010e8393e2ba27f0f0962a9e8007e361d6e694a6a5827e21",
+      "bytes": 1936,
+      "description": "make_install_log.py"
+    },
+    {
+      "path": "scripts/of_hello_probe.py",
+      "sha256": "6022468dda682abae4c819ff0d5701b17ba6556bfbfe649be7141cb157da789f",
+      "bytes": 4121,
+      "description": "of_hello_probe.py"
+    },
+    {
+      "path": "scripts/osken_launch.py",
+      "sha256": "049589e2b8f7afdff1a03d0858b3378456bbf4e53ba46efb519f2f3b938366d4",
+      "bytes": 1349,
+      "description": "osken_launch.py"
+    },
+    {
+      "path": "scripts/parity_check.py",
+      "sha256": "c3177f0cdb90af1b619d593634b3e95d7e695557671bd4b499a2eb7a02b61e7e",
+      "bytes": 4326,
+      "description": "parity_check.py"
+    },
+    {
+      "path": "scripts/run_logged.sh",
+      "sha256": "c85d61fb601937b84254d27851f34c8af9a3de858ab7fd50705ef40b826f2381",
+      "bytes": 888,
+      "description": "run_logged.sh"
+    },
+    {
+      "path": "smoke_test_results/README.md",
+      "sha256": "8d6877408d05514a317eb29f8f55264815c2778fb53b1c3ee61ff4b41e2b37dd",
+      "bytes": 2937,
+      "description": "README.md"
+    },
+    {
+      "path": "tuning_log.md",
+      "sha256": "f388b2e63e99416f61ba167e66819d5073bf6731be2644893adb8ff8fd7d1b84",
+      "bytes": 1817,
+      "description": "tuning_log.md"
     }
   ]
 }

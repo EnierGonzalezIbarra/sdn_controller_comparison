@@ -1,0 +1,66 @@
+@misc{odl_downloads,
+  author       = {{The OpenDaylight Project}},
+  title        = {OpenDaylight Downloads — Chromium-SR1 (Current Tip Release)},
+  howpublished = {\url{https://docs.opendaylight.org/en/latest/downloads.html}},
+  note         = {GA 29-jul-2026; SR1 24-oct-2026; artefacto karaf-0.24.1.tar.gz},
+  url          = {https://docs.opendaylight.org/en/latest/downloads.html},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Fetch de la página oficial de descargas; la URL del artefacto coincide con el Dockerfile del kit (testbed/controllers/Dockerfile.opendaylight)},
+  x-verified-by= {X5-opendaylight}
+}
+
+@misc{odl_nexus_artifact,
+  author       = {{The OpenDaylight Project}},
+  title        = {karaf-0.24.1.tar.gz (Chromium SR1) — nexus.opendaylight.org},
+  howpublished = {\url{https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/karaf/0.24.1/karaf-0.24.1.tar.gz}},
+  url          = {https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/karaf/0.24.1/karaf-0.24.1.tar.gz},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {HTTP HEAD 200 con Content-Length 251981797 y Last-Modified 20-oct-2026 (evidence/sources/nexus_head_0241.txt); descarga completa verificada por tamaño y sha256},
+  x-verified-by= {X5-opendaylight}
+}
+
+@misc{odl_dockerhub,
+  author       = {{OpenDaylight / Docker Hub}},
+  title        = {opendaylight/opendaylight — Tags},
+  howpublished = {\url{https://hub.docker.com/v2/repositories/opendaylight/opendaylight/tags}},
+  url          = {https://hub.docker.com/v2/repositories/opendaylight/opendaylight/tags},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {API de Docker Hub (count=12; última tag 0.18.2, last_pushed 2023-09-18); copia JSON en evidence/sources/dockerhub_opendaylight_tags.json},
+  x-verified-by= {X5-opendaylight}
+}
+
+@misc{odl_release_notes,
+  author       = {{The OpenDaylight Project}},
+  title        = {Chromium Release Notes / documentation (stable-chromium)},
+  howpublished = {\url{https://docs.opendaylight.org/en/stable-chromium/release-notes/index.html}},
+  url          = {https://docs.opendaylight.org/en/stable-chromium/release-notes/index.html},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-10},
+  x-method     = {Requisito Java 21 (ejecución) y JDK 21 + Maven >= 3.9.5 (desarrollo) conforme a shared/versions.lock.yaml (congelación X2 aprobada por R1); la ejecución con Java 21.0.13.1 Temurin lo confirma empíricamente},
+  x-verified-by= {X2; X5-opendaylight}
+}
+
+@misc{odl_versions_lock,
+  author       = {{Agente X2 (proyecto «Ryu vs. controladores SDN en 2026»)}},
+  title        = {shared/versions.lock.yaml — congelación 2026-12-10: opendaylight Chromium (GA 29-jul-2026; SR1 24-oct-2026), Java 21},
+  howpublished = {\url{https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/karaf/0.24.1/karaf-0.24.1.tar.gz}},
+  url          = {https://docs.opendaylight.org/en/latest/downloads.html},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Archivo congelado del proyecto (solo lectura; hash declarado en decisions.md de M0); usado como contrato de versión},
+  x-verified-by= {R1; M0; X5-opendaylight}
+}
+
+@misc{karaf_client,
+  author       = {{Apache Software Foundation}},
+  title        = {Apache Karaf 4.4.x — documentation (console/SSH client, features)},
+  howpublished = {\url{https://karaf.apache.org/documentation.html}},
+  url          = {https://karaf.apache.org/documentation.html},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method   = {Uso empírico de bin/client en el contenedor (4.4.11): sesión SSH sin TTY se cierra (Closed); con docker exec -t y comando citado como argumento único funciona (evidence/feature_list_full.txt)},
+  x-verified-by= {X5-opendaylight}
+}

@@ -1,0 +1,136 @@
+% references.bib — X5-faucet. Todas las entradas son fuente oficial del proyecto (tier 3)
+% o registro de paquetes (tier 3). Copias locales en evidence/sources/ con sha256.
+% x-method indica cómo se comprobó; x-verified-by el agente que lo verificó.
+
+@misc{faucet_pypi_11012,
+  author       = {{Faucet development team}},
+  title        = {faucet 1.10.12 — metadatos de {PyPI} (requires\_dist, requires\_python, sdist)},
+  year         = {2026},
+  month        = {3},
+  url          = {https://pypi.org/pypi/faucet/1.10.12/json},
+  note         = {requires\_python >=3.10; sdist sha256 794401e852f9aa05c614728bf34775c1f51d01efc9a4a2a137d5102221d65eb9; subido 2026-03-05T01:22:46Z},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {JSON oficial de PyPI guardado en evidence/sources/pypi_faucet_1.10.12.json (sha256 018279db…) y cotejado con versions.lock.yaml},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_tag_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {Referencia {Git} del tag 1.10.12 ({API} {GitHub})},
+  year         = {2026},
+  url          = {https://api.github.com/repos/faucetsdn/faucet/git/refs/tags/1.10.12},
+  note         = {commit dereferenciado 29b167bd92b35431ff678e1e3677823405de7636, coincide con shared/versions.lock.yaml},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {JSON de la API GitHub guardado en evidence/sources/github_tag_1.10.12.json (sha256 4c7e1a4b…); árbol del tag consultado vía API git/trees},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_docs_configuration,
+  author       = {{Faucet development team}},
+  title        = {Faucet documentation: {Configuration} (faucet.yaml)},
+  year         = {2026},
+  url          = {https://docs.faucet.nz/en/latest/configuration.html},
+  note         = {Copia anclada al tag congelado: evidence/sources/configuration_rst_1.10.12.txt (docs/configuration.rst del tag 1.10.12, sha256 e1538615…)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Página de documentación oficial leída; fuente .rst del tag 1.10.12 descargada de raw.githubusercontent.com y guardada con sha256; claves version/vlans/dps/dp\_id/hardware/interfaces/native\_vlan y FAUCET\_CONFIG/FAUCET\_LOG verbatim},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_example_yaml_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {etc/faucet/faucet.yaml — ejemplo oficial en el tag 1.10.12},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/etc/faucet/faucet.yaml},
+  note         = {Copia en evidence/sources/faucet_yaml_example_1.10.12.txt (sha256 b9ee6caf…)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {raw.githubusercontent.com en el tag congelado; compara estructura vlans/dps/interfaces con la config de referencia},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_setup_py_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {setup.py del tag 1.10.12 — python\_requires = \enquote{>=3.10}},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/setup.py},
+  note         = {Copia en evidence/sources/setup_py_1.10.12.txt (sha256 f5ffd00d…). Difiere del >=3.11 de main que cita versions.lock.yaml; python:3.11-slim cumple ambas},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga del archivo en el tag congelado y lectura directa del campo python\_requires},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_setup_cfg_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {setup.cfg del tag 1.10.12 — entry\_points (faucet, gauge, check\_faucet\_config, fctl)},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/setup.cfg},
+  note         = {Copia en evidence/sources/setup_cfg_1.10.12.txt (sha256 42913892…)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga del archivo en el tag congelado; define los comandos usados en la verificación},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_main_py_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {faucet/\_\_main\_\_.py del tag 1.10.12 — argumentos aceptados por el comando \enquote{faucet}},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/faucet/__main__.py},
+  note         = {Copia en evidence/sources/faucet_mainpy_1.10.12.txt (sha256 fc247677…). No acepta --config (solo --gauge/-v/-V/--use-stderr/--use-syslog/--ryu-*)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura del código del tag; fundamenta el diff documentado del CMD del kit de M0},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_dockerfile_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {{Dockerfile.faucet} oficial en el tag 1.10.12 ({CMD} \enquote{faucet}, {EXPOSE} 6653 9302)},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/Dockerfile.faucet},
+  note         = {Copia en evidence/sources/dockerfile_faucet_1.10.12.txt (sha256 20ce6a25…)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga del archivo en el tag congelado; patrón seguido por el Dockerfile de X5-FA},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_ryu_conf_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {etc/faucet/ryu.conf del tag 1.10.12 — puerto {OpenFlow} 6653 por defecto},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/etc/faucet/ryu.conf},
+  note         = {Copia en evidence/sources/ryu_conf_1.10.12.txt (sha256 c177e0bd…); ofp-tcp-listen-port=6653 comentado ⇒ valor por defecto de Ryu},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga del archivo en el tag congelado; sustenta la verificación del puerto 6653},
+  x-verified-by= {X5-FA}
+}
+
+@misc{faucet_requirements_11012,
+  author       = {{faucetsdn/faucet}},
+  title        = {requirements.txt del tag 1.10.12 (os\_ken==3.1.0, eventlet solo en Python >=3.12)},
+  year         = {2026},
+  url          = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/requirements.txt},
+  note         = {Copia en evidence/sources/faucet_1.10.12_requirements.txt (sha256 eae1eedc…); en Python 3.11 no se instala eventlet},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga del archivo en el tag congelado; el marcador python\_version >= "3.12" excluye eventlet en la imagen 3.11},
+  x-verified-by= {X5-FA}
+}
+
+@misc{versions_lock_20261210,
+  author       = {{M0 (proyecto Ryu vs. controladores SDN en 2026)}},
+  title        = {shared/versions.lock.yaml — congelación de versiones 2026-12-10},
+  year         = {2026},
+  url          = {https://github.com/faucetsdn/faucet},
+  note         = {Entrada faucet: 1.10.12, commit 29b167bd92b35431ff678e1e3677823405de7636; sha256 del archivo 460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Archivo de M0 en el espacio de trabajo, hash registrado en inputs.json; versión y commit cotejados con PyPI y la API GitHub},
+  x-verified-by= {X5-FA}
+}

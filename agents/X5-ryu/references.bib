@@ -1,0 +1,79 @@
+% references.bib — X5-RY (Ryu 4.34). Toda entrada con doi/url y campos x-tier (1-4),
+% x-retrieved (fecha de consulta UTC), x-method (cómo se comprobó) y x-verified-by.
+
+@misc{ryupypi434,
+  title        = {ryu 4.34 (Python Package Index)},
+  howpublished = {\url{https://pypi.org/project/ryu/4.34/}},
+  url          = {https://pypi.org/project/ryu/4.34/},
+  note         = {Clasificadores hasta Python 3.7; sdist sin python_requires explícito},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {URL abierta con HTTP 200 (curl) y metadatos del sdist descargado e inspeccionado},
+  x-verified-by= {X5-ryu}
+}
+
+@misc{ryugithub434,
+  title        = {faucetsdn/ryu — tag v4.34 y app simple\_switch\_13 oficial},
+  howpublished = {\url{https://github.com/faucetsdn/ryu/tree/v4.34}},
+  url          = {https://github.com/faucetsdn/ryu/blob/v4.34/ryu/app/simple_switch_13.py},
+  note         = {commit congelado c776e4cb68600b2ee0a4f38364f4a355502777f1 (shared/versions.lock.yaml)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {URL abierta con HTTP 200; contenidos del sdist 4.34 inspeccionados localmente (ryu/lib/packet/ether_types.py presente, ryu/lib/ether_types.py ausente)},
+  x-verified-by= {X5-ryu}
+}
+
+@misc{ryusdist434,
+  title        = {sdist oficial ryu-4.34.tar.gz (PyPI)},
+  howpublished = {\url{https://files.pythonhosted.org/packages/source/r/ryu/ryu-4.34.tar.gz}},
+  url          = {https://files.pythonhosted.org/packages/source/r/ryu/ryu-4.34.tar.gz},
+  note         = {sha256 a31041eb53aee0c36ca428645ad2607163ca5e1390f5a3d6ef2025b7829ce93e},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga directa y sha256 calculado (evidence/ryu_434_sdist_sha256.txt); requires.txt extraído del sdist},
+  x-verified-by= {X5-ryu}
+}
+
+@misc{dockerpython37,
+  title        = {Imagen oficial python:3.7-slim (Docker Hub)},
+  howpublished = {\url{https://hub.docker.com/_/python}},
+  url          = {https://hub.docker.com/_/python},
+  note         = {Digest usado, observado en el build: sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {docker build --pull registra el FROM con digest en evidence/logs/docker_build.log; Docker Hub abierto con HTTP 200},
+  x-verified-by= {X5-ryu}
+}
+
+@misc{eventletpypi,
+  title        = {eventlet (Python Package Index, wheels 0.30.1--0.38.0)},
+  howpublished = {\url{https://pypi.org/project/eventlet/}},
+  url          = {https://pypi.org/project/eventlet/},
+  note         = {ALREADY_HANDLED: presente en 0.30.1, ausente desde 0.31.1 (verificado en los wheels)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Descarga de wheels con pip download y grep del código (evidence/eventlet_already_handled_check.txt); repro del ImportError con docker run (evidence/logs/j_eventlet_0382_import_error.log)},
+  x-verified-by= {X5-ryu}
+}
+
+@misc{eventletnews,
+  title        = {eventlet/eventlet — NEWS (changelog oficial)},
+  howpublished = {\url{https://api.github.com/repos/eventlet/eventlet/contents/NEWS}},
+  url          = {https://api.github.com/repos/eventlet/eventlet/contents/NEWS},
+  note         = {La entrada 0.38.0 no registra la eliminación de ALREADY_HANDLED; los tags del repo llegan solo hasta v0.35.2, por eso el veredicto se apoya en los wheels},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {API GitHub contents (HTTP 200); el archivo se descodificó y se buscó ALREADY_HANDLED},
+  x-verified-by= {X5-ryu}
+}
+
+@misc{cloc,
+  title        = {cloc — Count Lines of Code (AlDanial/cloc)},
+  howpublished = {\url{https://github.com/AlDanial/cloc}},
+  url          = {https://github.com/AlDanial/cloc},
+  note         = {Versión usada: 1.98 (paquete Debian Ubuntu 24.04)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {cloc --version y GitHub abierto con HTTP 200; instalación con apt documentada en evidence/logs/cloc_install.log},
+  x-verified-by= {X5-ryu}
+}

@@ -60,7 +60,7 @@ def cmd_init(args):
     (d / "report.md").write_text(
         f"# Informe {args.aid}: {args.title}\n\n" +
         "\n\n".join(f"## {i}. {s}\n\n(pendiente)" for i, s in enumerate(sections, 1)) + "\n")
-    cmd_manifest(argparse.Namespace(aid=args.aid))
+    cmd_manifest(argparse.Namespace(aid=args.aid, desc=None))
 
 
 def cmd_manifest(args):

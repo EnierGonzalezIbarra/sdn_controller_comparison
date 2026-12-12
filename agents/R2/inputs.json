@@ -1,0 +1,57 @@
+[
+  {
+    "from": "X3",
+    "path": "agents/X3/report.md",
+    "sha256": "2fd4a9927d7f26442133e15583486ba430223ca245729b8e129804c269c10e6c"
+  },
+  {
+    "from": "X3",
+    "path": "agents/X3/STATUS.json",
+    "sha256": "884a51d4e49d30fab0d373aba30b77ff22dcf7bc38d69ef9a40d70fa3219d755"
+  },
+  {
+    "from": "X3",
+    "path": "agents/X3/evidence/isolation_quota_threshold.md",
+    "sha256": "2652d41e0e1a6d28805c478955a41871f094f074dba71e93fc95bcfc1716ec82"
+  },
+  {
+    "from": "X3",
+    "path": "agents/X3/evidence/isolation_quota_test.json",
+    "sha256": "f6f587cbd8e30bf1630993b59c57ec1c49c16990ad783fd56df0ccc700e2b843"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/report.md",
+    "sha256": "4a17c249c5920f55d83370d6c9990edb2bd2ae1714a9a1edf2d365b45c8a68b8"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/STATUS.json",
+    "sha256": "1f766cd904d613f9a5bf51a89e924914457b5d4c202f309b6b047d08d77100be"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/evidence/logs/pytest_output.txt",
+    "sha256": "c62593129095e2eb1df9b7e468bbc8839dd18828d9e107657e3a3ea584de2bc1"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/evidence/validation_report_tshark.json",
+    "sha256": "501ece953992c50ca0511367f184a86f021a413ff5519562aec5adc945f3b1fc"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/evidence/kit_diff.md",
+    "sha256": "cd2b871f15f7d0405755379fb3b9366b70519c68657829b97b1e22b1bb00e32c"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/harness/orchestrator.py",
+    "sha256": "d899a6796f69c9d99494c97afd5d94fd37a7124ee662e7e50aac3a87403050eb"
+  },
+  {
+    "from": "X4",
+    "path": "agents/X4/harness/pairing.py",
+    "sha256": "b1dfec0783123d1e20c66ed6472bf54ddedd13ed8d8c0fe69c89ea2ab73da3c2"
+  }
+]

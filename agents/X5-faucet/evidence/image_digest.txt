@@ -1,0 +1,5 @@
+# comando: docker image inspect sdn-cmp/faucet:1.10.12 --format '{{.Id}}'
+# rc: 0
+# fecha: 2026-12-11T16:24:13Z
+
+sha256:7b4e639bd7ebe84f7e441d207b3eff020e5b6f230d82313d06dbc784dc10ccf0

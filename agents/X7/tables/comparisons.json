@@ -1,0 +1,582 @@
+[
+  {
+    "scenario":"E0",
+    "metric":"install_steps",
+    "H":14.0,
+    "p_kruskal":0.000911882,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E0",
+    "metric":"install_success",
+    "H":14.0,
+    "p_kruskal":0.000911882,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E0",
+    "metric":"rss_rest_mb",
+    "H":19.0,
+    "p_kruskal":0.0002733989,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":0.0066,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":0.0066,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":0.0066,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      }
+    ]
+  },
+  {
+    "scenario":"E0",
+    "metric":"t_ready_s",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E1",
+    "metric":"t_all_switches_s",
+    "H":39.0,
+    "p_kruskal":0.0000000174,
+    "dunn_holm":[
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      }
+    ]
+  },
+  {
+    "scenario":"E2",
+    "metric":"pkt_in_rate_pkt_s",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E3",
+    "metric":"flow_count_ratio",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E3",
+    "metric":"flow_mod_rate_flps",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E3",
+    "metric":"t_total_s",
+    "H":18.0,
+    "p_kruskal":0.0004398497,
+    "dunn_holm":[
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E4",
+    "metric":"pkts_lost_reconverge",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E4",
+    "metric":"t_reconverge_ms",
+    "H":18.0,
+    "p_kruskal":0.0004398497,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":0.0,
+        "cliff_delta":-1.0,
+        "cliff":"grande"
+      },
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E7",
+    "metric":"log_errors_critical",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E7",
+    "metric":"log_errors_error",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  },
+  {
+    "scenario":"E7",
+    "metric":"log_errors_warning",
+    "H":null,
+    "p_kruskal":null,
+    "dunn_holm":[
+      {
+        "pair":"faucet vs opendaylight",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"faucet vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs os-ken",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"opendaylight vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      },
+      {
+        "pair":"os-ken vs ryu",
+        "p_holm":1.0,
+        "cliff_delta":0.0,
+        "cliff":"insignificante"
+      }
+    ]
+  }
+]

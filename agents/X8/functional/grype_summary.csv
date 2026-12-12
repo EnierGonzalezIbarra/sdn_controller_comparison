@@ -1,0 +1,5 @@
+image,total,Critical,High,Medium,Low,Unknown,db_built
+ryu-sdn:4.34,821,33,273,341,53,26,NO_VERIFICADO
+sdn-bench/odl:chromium-sr1,249,2,28,196,17,6,NO_VERIFICADO
+sdn-cmp/faucet:1.10.12,240,0,87,84,14,0,NO_VERIFICADO
+x5-osken:5.0.0,256,0,91,92,18,0,NO_VERIFICADO

@@ -1,0 +1,8 @@
+id,statement,type,evidence_path,reference_key,confidence,status
+C-R2-001,"Validador OK sobre agents/X3 y agents/X4 (estructura, hashes, secciones)",measurement,evidence/x3_report.md,,high,verified
+C-R2-002,pytest del arnés: 12 passed,measurement,evidence/x4_pytest_output.txt,,high,verified
+C-R2-003,"RB-05 validación tshark PASS: mediana |error| 0,593 ms, 50/50 pares",measurement,evidence/x4_validation_report.json,,high,verified
+C-R2-004,Umbral de aislamiento re-pre-registrado ANTES de medir (sha256 coincide),fact,evidence/x3_isolation_threshold.md,,high,verified
+C-R2-005,"Aislamiento FAIL real (39,83 %) sin ajustar umbral tras medir",measurement,evidence/x3_isolation_quota_test.json,,high,verified
+C-R2-006,El arnés no pre-calcula latencia (pairing/orchestrator),fact,evidence/x4_pairing.py,,high,verified
+C-R2-007,Bloqueo sin hw.lease vigente verificado en ejecución real,fact,evidence/x4_orchestrator.py,,high,verified

@@ -1,0 +1,9 @@
+run_id,scenario,repetition,status,discard_reason,duration_s
+ryu_E2_r01,E2,1,crashed,uninduced_crash,66.9
+ryu_E6_r04,E6,4,crashed,uninduced_crash,7.4
+ryu_E4_r01,E4,1,crashed,uninduced_crash,70.7
+ryu_E7_r02,E7,2,crashed,uninduced_crash,76.8
+ryu_E6_r03,E6,3,crashed,uninduced_crash,5.4
+ryu_E6_r01,E6,1,crashed,uninduced_crash,5.6
+ryu_E6_r02,E6,2,crashed,uninduced_crash,8.2
+ryu_E6_r00,E6,0,crashed,uninduced_crash,5.9

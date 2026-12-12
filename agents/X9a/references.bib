@@ -1,0 +1,185 @@
+% references.bib — X9a. Todas las entradas proceden de la evidencia de X5 (rúbrica v1.1,
+% regla 9: no se usan fuentes fuera de la evidencia). x-method declara que se releyeron las
+% entradas y copias locales de X5; X9a NO reconsultó las URL por su cuenta.
+% Cada entrada lleva url/doi, x-tier (1-4), x-retrieved, x-method y x-verified-by.
+
+@misc{rubric_v11,
+  author        = {{M0 (proyecto «Ryu vs. controladores SDN en 2026»)}},
+  title         = {Rúbrica de desarrollabilidad (dimensión G), versión 1.1},
+  year          = {2026},
+  month         = {12},
+  url           = {file:///home/gonzalezibarraenier/sdn_controller_comparison/shared/rubric.md},
+  note          = {Aprobada por R3; 4 criterios C1-C4 con anclas 1-5 y reglas de aplicación; sha256 declarado en inputs.json},
+  x-tier        = {4},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Lectura directa del archivo congelado shared/rubric.md desde el espacio de trabajo; sin modificación},
+  x-verified-by = {X9a}
+}
+
+@misc{ryu_pypi_434,
+  author        = {{Ryu SDN Framework community}},
+  title         = {ryu 4.34 (Python Package Index)},
+  year          = {2026},
+  url           = {https://pypi.org/project/ryu/4.34/},
+  note          = {Clasificadores hasta Python 3.7; sdist sin python_requires explícito},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-ryu/references.bib (clave ryupypi434); X9a no reconsultó la URL},
+  x-verified-by = {X9a (relectura de X5-ryu)}
+}
+
+@misc{ryu_github_434,
+  author        = {{faucetsdn/ryu}},
+  title         = {Tag v4.34 y app oficial simple_switch_13.py},
+  year          = {2020},
+  url           = {https://github.com/faucetsdn/ryu/blob/v4.34/ryu/app/simple_switch_13.py},
+  note          = {Commit congelado c776e4cb68600b2ee0a4f38364f4a355502777f1},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-ryu/references.bib (clave ryugithub434) y contraste con agents/X5-ryu/reference_app/simple_switch_13.py},
+  x-verified-by = {X9a (relectura de X5-ryu)}
+}
+
+@misc{eventlet_pypi,
+  author        = {{eventlet contributors}},
+  title         = {eventlet (Python Package Index, wheels 0.30.1-0.38.0)},
+  year          = {2026},
+  url           = {https://pypi.org/project/eventlet/},
+  note          = {ALREADY_HANDLED presente en 0.30.1 y ausente desde 0.31.1; base del fallo J2},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-ryu/references.bib (clave eventletpypi); comprobación local en agents/X5-ryu/evidence/eventlet_already_handled_check.txt},
+  x-verified-by = {X9a (relectura de X5-ryu)}
+}
+
+@misc{osken_pypi_500,
+  author        = {{OpenStack os-ken team}},
+  title         = {os-ken 5.0.0 (Python Package Index)},
+  year          = {2026},
+  url           = {https://pypi.org/pypi/os-ken/json},
+  note          = {Versión 5.0.0, requires_python >=3.10, subida 2026-11-18},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-osken/references.bib; copia cruda en agents/X5-osken/evidence/pypi_osken_500.json},
+  x-verified-by = {X9a (relectura de X5-osken)}
+}
+
+@misc{osken_opendev_500,
+  author        = {{OpenStack os-ken team}},
+  title         = {Repositorio canónico OpenDev, tag 5.0.0},
+  year          = {2026},
+  url           = {https://opendev.org/openstack/os-ken/src/tag/5.0.0},
+  note          = {Commit 1f6cf5221c69584ed1b09cf150c2321d26486ea2; sin entry points de CLI},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-osken/references.bib; salida git ls-remote en agents/X5-osken/evidence/osken_tag_lsremote.txt},
+  x-verified-by = {X9a (relectura de X5-osken)}
+}
+
+@misc{faucet_docs_configuration,
+  author        = {{Faucet development team}},
+  title         = {Faucet documentation: Configuration (faucet.yaml)},
+  year          = {2026},
+  url           = {https://docs.faucet.nz/en/latest/configuration.html},
+  note          = {Copia anclada al tag congelado 1.10.12: agents/X5-faucet/evidence/sources/configuration_rst_1.10.12.txt},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-faucet/references.bib (clave faucet_docs_configuration); claves cotejadas en la copia local del tag},
+  x-verified-by = {X9a (relectura de X5-faucet)}
+}
+
+@misc{faucet_example_yaml_11012,
+  author        = {{faucetsdn/faucet}},
+  title         = {etc/faucet/faucet.yaml — ejemplo oficial en el tag 1.10.12},
+  year          = {2026},
+  url           = {https://raw.githubusercontent.com/faucetsdn/faucet/1.10.12/etc/faucet/faucet.yaml},
+  note          = {Copia local: agents/X5-faucet/evidence/sources/faucet_yaml_example_1.10.12.txt},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-faucet/references.bib; ejemplo contrastado con agents/X5-faucet/reference_app/faucet.yaml},
+  x-verified-by = {X9a (relectura de X5-faucet)}
+}
+
+@misc{faucet_tag_11012,
+  author        = {{faucetsdn/faucet}},
+  title         = {Referencia Git del tag 1.10.12},
+  year          = {2026},
+  url           = {https://api.github.com/repos/faucetsdn/faucet/git/refs/tags/1.10.12},
+  note          = {Commit 29b167bd92b35431ff678e1e3677823405de7636, coincide con versions.lock.yaml},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-faucet/references.bib; copia en agents/X5-faucet/evidence/sources/github_tag_1.10.12.json},
+  x-verified-by = {X9a (relectura de X5-faucet)}
+}
+
+@misc{odl_downloads,
+  author        = {{The OpenDaylight Project}},
+  title         = {OpenDaylight Downloads — Chromium-SR1},
+  year          = {2026},
+  url           = {https://docs.opendaylight.org/en/latest/downloads.html},
+  note          = {SR1 24-oct-2026; artefacto karaf-0.24.1.tar.gz},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-opendaylight/references.bib (clave odl_downloads); X9a no reconsultó la URL},
+  x-verified-by = {X9a (relectura de X5-opendaylight)}
+}
+
+@misc{odl_release_notes,
+  author        = {{The OpenDaylight Project}},
+  title         = {Chromium Release Notes / documentation (stable-chromium)},
+  year          = {2026},
+  url           = {https://docs.opendaylight.org/en/stable-chromium/release-notes/index.html},
+  note          = {Requisito Java 21 para la ejecución, confirmado con agents/X5-opendaylight/evidence/java_version.txt},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-10},
+  x-method      = {Entrada releída de agents/X5-opendaylight/references.bib; verificación empírica local en la evidencia de X5-opendaylight},
+  x-verified-by = {X2; X5-opendaylight; X9a (relectura)}
+}
+
+@misc{odl_nexus_artifact,
+  author        = {{The OpenDaylight Project}},
+  title         = {karaf-0.24.1.tar.gz (Chromium SR1) en nexus.opendaylight.org},
+  year          = {2026},
+  url           = {https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/karaf/0.24.1/karaf-0.24.1.tar.gz},
+  note          = {Distribución oficial usada para construir la imagen; sha256 verificado por X5-opendaylight},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-opendaylight/references.bib; HEAD local en agents/X5-opendaylight/evidence/sources/nexus_head_0241.txt},
+  x-verified-by = {X9a (relectura de X5-opendaylight)}
+}
+
+@misc{odl_dockerhub,
+  author        = {{OpenDaylight / Docker Hub}},
+  title         = {opendaylight/opendaylight — Tags},
+  year          = {2026},
+  url           = {https://hub.docker.com/v2/repositories/opendaylight/opendaylight/tags},
+  note          = {Sin tag Chromium; última tag 0.18.2 de 2023-09-18},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-opendaylight/references.bib; copia JSON en agents/X5-opendaylight/evidence/sources/dockerhub_opendaylight_tags.json},
+  x-verified-by = {X9a (relectura de X5-opendaylight)}
+}
+
+@misc{karaf_client,
+  author        = {{Apache Software Foundation}},
+  title         = {Apache Karaf 4.4.x — documentation (console/SSH client, features)},
+  year          = {2026},
+  url           = {https://karaf.apache.org/documentation.html},
+  note          = {Consola y comandos feature:list / feature:install; fricción sin TTY documentada por X5-opendaylight},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-opendaylight/references.bib (clave karaf_client); uso empírico en agents/X5-opendaylight/evidence/feature_list_full.txt},
+  x-verified-by = {X9a (relectura de X5-opendaylight)}
+}
+
+@misc{cloc_tool,
+  author        = {{AlDanial}},
+  title         = {cloc — Count Lines of Code, versión 1.98},
+  year          = {2026},
+  url           = {https://github.com/AlDanial/cloc},
+  note          = {Herramienta común de conteo único para C2 según la nota de equidad de la rúbrica},
+  x-tier        = {3},
+  x-retrieved   = {2026-12-11},
+  x-method      = {Entrada releída de agents/X5-ryu/references.bib; versión confirmada en agents/X5-ryu/evidence/logs/cloc_version.out},
+  x-verified-by = {X9a (relectura de X5-ryu)}
+}

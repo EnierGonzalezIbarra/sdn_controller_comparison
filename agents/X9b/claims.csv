@@ -1,0 +1,22 @@
+id,statement,type,evidence_path,reference_key,confidence,status
+X9B-S01,"Ryu C1 = 1: el pip install oficial falla y requiere pins y parche no documentados",measurement,scores.csv,rubric_v11;x5_ryu_evidence,high,verified
+X9B-S02,"Ryu C2 = 4: 49 LOC de app con API de alto nivel pero dependientes del sdist",measurement,scores.csv,rubric_v11;x5_ryu_evidence,high,verified
+X9B-S03,"Ryu C3 = 1: documentación desactualizada con instrucciones que no funcionan",measurement,scores.csv,rubric_v11;x5_ryu_evidence,high,verified
+X9B-S04,"Ryu C4 = 2: logs presentes pero depuración exigió leer sdist y wheels",measurement,scores.csv,rubric_v11;x5_ryu_evidence,high,verified
+X9B-S05,"os-ken C1 = 2: paquete instalable pero mas de cinco desvios y lanzador propio",measurement,scores.csv,rubric_v11;x5_osken_evidence,high,verified
+X9B-S06,"os-ken C2 = 4: 49 LOC de app paritaria con renombrados verificados en el wheel",measurement,scores.csv,rubric_v11;x5_osken_evidence,high,verified
+X9B-S07,"os-ken C3 = 2: lagunas criticas sobre prefijo, clase base y punto de entrada",measurement,scores.csv,rubric_v11;x5_osken_evidence,high,verified
+X9B-S08,"os-ken C4 = 2: logs de controlador pero depuracion exigio leer la fuente",measurement,scores.csv,rubric_v11;x5_osken_evidence,high,verified
+X9B-S09,"faucet C1 = 3: un comando extra de toolchain para compilar pytricia",measurement,scores.csv,rubric_v11;x5_faucet_evidence,high,verified
+X9B-S10,"faucet C2 = 5: configuracion YAML de 23 lineas validada con documentacion del tag",measurement,scores.csv,rubric_v11;x5_faucet_evidence,high,verified
+X9B-S11,"faucet C3 = 4: documentacion completa y anclada al tag sin tutorial del escenario",measurement,scores.csv,rubric_v11;x5_faucet_evidence,high,verified
+X9B-S12,"faucet C4 = 5: logs por componente mas validador y metricas documentadas",measurement,scores.csv,rubric_v11;x5_faucet_evidence,high,verified
+X9B-S13,"opendaylight C1 = 2: sin imagen oficial de la version y decision manual de base",measurement,scores.csv,rubric_v11;x5_odl_evidence,high,verified
+X9B-S14,"opendaylight C2 = 4: app incluida sin personalizar con cautela por falta de fuente Java",measurement,scores.csv,rubric_v11;x5_odl_evidence,medium,verified
+X9B-S15,"opendaylight C3 = 2: imagen obsoleta y pasos esenciales no documentados",measurement,scores.csv,rubric_v11;x5_odl_evidence,high,verified
+X9B-S16,"opendaylight C4 = 4: logs por componente y herramientas Karaf y RESTCONF",measurement,scores.csv,rubric_v11;x5_odl_evidence,high,verified
+X9B-F01,"La rubrica v1.1 define cuatro criterios con anclas 1 a 5 y regla de duda al inferior",fact,justifications.md,rubric_v11,high,verified
+X9B-F02,"La evaluacion se realiza en modo EXPLORATORY sobre una maquina efimera",fact,report.md,d006_d010,high,verified
+X9B-F03,"ONOS no se puntua: X5-onos esta PENDING y su informe es un esqueleto",fact,justifications.md,x5_onos_status,high,verified
+X9B-F04,"TFS no se puntua: X5-tfs esta BLOCKED sin instalacion completada",fact,justifications.md,x5_tfs_status,high,verified
+X9B-I01,"No se consulto agents/X9a ni se aplico criterio personal",inference,justifications.md,,high,verified

@@ -1,0 +1,1 @@
+PASS: mediana |error| = 0.554944 ms (umbral 5 ms) · IC95 del error medio = [0.553, 0.592] ms · pares 50/50

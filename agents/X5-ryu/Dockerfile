@@ -13,12 +13,17 @@ FROM python:3.7-slim
 # setuptools modernos (mismo síntoma que en Python 3.12, dimensión J).
 # --no-build-isolation hace que la instalación use ESTAS versiones fijadas.
 #
-# eventlet <0.38: con la resolución por defecto (eventlet 0.38.2) ryu-manager 4.34
-# no arranca: ryu/app/wsgi.py hace `from eventlet.wsgi import ALREADY_HANDLED`,
-# eliminada en eventlet 0.38.0 (fallo real registrado en la bitácora de instalación).
+# eventlet==0.30.1 + greenlet==0.4.17: con la resolución por defecto (eventlet
+# 0.38.2) ryu-manager 4.34 no arranca: ryu/app/wsgi.py hace
+# `from eventlet.wsgi import ALREADY_HANDLED`, y esa constante se eliminó en
+# eventlet 0.31.0 (verificado en los wheels: presente en 0.30.1, ausente en
+# 0.31.1 en adelante; fallo real registrado en la bitácora de instalación).
+# Ryu 4.34 declara eventlet>=0.18.2 SIN cota superior (requires.txt del sdist),
+# por lo que el propio pip elige una versión rota: fricción documentada (dim. J).
 # H1 exige el hub eventlet para Ryu (RB-06 §1), así que NO se sustituye eventlet.
 RUN pip install --no-cache-dir "setuptools==59.8.0" "pbr==5.11.1" \
- && pip install --no-cache-dir --no-build-isolation "ryu==4.34" "eventlet==0.37.0"
+ && pip install --no-cache-dir --no-build-isolation "ryu==4.34" \
+      "eventlet==0.30.1" "greenlet==0.4.17"
 
 WORKDIR /app
 COPY reference_app/simple_switch_13.py /app/simple_switch_13.py

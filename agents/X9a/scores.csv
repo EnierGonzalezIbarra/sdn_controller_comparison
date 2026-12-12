@@ -1,0 +1,17 @@
+controller,criterion,score
+ryu,C1,2
+ryu,C2,4
+ryu,C3,2
+ryu,C4,3
+os-ken,C1,2
+os-ken,C2,4
+os-ken,C3,2
+os-ken,C4,2
+faucet,C1,2
+faucet,C2,4
+faucet,C3,4
+faucet,C4,5
+opendaylight,C1,2
+opendaylight,C2,4
+opendaylight,C3,2
+opendaylight,C4,4

@@ -130,3 +130,32 @@ python3 -I /home/z/my-project/download/workspace/shared/tools/validate_agent_dir
 ```
 
 Las búsquedas de texto sobre las páginas guardadas (tls/auth/prometheus/…) se reproducen con cualquier extractor; los extractos citados en `security_notes.md` §2 y los greps clave (p. ej. `grep -n tls evidence/sources/onos_of_Controller.java`) están registrados en `commands.log`. Si NVD cambia sus datos, el CSV de esta entrega queda congelado por los JSON crudos con hash en `manifest.json`.
+
+---
+
+# Apéndice funcional v1.2 — SBOM y grype sobre imágenes reales (2026-12-11)
+
+Ejecutado sobre las imágenes construidas por X5, con `syft` y `grype` instalados por
+`bootstrap.sh`. Falla real documentada: el primer `grype db update` agotó espacio en
+`/home` (`database or disk is full (13)`, `agents/X8/functional/grype_*.err`); se
+reintentó con `GRYPE_DB_CACHE_DIR=/var/tmp/grype-db TMPDIR=/var/tmp` y funcionó.
+Fecha de la base: **2026-12-11T06:24:32Z** (v6.1.10), registrada en cada JSON.
+
+| Imagen | Hallazgos | Critical | High | Medium | Low | Unknown |
+| --- | --- | --- | --- | --- | --- | --- |
+| ryu-sdn:4.34 | 821 | 33 | 273 | 341 | 53 | 26 |
+| x5-osken:5.0.0 | 256 | 0 | 91 | 92 | 18 | 0 |
+| sdn-cmp/faucet:1.10.12 | 240 | 0 | 87 | 84 | 14 | 0 |
+| sdn-bench/odl:chromium-sr1 | 249 | 2 | 28 | 196 | 17 | 6 |
+
+Evidencia: `functional/sbom_*.cdx.json` (CycloneDX), `functional/grype_*.json`
+(matches completos), `functional/grype_summary.csv`, `functional/sbom_index.csv`.
+
+Limitaciones: recuentos de vulnerabilidades, NO explotabilidad; pueden incluir falsos
+positivos y dependen de la fecha de la base; la imagen `python:3.7-slim` de Ryu explica
+parte del volumen. TFS no se escaneó (X5-TF BLOCKED, sin imagen: celda «no disponible»).
+ONOS queda pendiente de imagen: no se reporta ninguna cifra.
+
+Prueba funcional de TLS/NBI: **no ejecutada** aquí (sin canal TLS configurado en el
+testbed y RESTCONF de ODL devuelve 401 sin credenciales — ver X5-OD). Se reporta como
+NO DISPONIBLE, no como resultado negativo.

@@ -30,8 +30,10 @@ services:
     <<: *limits
     image: "${OSKEN_IMAGE:-x5-osken:5.0.0}"
     container_name: x5-osken-smoke
-    # os-ken 5.0.0 eliminó las CLI `osken`/`osken-manager`: lanzamiento por módulo (RB-06 §1).
-    command: ["python3", "-m", "osken.cmd.manager", "--verbose", "/apps/osken_app/simple_switch_13.py"]
+    # CORRECCIÓN 5.0.0 (RB-06 §1, anotada en install_log.md): el kit lanzaba
+    # `python3 -m osken.cmd.manager`, que no existe en 5.0.0 (sin os_ken/cmd ni entry points).
+    # Se lanza por la API documentada de la librería: AppManager.run_apps([...]).
+    command: ["python3", "/apps/osken_launch.py", "/apps/osken_app/simple_switch_13.py"]
     # Hub «native» por defecto desde 3.0.0 (variable controlada H1 del kit). En 5.0.0 eventlet
     # fue eliminado del release (G1): la variable se mantiene por paridad con el kit y resulta
     # inerte (comprobado: no hay rama eventlet en osken 5.0.0; ver report.md §7).

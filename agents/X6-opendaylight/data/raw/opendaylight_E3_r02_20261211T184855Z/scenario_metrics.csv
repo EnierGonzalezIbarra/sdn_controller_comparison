@@ -1,0 +1,4 @@
+run_id,metric,value,source
+opendaylight_E3_r02_20261211T184855Z,flow_mod_rate_flps,0.0,tshark
+opendaylight_E3_r02_20261211T184855Z,t_total_s,0.002,tshark
+opendaylight_E3_r02_20261211T184855Z,flow_count_ratio,0.0,ovs-ofctl

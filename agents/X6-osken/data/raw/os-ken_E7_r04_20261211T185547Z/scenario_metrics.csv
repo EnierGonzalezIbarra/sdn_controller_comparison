@@ -1,0 +1,4 @@
+run_id,metric,value,source
+os-ken_E7_r04_20261211T185547Z,log_errors_warning,0,logs
+os-ken_E7_r04_20261211T185547Z,log_errors_error,0,logs
+os-ken_E7_r04_20261211T185547Z,log_errors_critical,0,logs

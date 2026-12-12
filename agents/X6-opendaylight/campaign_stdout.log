@@ -1,0 +1,103 @@
+lease adquirido por X6-opendaylight en /home/gonzalezibarraenier/sdn_controller_comparison/shared/locks/hw.lease
+lease refrescado: 2026-12-11T18:40:12Z
+{"i": 1, "scenario": "E1", "repetition": 0, "run_id": "opendaylight_E1_r00", "status": "ok", "discard_reason": "", "duration_s": 7.3}
+lease refrescado: 2026-12-11T18:40:19Z
+{"i": 2, "scenario": "E6", "repetition": 2, "run_id": "opendaylight_E6_r02", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 6.1}
+lease refrescado: 2026-12-11T18:40:25Z
+{"i": 3, "scenario": "E2", "repetition": 0, "run_id": "opendaylight_E2_r00", "status": "ok", "discard_reason": "", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:40:31Z
+{"i": 4, "scenario": "E1", "repetition": 3, "run_id": "opendaylight_E1_r03", "status": "ok", "discard_reason": "", "duration_s": 6.9}
+lease refrescado: 2026-12-11T18:40:38Z
+{"i": 5, "scenario": "E4", "repetition": 2, "run_id": "opendaylight_E4_r02", "status": "ok", "discard_reason": "", "duration_s": 9.8}
+lease refrescado: 2026-12-11T18:40:48Z
+{"i": 6, "scenario": "E6", "repetition": 0, "run_id": "opendaylight_E6_r00", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:40:53Z
+{"i": 7, "scenario": "E3", "repetition": 4, "run_id": "opendaylight_E3_r04", "status": "ok", "discard_reason": "", "duration_s": 35.4}
+lease refrescado: 2026-12-11T18:41:29Z
+{"i": 8, "scenario": "E6", "repetition": 1, "run_id": "opendaylight_E6_r01", "status": "ok", "discard_reason": "", "duration_s": 5.9}
+lease refrescado: 2026-12-11T18:41:35Z
+{"i": 9, "scenario": "E0", "repetition": 3, "run_id": "opendaylight_E0_r03", "status": "ok", "discard_reason": "", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:41:40Z
+{"i": 10, "scenario": "E7", "repetition": 4, "run_id": "opendaylight_E7_r04", "status": "ok", "discard_reason": "", "duration_s": 66.0}
+lease refrescado: 2026-12-11T18:42:46Z
+{"i": 11, "scenario": "E7", "repetition": 3, "run_id": "opendaylight_E7_r03", "status": "ok", "discard_reason": "", "duration_s": 65.6}
+lease refrescado: 2026-12-11T18:43:52Z
+{"i": 12, "scenario": "E6", "repetition": 1, "run_id": "opendaylight_E6_r01", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:43:57Z
+{"i": 13, "scenario": "E3", "repetition": 1, "run_id": "opendaylight_E3_r01", "status": "ok", "discard_reason": "", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:44:03Z
+{"i": 14, "scenario": "E1", "repetition": 1, "run_id": "opendaylight_E1_r01", "status": "ok", "discard_reason": "", "duration_s": 7.0}
+lease refrescado: 2026-12-11T18:44:10Z
+{"i": 15, "scenario": "E2", "repetition": 1, "run_id": "opendaylight_E2_r01", "status": "ok", "discard_reason": "", "duration_s": 5.8}
+lease refrescado: 2026-12-11T18:44:15Z
+{"i": 16, "scenario": "E2", "repetition": 0, "run_id": "opendaylight_E2_r00", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T18:44:21Z
+{"i": 17, "scenario": "E4", "repetition": 4, "run_id": "opendaylight_E4_r04", "status": "ok", "discard_reason": "", "duration_s": 8.8}
+lease refrescado: 2026-12-11T18:44:30Z
+{"i": 18, "scenario": "E1", "repetition": 2, "run_id": "opendaylight_E1_r02", "status": "ok", "discard_reason": "", "duration_s": 7.1}
+lease refrescado: 2026-12-11T18:44:37Z
+{"i": 19, "scenario": "E0", "repetition": 2, "run_id": "opendaylight_E0_r02", "status": "ok", "discard_reason": "", "duration_s": 4.9}
+lease refrescado: 2026-12-11T18:44:42Z
+{"i": 20, "scenario": "E7", "repetition": 1, "run_id": "opendaylight_E7_r01", "status": "ok", "discard_reason": "", "duration_s": 65.7}
+lease refrescado: 2026-12-11T18:45:48Z
+{"i": 21, "scenario": "E1", "repetition": 2, "run_id": "opendaylight_E1_r02", "status": "ok", "discard_reason": "", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:45:53Z
+{"i": 22, "scenario": "E6", "repetition": 3, "run_id": "opendaylight_E6_r03", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.6}
+lease refrescado: 2026-12-11T18:45:59Z
+{"i": 23, "scenario": "E6", "repetition": 0, "run_id": "opendaylight_E6_r00", "status": "ok", "discard_reason": "", "duration_s": 5.5}
+lease refrescado: 2026-12-11T18:46:04Z
+{"i": 24, "scenario": "E7", "repetition": 0, "run_id": "opendaylight_E7_r00", "status": "ok", "discard_reason": "", "duration_s": 65.9}
+lease refrescado: 2026-12-11T18:47:10Z
+{"i": 25, "scenario": "E2", "repetition": 4, "run_id": "opendaylight_E2_r04", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T18:47:16Z
+{"i": 26, "scenario": "E6", "repetition": 4, "run_id": "opendaylight_E6_r04", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:47:21Z
+{"i": 27, "scenario": "E1", "repetition": 3, "run_id": "opendaylight_E1_r03", "status": "ok", "discard_reason": "", "duration_s": 6.7}
+lease refrescado: 2026-12-11T18:47:28Z
+{"i": 28, "scenario": "E0", "repetition": 4, "run_id": "opendaylight_E0_r04", "status": "ok", "discard_reason": "", "duration_s": 4.9}
+lease refrescado: 2026-12-11T18:47:33Z
+{"i": 29, "scenario": "E2", "repetition": 3, "run_id": "opendaylight_E2_r03", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:47:38Z
+{"i": 30, "scenario": "E0", "repetition": 1, "run_id": "opendaylight_E0_r01", "status": "ok", "discard_reason": "", "duration_s": 4.9}
+lease refrescado: 2026-12-11T18:47:43Z
+{"i": 31, "scenario": "E4", "repetition": 1, "run_id": "opendaylight_E4_r01", "status": "ok", "discard_reason": "", "duration_s": 8.9}
+lease refrescado: 2026-12-11T18:47:52Z
+{"i": 32, "scenario": "E2", "repetition": 3, "run_id": "opendaylight_E2_r03", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:47:58Z
+{"i": 33, "scenario": "E6", "repetition": 2, "run_id": "opendaylight_E6_r02", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:48:03Z
+{"i": 34, "scenario": "E6", "repetition": 4, "run_id": "opendaylight_E6_r04", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:48:08Z
+{"i": 35, "scenario": "E6", "repetition": 3, "run_id": "opendaylight_E6_r03", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:48:14Z
+{"i": 36, "scenario": "E0", "repetition": 0, "run_id": "opendaylight_E0_r00", "status": "ok", "discard_reason": "", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:48:19Z
+{"i": 37, "scenario": "E3", "repetition": 3, "run_id": "opendaylight_E3_r03", "status": "ok", "discard_reason": "", "duration_s": 35.5}
+lease refrescado: 2026-12-11T18:48:55Z
+{"i": 38, "scenario": "E3", "repetition": 2, "run_id": "opendaylight_E3_r02", "status": "ok", "discard_reason": "", "duration_s": 35.6}
+lease refrescado: 2026-12-11T18:49:30Z
+{"i": 39, "scenario": "E7", "repetition": 2, "run_id": "opendaylight_E7_r02", "status": "ok", "discard_reason": "", "duration_s": 66.0}
+lease refrescado: 2026-12-11T18:50:36Z
+{"i": 40, "scenario": "E2", "repetition": 2, "run_id": "opendaylight_E2_r02", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:50:42Z
+{"i": 41, "scenario": "E2", "repetition": 2, "run_id": "opendaylight_E2_r02", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:50:47Z
+{"i": 42, "scenario": "E1", "repetition": 4, "run_id": "opendaylight_E1_r04", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:50:53Z
+{"i": 43, "scenario": "E1", "repetition": 4, "run_id": "opendaylight_E1_r04", "status": "ok", "discard_reason": "", "duration_s": 6.5}
+lease refrescado: 2026-12-11T18:50:59Z
+{"i": 44, "scenario": "E2", "repetition": 4, "run_id": "opendaylight_E2_r04", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T18:51:05Z
+{"i": 45, "scenario": "E3", "repetition": 0, "run_id": "opendaylight_E3_r00", "status": "ok", "discard_reason": "", "duration_s": 35.4}
+lease refrescado: 2026-12-11T18:51:40Z
+{"i": 46, "scenario": "E1", "repetition": 1, "run_id": "opendaylight_E1_r01", "status": "ok", "discard_reason": "", "duration_s": 7.0}
+lease refrescado: 2026-12-11T18:51:47Z
+{"i": 47, "scenario": "E4", "repetition": 0, "run_id": "opendaylight_E4_r00", "status": "ok", "discard_reason": "", "duration_s": 8.8}
+lease refrescado: 2026-12-11T18:51:56Z
+{"i": 48, "scenario": "E1", "repetition": 0, "run_id": "opendaylight_E1_r00", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:52:01Z
+{"i": 49, "scenario": "E2", "repetition": 1, "run_id": "opendaylight_E2_r01", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T18:52:07Z
+{"i": 50, "scenario": "E4", "repetition": 3, "run_id": "opendaylight_E4_r03", "status": "ok", "discard_reason": "", "duration_s": 8.8}
+lease liberado
+campaña opendaylight: 50 corridas

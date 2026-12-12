@@ -1,0 +1,25 @@
+{
+  "schema": "agreement/1.0",
+  "seed": 20261210,
+  "n_pairs": 16,
+  "criteria_rubric": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "controllers": [
+    "faucet",
+    "opendaylight",
+    "os-ken",
+    "ryu"
+  ],
+  "only_in_a": [],
+  "only_in_b": [],
+  "weighted_kappa_linear": 0.7576,
+  "ci95": [
+    0.5429,
+    0.907
+  ],
+  "recommendation": "acuerdo aceptable"
+}

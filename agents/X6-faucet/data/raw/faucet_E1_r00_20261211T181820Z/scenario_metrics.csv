@@ -1,0 +1,2 @@
+run_id,metric,value,source
+faucet_E1_r00_20261211T181820Z,t_all_switches_s,0.354,tshark

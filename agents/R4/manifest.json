@@ -1,168 +1,214 @@
 {
-  "agent": "R4",
-  "generated": "2026-12-11T02:31:00Z",
   "files": [
     {
       "path": "claims.csv",
-      "sha256": "0e3a1e791451b80b316a6c23840dfbc6c60ef642cf124e5c8cad79a7050a6e21",
-      "bytes": 6296,
-      "description": "Afirmaciones C-R4-001…016 con evidencia"
+      "sha256": "045372653bf3321a5b51ac39860f42123ece2c85b69b174d3849d9fbd83ac5b5",
+      "bytes": 1242,
+      "description": "claims.csv"
     },
     {
       "path": "commands.log",
       "sha256": "3aed64b0640173c897eaea1f8333a5f4f10187cbd1d851679ba9d3164499ddf6",
       "bytes": 4736,
-      "description": "Bitácora de comandos de las revisiones (ciclos 1 y 2)"
+      "description": "commands.log"
     },
     {
       "path": "data/processed/cliffs_delta_comparison.csv",
       "sha256": "f8dcbe4bec7cc6507f48f5520fdc4e2290424635b62039bd61e0d0900c6763db",
       "bytes": 1148,
-      "description": "Tabla de comparación de 12 casos (ciclo 1)"
+      "description": "cliffs_delta_comparison.csv"
     },
     {
       "path": "evidence/logs/cliffs_comparison_output.txt",
       "sha256": "228bd0c91248f87c317b4cf217932f78e4bf091d962d57b409e163f3c19c51b7",
       "bytes": 1629,
-      "description": "Comparación cliffs_delta X7 vs R4 vs Mann-Whitney"
+      "description": "cliffs_comparison_output.txt"
     },
     {
       "path": "evidence/logs/hash_verification.txt",
       "sha256": "8c65af5653c9a5a46796908d526069df509c66b1404c04ac68351fd12471c86e",
       "bytes": 940,
-      "description": "Ciclo 1: firma del plan + manifest de X7 recalculados por R4"
+      "description": "hash_verification.txt"
     },
     {
       "path": "evidence/logs/pytest_rereview_run1.txt",
       "sha256": "05d937ba9863bbc9d9c813a0cd4b59696a2fad96b28d785d09aa5faa9806f3a0",
       "bytes": 4937,
-      "description": "Ciclo 2: pytest X7 v1.1 corrida 1 (23 passed)"
+      "description": "pytest_rereview_run1.txt"
     },
     {
       "path": "evidence/logs/pytest_rereview_run2.txt",
       "sha256": "b13da793db01d9138d008dc1b0ac0cb9e9602fefd924f9528eb38805f1cf26a9",
       "bytes": 4937,
-      "description": "Ciclo 2: pytest X7 v1.1 corrida 2 (23 passed, determinismo)"
+      "description": "pytest_rereview_run2.txt"
     },
     {
       "path": "evidence/logs/pytest_run1.txt",
       "sha256": "7a0621f396c14319c34108073945ce893415ec86b5dcd05a89a3128430f7f9d3",
       "bytes": 4697,
-      "description": "Ciclo 1: pytest de X7 en dir. limpio, corrida 1 (20 passed)"
+      "description": "pytest_run1.txt"
     },
     {
       "path": "evidence/logs/pytest_run2.txt",
       "sha256": "36f420c6ff94bae39b4f4c1d1d28ffaf82695d7d7bb8736b530aaec8030ef077",
       "bytes": 4697,
-      "description": "Ciclo 1: pytest corrida 2 (determinismo)"
+      "description": "pytest_run2.txt"
     },
     {
       "path": "evidence/logs/pytest_run3.txt",
       "sha256": "361e5be8161be69f5373a143a5d939dd4085ab43cc6a3e5c8a362f9bc4de67e6",
       "bytes": 4697,
-      "description": "Ciclo 1: pytest corrida 3 (determinismo)"
+      "description": "pytest_run3.txt"
     },
     {
       "path": "evidence/logs/rereview_hash_verification.txt",
       "sha256": "cf66f7f1146e1b8da05f48bce81d25343d84a8a54fbf7500a85ce20fb36bbe6a",
       "bytes": 681,
-      "description": "Ciclo 2: firma del plan INTACTA + manifest X7 v1.1 15/15"
+      "description": "rereview_hash_verification.txt"
     },
     {
       "path": "evidence/logs/rereview_probe_figRQ4.txt",
       "sha256": "b1a315c5c1d41df7ea6bd1942fbb59badb9810be161b197167af5e128bb69823",
       "bytes": 74,
-      "description": "Ciclo 2: sonda independiente de colocación de axvline E5 (7.3 s)"
+      "description": "rereview_probe_figRQ4.txt"
     },
     {
       "path": "evidence/logs/validator_on_X7_output.txt",
       "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
       "bytes": 3,
-      "description": "Ciclo 1: validador sobre agents/X7 → OK"
+      "description": "validator_on_X7_output.txt"
     },
     {
       "path": "evidence/logs/validator_on_X7_rereview.txt",
       "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
       "bytes": 3,
-      "description": "Ciclo 2: validador sobre agents/X7 v1.1 → OK"
+      "description": "validator_on_X7_rereview.txt"
     },
     {
       "path": "evidence/logs/validator_output.txt",
       "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
       "bytes": 3,
-      "description": "Validador sobre agents/R4 → OK"
+      "description": "validator_output.txt"
+    },
+    {
+      "path": "evidence/recompute_output.json",
+      "sha256": "9de8aa18ad13e0c67425d45abfb02f5bdff94af65cbb8f7d3ad64ff699abc626",
+      "bytes": 1182,
+      "description": "recompute_output.json"
+    },
+    {
+      "path": "evidence/x6_faucet_campaign_log.md",
+      "sha256": "4af13804eb9fa5334d428f2d5654361430868ec6b8447f6bf90de7685d1bff27",
+      "bytes": 499,
+      "description": "x6_faucet_campaign_log.md"
+    },
+    {
+      "path": "evidence/x6_opendaylight_campaign_log.md",
+      "sha256": "f9d131859bbb4833c2bbf4fe483b1827551f06319ba195f422d04b78ac010416",
+      "bytes": 501,
+      "description": "x6_opendaylight_campaign_log.md"
+    },
+    {
+      "path": "evidence/x6_osken_campaign_log.md",
+      "sha256": "72f16277b6b51b826ab44a2eead8613b0004c93bb67600d434be41b7f2bc4523",
+      "bytes": 500,
+      "description": "x6_osken_campaign_log.md"
+    },
+    {
+      "path": "evidence/x6_ryu_campaign_log.md",
+      "sha256": "62602520c94807cd2b56f991a3de086874f5ef2d47959758a29b5e4995c1a5c3",
+      "bytes": 493,
+      "description": "x6_ryu_campaign_log.md"
+    },
+    {
+      "path": "evidence/x6_ryu_runs_sample.csv",
+      "sha256": "fcb50a467f714f9fcc89c8394824a2bb2742f478625ff4c4ebf982327fe7515a",
+      "bytes": 346,
+      "description": "x6_ryu_runs_sample.csv"
     },
     {
       "path": "inputs.json",
-      "sha256": "8e08612b0e61a2d2a4a3815cf542b0b3fcf13780e5634a88618c21e306a4e5b1",
-      "bytes": 4644,
-      "description": "Hashes reales de los archivos de X7 v1.1 y shared revisados"
+      "sha256": "8c8b6dd2f223f339e1a89a1e935503c7d68b6631fb04bdcedecc0c334b45cf62",
+      "bytes": 935,
+      "description": "inputs.json"
     },
     {
       "path": "references.bib",
-      "sha256": "5d9362f1074c959f5e5bcef1a972161e7a8a0bd8f512a3b225edfb8b8ae116c4",
-      "bytes": 3350,
-      "description": "Fuentes comprobadas localmente"
+      "sha256": "cf8fe652f78decd0dc4c95106e51ae0e7e56bdb70d8b051b05a9e52d99fa7f71",
+      "bytes": 844,
+      "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "3d172fbc1f6c6534a356ce04045834f68dbd7a81146fa07ca85f069ddc885dda",
-      "bytes": 10671,
-      "description": "Informe del revisor R4 (10 secciones; §5/§9 actualizados al ciclo 2)"
+      "sha256": "bc9fdf0552d9dcfe8d11c4c778684e305437e6597a714415ae749139030d0aba",
+      "bytes": 3331,
+      "description": "report.md"
+    },
+    {
+      "path": "reviews/R4-on-X6-X7-v1.md",
+      "sha256": "9877d735909023c56088991567b61ac4c66bc0f5bb14d9226a79ddeb868456ae",
+      "bytes": 3624,
+      "description": "R4-on-X6-X7-v1.md"
     },
     {
       "path": "reviews/R4-on-X7-v1.md",
       "sha256": "57a319c02aceb2c0e8cf7f1ed1c661a31f16bf4c7d69b1bbb077270ff9c48c0c",
       "bytes": 10988,
-      "description": "Revisión ciclo 1: APROBADO CON CAMBIOS (2 mayores, 3 menores)"
+      "description": "R4-on-X7-v1.md"
     },
     {
       "path": "reviews/R4-on-X7-v2.md",
       "sha256": "8f463fda10956e561a05e0c46d6eef35f76f82d195821a8f195bf7a7f09e3906",
       "bytes": 6230,
-      "description": "Re-revisión ciclo 2: APROBADO (cierre de M-1/M-2/m-1/m-2/m-3)"
+      "description": "R4-on-X7-v2.md"
     },
     {
       "path": "scripts/figures.py",
       "sha256": "c2e344c2eaa4f23dfc0fbff290efe0ca32195bf45bf2e73dd3506c2ea23f9be7",
       "bytes": 11113,
-      "description": "Copia fiel de agents/X7/scripts/figures.py v1.1"
+      "description": "figures.py"
     },
     {
       "path": "scripts/r4_cliffs_delta.py",
       "sha256": "0dbef4f7b0a25d99aefb8ad078bce0e3f3977e5cc7145f21b01ddf76ff967cc6",
       "bytes": 2139,
-      "description": "Re-implementación independiente de cliffs_delta (R4)"
+      "description": "r4_cliffs_delta.py"
     },
     {
       "path": "scripts/r4_compare_cliffs.py",
       "sha256": "b7ae2e449966fa86a82e038f94f8339670dd5d90a1897390447961f2e52540b0",
       "bytes": 4738,
-      "description": "Script de comparación con tolerancia declarada"
+      "description": "r4_compare_cliffs.py"
     },
     {
       "path": "scripts/r4_verify_hashes.py",
       "sha256": "6b449b0eb2229637c577acf0714008c2ae6433697ae751c7463bdf242f008ba4",
       "bytes": 2257,
-      "description": "Verificación de firma y manifest (script propio R4)"
+      "description": "r4_verify_hashes.py"
+    },
+    {
+      "path": "scripts/recompute.py",
+      "sha256": "ac20bf633e8027017ba41202dc5a6f6fe98ed9f5eb065b1701f80cc25996121b",
+      "bytes": 6637,
+      "description": "recompute.py"
     },
     {
       "path": "scripts/requirements.txt",
       "sha256": "2e53da2f03ba0dcf8c8baf3cad1f99f59310dce66c3c36cab784e5f93e23491f",
       "bytes": 606,
-      "description": "Copia fiel de agents/X7/scripts/requirements.txt"
+      "description": "requirements.txt"
     },
     {
       "path": "scripts/stats.py",
       "sha256": "1b6b4b711db58e16c374083e2638cb7d70c3ecd5960dc8f2be9e71f61bd9bb0a",
       "bytes": 14769,
-      "description": "Copia fiel de agents/X7/scripts/stats.py v1.1 (reproducción)"
+      "description": "stats.py"
     },
     {
       "path": "scripts/test_stats.py",
       "sha256": "b0807dae3027104e56136f859663299e7db24a1213864eed08f522e4cbf22088",
       "bytes": 14676,
-      "description": "Copia fiel de agents/X7/scripts/test_stats.py v1.1 (23 tests)"
+      "description": "test_stats.py"
     }
   ]
 }

@@ -1,0 +1,3 @@
+run_id,metric,value,source
+os-ken_E0_r01_20261211T185654Z,t_ready_s,0.001,time
+os-ken_E0_r01_20261211T185654Z,rss_rest_mb,44.786,psutil

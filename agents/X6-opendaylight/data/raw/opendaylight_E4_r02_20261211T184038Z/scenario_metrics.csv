@@ -1,0 +1,3 @@
+run_id,metric,value,source
+opendaylight_E4_r02_20261211T184038Z,t_reconverge_ms,1009.0,ping
+opendaylight_E4_r02_20261211T184038Z,pkts_lost_reconverge,0,ping

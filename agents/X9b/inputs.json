@@ -1,0 +1,202 @@
+[
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/install_log.md",
+    "sha256": "7c46dd42409de6203fa4ee3890758fb7fc19422c14c6e1e42f02a0c26e4452c7"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/loc.csv",
+    "sha256": "4fbf389f1e6455908544a37dce82a96bae1d94231c3260b4a4fac99c8848c7c9"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/reference_app/simple_switch_13.py",
+    "sha256": "c7886e0f433056e59c83e81e974318a56b10d9cb9f675cbe3f81bc08f9e7384d"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/tuning_log.md",
+    "sha256": "f192f91fe0dad17ad883335591a6fd4595242b8d410c6819518a01cd601f49ac"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/smoke_test_results/README.md",
+    "sha256": "a445e3d12fea3f6cdd6628bf5961f76be79bbb9dee2b4c922f1e6a06cdf42e45"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/report.md",
+    "sha256": "6ca20639f6b7cf705e5bd60be76923abd5a02865eb418642563ec4b7a5285564"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/references.bib",
+    "sha256": "93fa74e236003ae59e0ebcad61b06635bb41e420d5f05a93ae38e3ab73d65d09"
+  },
+  {
+    "from": "X5-ryu",
+    "path": "agents/X5-ryu/evidence/app_diff_vs_kit.patch",
+    "sha256": "8bf6c93f77c6a4911a8e032844ae992e6ad35af05e973d3acb1762dfc28bc019"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/install_log.md",
+    "sha256": "b10edb0f9decbae9f4f7feee308c4ac510ad561735347970b732ea6cd9623769"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/loc.csv",
+    "sha256": "c006ed66b0b27509341cb4b80b4b9102f7762cb62653134b7ebd6992c40b6dea"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/reference_app/simple_switch_13.py",
+    "sha256": "08e13f910f7abe7ac727ed2943f8d5f2525b8ff2452f3004ef88d2989162bf86"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/tuning_log.md",
+    "sha256": "f388b2e63e99416f61ba167e66819d5073bf6731be2644893adb8ff8fd7d1b84"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/smoke_test_results/README.md",
+    "sha256": "8d6877408d05514a317eb29f8f55264815c2778fb53b1c3ee61ff4b41e2b37dd"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/report.md",
+    "sha256": "fc19efe4e58f391ee418284c415f349ce86591b60e4e922bae33b1f7dfd21803"
+  },
+  {
+    "from": "X5-osken",
+    "path": "agents/X5-osken/references.bib",
+    "sha256": "e27a3e5d1f4984c876cf5a3d1fff0c728b970903a67777ddf3e28134270fadaf"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/install_log.md",
+    "sha256": "dee5e9c7583e40fd9fbffea4f0a63fd02606e64715fd0443c9716f850ab84f15"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/loc.csv",
+    "sha256": "b2c1c72f5ee0ced75e25002c84cb6d1a9505fae8d8c7397124bb7b2c57e2bae6"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/reference_app/faucet.yaml",
+    "sha256": "03b6aaf605088198d00230e7223d9120d9a3b36109b4eae7ce241f096d84f1f0"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/reference_app/README.md",
+    "sha256": "1551e03b064dee5b708f8cac581ec96a56a7f65f4ace72e6c96efdab5a71f1ac"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/tuning_log.md",
+    "sha256": "2f004a0379b498b9454eabcaaa8146ab13b06a63cd24fd20e3167056e6b6752a"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/smoke_test_results/README.md",
+    "sha256": "9fdc03a5f3be4e784812b0635ddb3a1fa83aa1b34df9b2737d6d1639f806b255"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/report.md",
+    "sha256": "b99d69eb1a6b9a7ce443b57953a0b5a13bf9188b04746613f3ba2bdd9b4966cb"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/references.bib",
+    "sha256": "a5b6893c79536ac55ff8bc264b6fecd75768c63095e84dd8cc2cd61b8821da5e"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/Dockerfile",
+    "sha256": "8ad257eae8896b9fa519f65bc4dbcf432363b3ee47441916ba31602795154557"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/evidence/sources/dockerfile_faucet_1.10.12.txt",
+    "sha256": "20ce6a25b78dab222d7b0f75dc7ebc03740bbac63f3990e540acfbcd6970c0a8"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/install_log.md",
+    "sha256": "5c5843601a809073a1ded69be9672614f6983cdec96f7a01b661de74ba7c5d6d"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/loc.csv",
+    "sha256": "94376633aae580e2fc4cd21f141d4daf27268f7bd90000840a361b5902993adc"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/reference_app/04-l2switch.xml.template",
+    "sha256": "267c34ef8f292dff5661892a6f2aede7d85a5702ffaa797dc6039dc359ed11c5"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/reference_app/README.md",
+    "sha256": "91351ad7561ae0f0160cd23aadc2728b2404e9615ded4af51413bde2e7fa1e1f"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/tuning_log.md",
+    "sha256": "715ab55f1b6d0bc34f60b516ca55e124a8aef430a484884b92ce02078b992890"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/smoke_test_results/README.md",
+    "sha256": "97f9919ad197ab3edadcd2f6e82064cba2868f0cef4decfdf778975a001ec9f8"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/report.md",
+    "sha256": "469548f6faa4f0dc6575b42f8161983bd2a17f962a921d5422fb8a32b6f74264"
+  },
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/references.bib",
+    "sha256": "05cdfdc2bd84f62d1d10ce8fb3311d3f4cd1e9647f7997cd71a6e48e88ebf139"
+  },
+  {
+    "from": "X5-onos",
+    "path": "agents/X5-onos/STATUS.json",
+    "sha256": "c41509afc0a409045eee883d592738b3013d3a170fda94e2bda00701d81090f7"
+  },
+  {
+    "from": "X5-onos",
+    "path": "agents/X5-onos/report.md",
+    "sha256": "87b1085fd7b38684e45a15911200d55a1d4db19f251966ba1c42f05690b5cd3a"
+  },
+  {
+    "from": "X5-onos",
+    "path": "agents/X5-onos/loc.csv",
+    "sha256": "eceac3fd529df87613a67092d0b7890b6a75957d22c82165edf83b3cc496a76d"
+  },
+  {
+    "from": "X5-tfs",
+    "path": "agents/X5-tfs/STATUS.json",
+    "sha256": "bfd832715eca2f78b4900e90858838ce3113ee8fff0d7fc9f522e856fbacd470"
+  },
+  {
+    "from": "X5-tfs",
+    "path": "agents/X5-tfs/install_log.md",
+    "sha256": "e81a2a26299a7c46892962a3a23a1bd775c025c31c45af2f4d70de3f789be0cc"
+  },
+  {
+    "from": "M0",
+    "path": "shared/rubric.md",
+    "sha256": "77be21dd802759e921924867019b144eae61785462257798912d2be57ea3d034"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b"
+  }
+]

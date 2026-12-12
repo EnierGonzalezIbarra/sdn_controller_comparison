@@ -1,0 +1,1 @@
+TimeoutError: mininet no respondió en 60.0s a: h1 for i in $(seq 1 1); do ping -c 1000 -f 10.0.0.2 > /dev/null; done

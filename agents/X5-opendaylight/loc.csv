@@ -1,0 +1,7 @@
+files,language,blank,comment,code,"github.com/AlDanial/cloc v 1.98  T=0.01 s (351.8 files/s 15970.1 lines/s)"
+1,Python,11,10,61
+1,Markdown,13,0,51
+1,XML,0,8,18
+1,YAML,2,12,13
+1,Dockerfile,4,17,7
+5,SUM,30,47,150

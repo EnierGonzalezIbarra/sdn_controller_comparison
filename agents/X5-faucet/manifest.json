@@ -1,34 +1,280 @@
 {
   "files": [
     {
+      "path": "Dockerfile",
+      "sha256": "8ad257eae8896b9fa519f65bc4dbcf432363b3ee47441916ba31602795154557",
+      "bytes": 2813,
+      "description": "Dockerfile"
+    },
+    {
       "path": "claims.csv",
-      "sha256": "7d77543d4ab5caa92eaae77ac8c57714d0664cd842cfb31bda89aa4949dc74a6",
-      "bytes": 64,
+      "sha256": "9746a747affe446263c69db7b1901a3a22a5919f8734a1ecaad34e18f9cf7fe4",
+      "bytes": 4364,
       "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "d7e511086ca7ff93d93bef872f798461434ec9b42e785b661a1e33e7b29203cd",
-      "bytes": 164,
+      "sha256": "172fb66b2db4f5eba360d05344d71c72cee7775572e3e855c1154b9be8e760a7",
+      "bytes": 3505,
       "description": "commands.log"
     },
     {
+      "path": "data/processed/faucet_dp1.yaml",
+      "sha256": "c880490e41d55f4b5c010ffa7ed288d25e1e1839c46b18cb1f9590fe6b8b8c53",
+      "bytes": 1939,
+      "description": "faucet_dp1.yaml"
+    },
+    {
+      "path": "data/processed/faucet_dp2.yaml",
+      "sha256": "91e1b243aceceaa8915e01de3ca269e2206cd3043a02a88790b3b78c206ceb1e",
+      "bytes": 1939,
+      "description": "faucet_dp2.yaml"
+    },
+    {
+      "path": "data/processed/faucet_dp3.yaml",
+      "sha256": "b5538c95831c017cd940f83820e87b59866e793a5f46f4ff5a1a340aa248fe5a",
+      "bytes": 1939,
+      "description": "faucet_dp3.yaml"
+    },
+    {
+      "path": "data/processed/faucet_dp4.yaml",
+      "sha256": "be475d7165be3bdf035f34e3441e464945bc8f23719833f809019396d781c406",
+      "bytes": 1939,
+      "description": "faucet_dp4.yaml"
+    },
+    {
+      "path": "data/processed/faucet_dp5.yaml",
+      "sha256": "b7fd5fd7a9363db86297c8e643ca984a6b9dee7e3cc5e09fbf2a206880224f12",
+      "bytes": 1939,
+      "description": "faucet_dp5.yaml"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "77fda3d1025a54ff481c587c9adc75e95cf1ea4eb69b33889defbe1537f91a3e",
+      "bytes": 1672,
+      "description": "docker-compose.yml"
+    },
+    {
+      "path": "evidence/base_image_inspect.txt",
+      "sha256": "ab3821a2c1d1c15e41f3fce823aff7220c0f65ffeae2a4c1dcf0cb1d0b036c9a",
+      "bytes": 197,
+      "description": "base_image_inspect.txt"
+    },
+    {
+      "path": "evidence/docker_build_output.txt",
+      "sha256": "22ebeaaa78c4529aeaf98291066e1bd8fbbfb9ad40b054538309fd9d7ba991c9",
+      "bytes": 47695,
+      "description": "docker_build_output.txt"
+    },
+    {
+      "path": "evidence/docker_compose_config.txt",
+      "sha256": "7f139dc07f369861f2caaa1a4550fa01ce92bc88bb2ecf641457ec30e84e4f6e",
+      "bytes": 608,
+      "description": "docker_compose_config.txt"
+    },
+    {
+      "path": "evidence/docker_pull_python311slim.txt",
+      "sha256": "a2545d7a8ecf90865bc390fa48516d9aad8daed5b12798c7c5b4487b7047b7c4",
+      "bytes": 282,
+      "description": "docker_pull_python311slim.txt"
+    },
+    {
+      "path": "evidence/docker_run_faucet.txt",
+      "sha256": "507e12f420bd8ba3fbd899927c0024f85dc901a9e9aa2eba031860cedfa53577",
+      "bytes": 347,
+      "description": "docker_run_faucet.txt"
+    },
+    {
+      "path": "evidence/dp_configs_hashes.txt",
+      "sha256": "de41d7e7b82c01d4afc9c6ae60d6e9fd63eafcd9b422779d08a6795d390539ed",
+      "bytes": 636,
+      "description": "dp_configs_hashes.txt"
+    },
+    {
+      "path": "evidence/faucet_check_config.txt",
+      "sha256": "0a2f967b2ad3642875d7e11be5b60b7ce8899d7f7269ab98916b0d8fb74fc71a",
+      "bytes": 4769,
+      "description": "faucet_check_config.txt"
+    },
+    {
+      "path": "evidence/faucet_pip_show.txt",
+      "sha256": "547efaf655b18076cbb683735c9c8b7319cac33ef0cefbc504434effe00409e7",
+      "bytes": 485,
+      "description": "faucet_pip_show.txt"
+    },
+    {
+      "path": "evidence/faucet_port_6653.txt",
+      "sha256": "40cc08c049f83031db95cc2cb382bcaa032b7533c434e30acb58d60385e776f6",
+      "bytes": 195,
+      "description": "faucet_port_6653.txt"
+    },
+    {
+      "path": "evidence/faucet_startup_log.txt",
+      "sha256": "65b912401db215d88da8662236e612855d30999abf8484583320e125d402bd9a",
+      "bytes": 2484,
+      "description": "faucet_startup_log.txt"
+    },
+    {
+      "path": "evidence/faucet_version.txt",
+      "sha256": "0f8492000fd3cf2b476585657ff7695a876a793cd4d174cf6a548e59eb517e19",
+      "bytes": 94,
+      "description": "faucet_version.txt"
+    },
+    {
+      "path": "evidence/image_digest.txt",
+      "sha256": "32f1b81b95362cfaa96ca87b1547368462349bf8fb653f223181ea57ef259420",
+      "bytes": 185,
+      "description": "image_digest.txt"
+    },
+    {
+      "path": "evidence/image_inspect_extra.txt",
+      "sha256": "c27a055e89b1407d7e949883367bfc670f9c4b6609e2b2a5b62113b9eed11924",
+      "bytes": 636,
+      "description": "image_inspect_extra.txt"
+    },
+    {
+      "path": "evidence/pip_pytricia_diagnostico.txt",
+      "sha256": "40fd05eae144141e674bbbec3327e9a4d13bea9cd0ffd3652415ff8d99d53a2c",
+      "bytes": 574,
+      "description": "pip_pytricia_diagnostico.txt"
+    },
+    {
+      "path": "evidence/sources/configuration_rst_1.10.12.txt",
+      "sha256": "e153861519a60e2e2e0830cb7da094aeaab7d8759715babd162bcddac5e89d6d",
+      "bytes": 40352,
+      "description": "configuration_rst_1.10.12.txt"
+    },
+    {
+      "path": "evidence/sources/dockerfile_faucet_1.10.12.txt",
+      "sha256": "20ce6a25b78dab222d7b0f75dc7ebc03740bbac63f3990e540acfbcd6970c0a8",
+      "bytes": 221,
+      "description": "dockerfile_faucet_1.10.12.txt"
+    },
+    {
+      "path": "evidence/sources/faucet_1.10.12_requirements.txt",
+      "sha256": "eae1eedce286e3e3fa626347c25ed8e6534fe36019791bde816f80519f861971",
+      "bytes": 253,
+      "description": "faucet_1.10.12_requirements.txt"
+    },
+    {
+      "path": "evidence/sources/faucet_docs_latest.html",
+      "sha256": "72dca90bc1ba9dbc66115dccd653af4985c6b72960ad84ab2ca6d9671e30528b",
+      "bytes": 15689,
+      "description": "faucet_docs_latest.html"
+    },
+    {
+      "path": "evidence/sources/faucet_mainpy_1.10.12.txt",
+      "sha256": "fc247677d186cc58fddcd5947cab4dc2887bdb84fca9ab5e214081e686ee5fa8",
+      "bytes": 5767,
+      "description": "faucet_mainpy_1.10.12.txt"
+    },
+    {
+      "path": "evidence/sources/faucet_yaml_example_1.10.12.txt",
+      "sha256": "b9ee6caf82ab11e7aeb1474d42f00165661b1590779362786a7de64ac266fb47",
+      "bytes": 2423,
+      "description": "faucet_yaml_example_1.10.12.txt"
+    },
+    {
+      "path": "evidence/sources/github_tag_1.10.12.json",
+      "sha256": "4c7e1a4b2b8d6de158ae761eabb4b19e93bbfa3df586326471325a872e14eff8",
+      "bytes": 382,
+      "description": "github_tag_1.10.12.json"
+    },
+    {
+      "path": "evidence/sources/pypi_faucet_1.10.12.json",
+      "sha256": "018279dba0b3e53c0ebe972f1f5347906ac697f8e4c932d7b4e0714d5c8f9415",
+      "bytes": 2385,
+      "description": "pypi_faucet_1.10.12.json"
+    },
+    {
+      "path": "evidence/sources/ryu_conf_1.10.12.txt",
+      "sha256": "c177e0bd5a4dc3280f93944d0dac665b93a31df1f86310734cc7819cf7d68031",
+      "bytes": 403,
+      "description": "ryu_conf_1.10.12.txt"
+    },
+    {
+      "path": "evidence/sources/setup_cfg_1.10.12.txt",
+      "sha256": "429138927705b8f60c742bc318b5a9b1273e8d58d3af34d19eccaa9d7ad2b12d",
+      "bytes": 1052,
+      "description": "setup_cfg_1.10.12.txt"
+    },
+    {
+      "path": "evidence/sources/setup_py_1.10.12.txt",
+      "sha256": "f5ffd00d9d4fdaa4b78220ad4a662741d66f235b4f935e40015c1bbfe2128f50",
+      "bytes": 3813,
+      "description": "setup_py_1.10.12.txt"
+    },
+    {
       "path": "inputs.json",
-      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "bytes": 3,
+      "sha256": "50b4488e48d2e930d68fed886ee51abf936f0d63b128ee62c8594faf5ffb5399",
+      "bytes": 1491,
       "description": "inputs.json"
     },
     {
+      "path": "install_log.md",
+      "sha256": "dee5e9c7583e40fd9fbffea4f0a63fd02606e64715fd0443c9716f850ab84f15",
+      "bytes": 1915,
+      "description": "install_log.md"
+    },
+    {
+      "path": "loc.csv",
+      "sha256": "b2c1c72f5ee0ced75e25002c84cb6d1a9505fae8d8c7397124bb7b2c57e2bae6",
+      "bytes": 197,
+      "description": "loc.csv"
+    },
+    {
+      "path": "reference_app/README.md",
+      "sha256": "1551e03b064dee5b708f8cac581ec96a56a7f65f4ace72e6c96efdab5a71f1ac",
+      "bytes": 3529,
+      "description": "README.md"
+    },
+    {
+      "path": "reference_app/faucet.yaml",
+      "sha256": "03b6aaf605088198d00230e7223d9120d9a3b36109b4eae7ce241f096d84f1f0",
+      "bytes": 1453,
+      "description": "faucet.yaml"
+    },
+    {
       "path": "references.bib",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "a5b6893c79536ac55ff8bc264b6fecd75768c63095e84dd8cc2cd61b8821da5e",
+      "bytes": 7259,
       "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "aedb1521704e04d6a73732e4628c6a94bd0c0fc8424cbaa26f3867f2191aa456",
-      "bytes": 402,
+      "sha256": "b99d69eb1a6b9a7ce443b57953a0b5a13bf9188b04746613f3ba2bdd9b4966cb",
+      "bytes": 12101,
       "description": "report.md"
+    },
+    {
+      "path": "scripts/__pycache__/build_faucet_image.cpython-312.pyc",
+      "sha256": "8af128e6ea635cc012f916ec5274705fc0ec3dd30c5ae9cbd80214779674d693",
+      "bytes": 8745,
+      "description": "build_faucet_image.cpython-312.pyc"
+    },
+    {
+      "path": "scripts/build_faucet_image.py",
+      "sha256": "d091bb649b633ace2e1a178ad6334051709136890345fa512958cbbccb7a1611",
+      "bytes": 7429,
+      "description": "build_faucet_image.py"
+    },
+    {
+      "path": "scripts/gen_faucet_config.py",
+      "sha256": "9cb94b07582d786415baf86e472724c9600376fa7869f8b84da76c4b1a76fa08",
+      "bytes": 2916,
+      "description": "gen_faucet_config.py"
+    },
+    {
+      "path": "smoke_test_results/README.md",
+      "sha256": "9fdc03a5f3be4e784812b0635ddb3a1fa83aa1b34df9b2737d6d1639f806b255",
+      "bytes": 2774,
+      "description": "README.md"
+    },
+    {
+      "path": "tuning_log.md",
+      "sha256": "2f004a0379b498b9454eabcaaa8146ab13b06a63cd24fd20e3167056e6b6752a",
+      "bytes": 1702,
+      "description": "tuning_log.md"
     }
   ]
 }

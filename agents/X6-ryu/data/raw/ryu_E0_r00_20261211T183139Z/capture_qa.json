@@ -1,0 +1,6 @@
+{
+  "frames_openflow_kept": 0,
+  "frames_dropped": 0,
+  "pcap": "/home/gonzalezibarraenier/sdn_controller_comparison/agents/X6-ryu/data/raw/ryu_E0_r00_20261211T183139Z/capture.pcap",
+  "filter": "tcp port 6653 on lo"
+}

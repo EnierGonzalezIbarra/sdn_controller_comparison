@@ -1,8 +1,10 @@
 {
   "agent": "X5-onos",
-  "state": "PENDING",
+  "state": "BLOCKED",
   "version": "1.0",
-  "updated": "2026-12-11T02:14:57Z",
-  "blockers": [],
+  "updated": "2026-12-11T18:36:47Z",
+  "blockers": [
+    "Imagen onosproject/onos:2.7.0 no descargable: 4 intentos, timeout rc=124/143; sin imagen, digest ni arranque"
+  ],
   "mode": "EXPLORATORY"
 }

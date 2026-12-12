@@ -1,0 +1,91 @@
+% references.bib — X9b. Fuentes consultadas (todas del espacio de trabajo o copias ya
+% verificadas por X5). Cada entrada lleva url, x-tier (1-4), x-retrieved, x-method y
+% x-verified-by, conforme al contrato de AGENTS.md / plan v2 §4.
+
+@misc{rubric_v11,
+  title        = {Rúbrica de desarrollabilidad (dimensión G) v1.1, aprobada por R3},
+  howpublished = {\url{shared/rubric.md}},
+  url          = {shared/rubric.md},
+  note         = {4 criterios C1-C4 con anclas 1-5; reglas de aplicación y nota de equidad de C2; enmienda v1.1 registrada en shared/decisions.md 2026-12-11T00:05Z},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura directa del archivo congelado; se aplicaron los descriptores literales y la regla «duda → nivel inferior»},
+  x-verified-by= {X9b}
+}
+
+@misc{d006_d010,
+  title        = {Bitácora de decisiones de M0, D-006 a D-010},
+  howpublished = {\url{shared/decisions.md}},
+  url          = {shared/decisions.md},
+  note         = {D-008 modo EXPLORATORY; D-006/D-010 máquina efímera con bootstrap re-ejecutable; D-004 control de transiciones por M0},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura directa de la bitácora; se contrastó la etiqueta EXPLORATORY con los STATUS.json de X5},
+  x-verified-by= {X9b}
+}
+
+@misc{x5_ryu_evidence,
+  title        = {Evidencia de X5-ryu: instalación, app de referencia, LOC, afinación y humo (Ryu 4.34)},
+  howpublished = {\url{agents/X5-ryu/}},
+  url          = {agents/X5-ryu/},
+  note         = {install_log.md §§2-4 (fallos J1-J3), loc.csv (49 LOC), reference_app/simple_switch_13.py, tuning_log.md, smoke_test_results/README.md, report.md, references.bib, evidence/app_diff_vs_kit.patch},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura de los archivos entregados; hashes declarados en agents/X9b/inputs.json},
+  x-verified-by= {X5-ryu; X9b}
+}
+
+@misc{x5_osken_evidence,
+  title        = {Evidencia de X5-osken: instalación, app de referencia, LOC, afinación y humo (os-ken 5.0.0)},
+  howpublished = {\url{agents/X5-osken/}},
+  url          = {agents/X5-osken/},
+  note         = {install_log.md (26 líneas, lanzador propio), loc.csv (49 LOC de app), reference_app/simple_switch_13.py, tuning_log.md, smoke_test_results/README.md, report.md, references.bib},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura de los archivos entregados; hashes declarados en agents/X9b/inputs.json},
+  x-verified-by= {X5-osken; X9b}
+}
+
+@misc{x5_faucet_evidence,
+  title        = {Evidencia de X5-faucet: instalación, configuración de referencia, LOC, afinación y humo (Faucet 1.10.12)},
+  howpublished = {\url{agents/X5-faucet/}},
+  url          = {agents/X5-faucet/},
+  note         = {install_log.md, Dockerfile (toolchain pytricia), reference_app/faucet.yaml y README.md, loc.csv, tuning_log.md, smoke_test_results/README.md, report.md, references.bib, evidence/sources/},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura de los archivos entregados y de las copias del tag 1.10.12 en evidence/sources/; hashes en agents/X9b/inputs.json},
+  x-verified-by= {X5-faucet; X9b}
+}
+
+@misc{x5_odl_evidence,
+  title        = {Evidencia de X5-opendaylight: instalación, L2Switch incluido, LOC, afinación y humo (Chromium SR1)},
+  howpublished = {\url{agents/X5-opendaylight/}},
+  url          = {agents/X5-opendaylight/},
+  note         = {install_log.md (25 pasos), reference_app/README.md y 04-l2switch.xml.template, loc.csv (0 LOC propias), tuning_log.md, smoke_test_results/README.md, report.md, references.bib},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura de los archivos entregados; hashes declarados en agents/X9b/inputs.json},
+  x-verified-by= {X5-opendaylight; X9b}
+}
+
+@misc{x5_onos_status,
+  title        = {Estado e informe esqueleto de X5-onos (PENDING)},
+  howpublished = {\url{agents/X5-onos/STATUS.json}},
+  url          = {agents/X5-onos/STATUS.json},
+  note         = {state=PENDING; report.md con «(pendiente)» en las 10 secciones; loc.csv solo 8 líneas de Bourne Shell; sin install_log.md ni app con código},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura de STATUS.json, report.md y loc.csv; hashes en agents/X9b/inputs.json},
+  x-verified-by= {X9b}
+}
+
+@misc{x5_tfs_status,
+  title        = {Estado y bitácora de X5-tfs (BLOCKED)},
+  howpublished = {\url{agents/X5-tfs/STATUS.json}},
+  url          = {agents/X5-tfs/STATUS.json},
+  note         = {state=BLOCKED; install_log.md con fila final BLOQUEADO: MicroK8s no se instaló sin systemd/snapd estable ni /dev/kvm (D-007), excluido de campaña (D-009)},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {Lectura de STATUS.json e install_log.md; hashes en agents/X9b/inputs.json},
+  x-verified-by= {X9b}
+}

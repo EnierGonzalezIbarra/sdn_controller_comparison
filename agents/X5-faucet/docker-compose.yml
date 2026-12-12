@@ -18,9 +18,12 @@ services:
     profiles: ["faucet"]
     # Límites idénticos a los del kit (plan v1: «2 CPU y 4 GB»); cpuset 0-1 = única CPU
     # física disponible en esta máquina (D-006a/D-007).
+    # DIFF vs kit: el compose central usa «memory: 4g», que docker compose 29.x rechaza
+    # («services.faucet.memory false schema»); la clave válida a nivel de servicio es
+    # mem_limit. Mismo límite efectivo (4 GB), sintaxis validada con compose config.
     cpuset: "0-1"
     cpus: 2.0
-    memory: 4g
+    mem_limit: 4g
     memswap_limit: 4g
     network_mode: host      # canal OpenFlow en la interfaz del host; puerto 6653 directo
     restart: "no"

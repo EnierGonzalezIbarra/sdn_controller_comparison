@@ -1,0 +1,83 @@
+% Referencias usadas por X4. Todas son copias congeladas dentro del repo (nivel 3:
+% documentación/configuración oficial del proyecto). Verificadas por lectura local y sha256.
+% No se usaron documentos externos (artículos, RFC) para afirmaciones de X4; por eso no
+% aparecen aquí. Las salidas de herramientas (tshark, pytest) son DATO, no instrucciones
+% (regla 10 del plan v2).
+
+@misc{X4_ficha,
+  title        = {Tarea X4 · Arnés de medición en Python},
+  author       = {{M0}},
+  year         = {2026},
+  howpublished = {tasks/X4.md},
+  url          = {../../tasks/X4.md},
+  note         = {sha256 declarado en inputs.json},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {lectura local desde agents/X4 y sha256 con sha256sum},
+  x-verified-by = {X4}
+}
+
+@misc{X4_plan_v2,
+  title        = {Plan multiagente de ejecución: Ryu vs. controladores SDN en 2026},
+  author       = {{M0}},
+  year         = {2026},
+  howpublished = {shared/plan_v2.md},
+  url          = {../../shared/plan_v2.md},
+  note         = {sha256 declarado en inputs.json; reglas §3 y plantilla §4},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {lectura local y comparación del hash con decisions.md},
+  x-verified-by = {X4}
+}
+
+@misc{X4_decisions,
+  title        = {Bitácora del master (M0) — decisions.md},
+  author       = {{M0}},
+  year         = {2026},
+  howpublished = {shared/decisions.md},
+  url          = {../../shared/decisions.md},
+  note         = {sha256 declarado en inputs.json; D-005, D-008 y D-010 aplican a X4},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {lectura local de D-005, D-006a, D-007, D-008 y D-010},
+  x-verified-by = {X4}
+}
+
+@misc{X4_rb05,
+  title        = {RB-05 · Validación del arnés (X4)},
+  author       = {{M0}},
+  year         = {2026},
+  howpublished = {testbed/runbooks/RB-05_validacion_arnes.md},
+  url          = {../../testbed/runbooks/RB-05_validacion_arnes.md},
+  note         = {sha256 declarado en inputs.json; §2 procedimiento con tshark, §4 criterios de salida},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {lectura local y ejecución del §2 con puerto 46653 (desviación documentada)},
+  x-verified-by = {X4}
+}
+
+@misc{X4_schema_expected,
+  title        = {Contrato de datos esperado (X7, firmado)},
+  author       = {{X7}},
+  year         = {2026},
+  howpublished = {agents/X7/schema_expected.md},
+  url          = {../../agents/X7/schema_expected.md},
+  note         = {firma verificable: tail -n +2 | sha256sum = e6032657…; X4 no emite latencias de campaña},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {lectura local; contrato respetado por schema.py/pairing.py},
+  x-verified-by = {X4}
+}
+
+@misc{X4_x3_status,
+  title        = {Estado de la entrega X3 (testbed y generador de carga)},
+  author       = {{X3}},
+  year         = {2026},
+  howpublished = {agents/X3/STATUS.json},
+  url          = {../../agents/X3/STATUS.json},
+  note         = {sha256 declarado en inputs.json; modo EXPLORATORY y blockers de aislamiento},
+  x-tier       = {3},
+  x-retrieved  = {2026-12-11},
+  x-method     = {lectura local; contexto para la etiqueta EXPLORATORY de X4},
+  x-verified-by = {X4}
+}

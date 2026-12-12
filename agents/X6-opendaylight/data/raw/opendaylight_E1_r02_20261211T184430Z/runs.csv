@@ -1,0 +1,2 @@
+run_id,controller,scenario,repetition,param_n_switches,param_n_flows,param_mode,param_extra,started_at,ended_at,warmup_s,status,discard_reason,env_fingerprint
+opendaylight_E1_r02_20261211T184430Z,opendaylight,E1,2,5,,,,2026-12-11T18:44:32.045055Z,2026-12-11T18:44:36.413155Z,2,ok,,6fd445f89ff159cefbcd9283a6ac5ad592681f8d719b10ffce6599e55d927e11

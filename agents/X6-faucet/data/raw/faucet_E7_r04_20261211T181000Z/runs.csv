@@ -1,0 +1,2 @@
+run_id,controller,scenario,repetition,param_n_switches,param_n_flows,param_mode,param_extra,started_at,ended_at,warmup_s,status,discard_reason,env_fingerprint
+faucet_E7_r04_20261211T181000Z,faucet,E7,4,1,,,,2026-12-11T18:10:01.677688Z,2026-12-11T18:11:05.173696Z,2,ok,,6fd445f89ff159cefbcd9283a6ac5ad592681f8d719b10ffce6599e55d927e11

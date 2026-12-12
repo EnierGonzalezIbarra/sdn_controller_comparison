@@ -1,0 +1,16 @@
+# compose.smoke-override.yml — SOLO para el humo aislado de X5-OK (no es el compose canónico).
+#
+# MOTIVO REAL: el 2026-12-11 el humo simultáneo de otro X5 (contenedor faucet de X5-FA) ya
+# ocupaba el 6653 del host (network_mode: host). Para no bloquear a mi par ni compartir su
+# controlador, este override saca el servicio del modo host y publica el 6653 DEL CONTENEDOR
+# en 16653 del host; el chequeo directo de "puerto 6653" se hace DENTRO del contenedor y el
+# handshake OpenFlow se valida a través del puerto publicado. El compose canónico
+# (agents/X5-osken/docker-compose.yml) NO cambia: network_mode: host y 6653, como el kit.
+#
+# Uso: docker compose -f agents/X5-osken/docker-compose.yml \
+#                     -f agents/X5-osken/scripts/compose.smoke-override.yml up -d
+services:
+  osken:
+    network_mode: bridge   # anula `host` del compose canónico para poder publicar puertos
+    ports:
+      - "127.0.0.1:16653:6653"

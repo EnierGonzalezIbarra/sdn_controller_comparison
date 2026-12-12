@@ -1,0 +1,17 @@
+[
+  {
+    "from": "M0",
+    "path": "testbed/campaign/aggregate_exploratory.py",
+    "sha256": "7c67f3c926e3738aafabc5b3ef185032b3c2345d8d63655c2cf283fc557895a8"
+  },
+  {
+    "from": "X5-faucet",
+    "path": "agents/X5-faucet/install_log.md",
+    "sha256": "dee5e9c7583e40fd9fbffea4f0a63fd02606e64715fd0443c9716f850ab84f15"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b"
+  }
+]

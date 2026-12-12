@@ -1,0 +1,4 @@
+id,statement,type,evidence_path,reference_key,confidence,status
+C-X6RYU-001,"La campaña de ryu ejecutó 50 corridas (42 ok, 8 crashed, 8 descartadas) bajo hw.lease con orden aleatorizado",measurement,data/processed/runs.csv,,high,verified
+C-X6RYU-002,Todas las tablas agregadas llevan mode=EXPLORATORY y no se pre-calculó latencia (contrato X7),fact,campaign_log.md,,high,verified
+C-X6RYU-003,Contaminación registrada antes/después en 100 filas (loadavg/temperatura),measurement,contamination_log.csv,,high,verified

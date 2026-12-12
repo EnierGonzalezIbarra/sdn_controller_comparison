@@ -9,3 +9,23 @@
 2026-12-11T02:15:36Z	curl -fsSL https://docs.faucet.nz/en/latest/ -o evidence/sources/faucet_docs_latest.html	0
 2026-12-11T02:46:20Z	docker pull python:3.11-slim	1
 2026-12-11T02:46:20Z	docker image inspect python:3.11-slim --format ID/RepoDigests	1
+2026-12-11T15:30:51Z	command -v cloc	0
+2026-12-11T15:30:51Z	curl -fsSL docs/configuration.rst tag 1.10.12 -o evidence/sources/configuration_rst_1.10.12.txt	0
+2026-12-11T15:30:51Z	curl -fsSL etc/faucet/faucet.yaml tag 1.10.12 -o evidence/sources/faucet_yaml_example_1.10.12.txt	0
+2026-12-11T15:30:51Z	curl -fsSL faucet/__main__.py tag 1.10.12 -o evidence/sources/faucet_mainpy_1.10.12.txt	0
+2026-12-11T15:30:51Z	curl -fsSL Dockerfile.faucet tag 1.10.12 -o evidence/sources/dockerfile_faucet_1.10.12.txt	0
+2026-12-11T15:30:51Z	curl -fsSL setup.py tag 1.10.12 -o evidence/sources/setup_py_1.10.12.txt	0
+2026-12-11T15:30:51Z	curl -fsSL setup.cfg tag 1.10.12 -o evidence/sources/setup_cfg_1.10.12.txt	0
+2026-12-11T15:30:51Z	curl -fsSL etc/faucet/ryu.conf tag 1.10.12 -o evidence/sources/ryu_conf_1.10.12.txt	0
+2026-12-11T15:30:52Z	python3 scripts/gen_faucet_config.py --n 5 --out data/processed --verify	0
+2026-12-11T15:30:52Z	cloc --csv --quiet reference_app/ Dockerfile docker-compose.yml scripts/ > loc.csv	0
+2026-12-11T15:30:52Z	./bootstrap.sh (D-010, idempotente)	0
+2026-12-11T15:50:18Z	docker compose -f docker-compose.yml --profile faucet config > evidence/docker_compose_config.txt	1
+2026-12-11T15:56:20Z	python3 agents/X5-faucet/scripts/build_faucet_image.py (intento 1: pull timeout 900s, TimeoutExpired no capturado; corregido rc=124 y reintentos)	124
+2026-12-11T15:59:28Z	docker compose -f docker-compose.yml --profile faucet config > evidence/docker_compose_config.txt	0
+2026-12-11T16:13:38Z	python3 agents/X5-faucet/scripts/build_faucet_image.py (intento 2: pull OK sha256:70328419…; fallo el parser del RepoDigest, corregido y probado con la salida real)	1
+2026-12-11T16:17:38Z	python3 agents/X5-faucet/scripts/build_faucet_image.py (intento 3: build falló — pytricia sin ruedas cp311, extensión C; corregido Dockerfile con gcc en la misma capa, purgado después)	1
+2026-12-11T16:21:58Z	docker run --rm python:3.11-slim sh -c 'gcc + pip install pytricia' (diagnóstico: falta libc6-dev, assert.h)	1
+2026-12-11T16:21:58Z	python3 agents/X5-faucet/scripts/build_faucet_image.py (intento 4: gcc solo insuficiente; Dockerfile con gcc+libc6-dev)	1
+2026-12-11T16:36:07Z	python3 agents/X5-faucet/scripts/build_faucet_image.py (intento 4: ÉXITO — build rc=0, check_faucet_config rc=0, faucet -V 1.10.12, 6653 escuchando host+contenedor, LISTO)	0
+2026-12-11T16:36:07Z	python3 shared/tools/agentctl.py manifest X5-faucet (46 archivos)	0

@@ -26,3 +26,6 @@ C-X8-024,La generación de SBOM (syft) y el escaneo con grype NO se ejecutaron: 
 C-X8-025,La prueba funcional de TLS en el canal OpenFlow y el checklist H sobre imágenes reales quedan pendientes para la fase con testbed (imágenes de X5 bloqueadas por D-001),fact,,ref_env,high,verified
 C-X8-026,El recuento de CVEs de esta fase cubre solo CVEs que mencionan el proyecto en la descripción (keywordSearch); un barrido por CPE (virtualMatchString) podría ampliarlo y queda como complemento futuro declarado,fact,evidence/nvd/queries_log.txt,ref_nvdapi,high,verified
 C-X8-027,Corrección v1.1 (M-1 de R5): el puntero de security_notes.md §1.1 citaba queries_log.json inexistente; corregido al archivo real evidence/nvd/queries_log.txt sin crear ningún .json,fact,evidence/nvd/queries_log.txt,,high,verified
+C-X8-029,SBOM CycloneDX generado con syft para 4 imágenes reales,measurement,functional/sbom_index.csv,,high,verified
+C-X8-030,"Grype sobre ryu-sdn:4.34: 821 hallazgos, 33 Critical (base 2026-12-11)",measurement,functional/grype_summary.csv,,high,verified
+C-X8-031,Grype sobre x5-osken/faucet/odl: 256/240/249 hallazgos respectivamente,measurement,functional/grype_summary.csv,,high,verified

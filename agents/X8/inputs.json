@@ -1,13 +1,42 @@
-{
-  "generated_by": "X8",
-  "generated_at": "2026-12-10T23:50:00Z",
-  "note": "Archivos ajenos usados en SOLO LECTURA. Hashes recalculados con sha256sum.",
-  "inputs": [
-    {"from": "M0", "path": "tasks/X8.md", "sha256": "4ddae2fe1d6b4cc2535571728cf95c4f5133a7d7bafe161cd7f35325e8ecabf0"},
-    {"from": "M0", "path": "shared/plan_v1.md", "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"},
-    {"from": "M0", "path": "shared/plan_v2.md", "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"},
-    {"from": "M0", "path": "shared/decisions.md", "sha256": "72d52f03e7209d8d6dcebc1d151bf0e6d2eb97913277729437eeddb3ae45cbc6"},
-    {"from": "M0 (publicado desde X2)", "path": "shared/versions.lock.yaml", "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537"},
-    {"from": "X2 (APPROVED)", "path": "agents/X2/report.md", "sha256": "34397865458b11427669bd701c8ad77151f0c6767e30ffd9a63e37e612f59c45"}
-  ]
-}
+[
+  {
+    "from": "M0",
+    "path": "tasks/X8.md",
+    "sha256": "4ddae2fe1d6b4cc2535571728cf95c4f5133a7d7bafe161cd7f35325e8ecabf0"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v1.md",
+    "sha256": "b3fd67f102a94efe1ca8cd1a74083b988adad8be7a99ab33c265253299ec8b71"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v2.md",
+    "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "72d52f03e7209d8d6dcebc1d151bf0e6d2eb97913277729437eeddb3ae45cbc6"
+  },
+  {
+    "from": "X2 (APPROVED)",
+    "path": "agents/X2/report.md",
+    "sha256": "34397865458b11427669bd701c8ad77151f0c6767e30ffd9a63e37e612f59c45"
+  },
+  {
+    "from": "M0",
+    "path": "shared/versions.lock.yaml",
+    "sha256": "460135f3c8edafd1e094e25afb4b1befde710ac62b5b0e81b2ac06dd52a4f537"
+  },
+  {
+    "from": "M0",
+    "path": "agents/X8/scripts/sbom_grype.sh",
+    "sha256": "6fe8adfeb590f5ec017e8a9158251c3567d2a5a19ce189c54b003331da8ffc45"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b"
+  }
+]

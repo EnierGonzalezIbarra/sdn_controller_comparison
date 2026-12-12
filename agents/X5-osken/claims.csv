@@ -1,1 +1,7 @@
 id,statement,type,evidence_path,reference_key,confidence,status
+C-X5OK-001,os-ken 5.0.0 verificado en PyPI y tag congelado 5.0.0,fact,evidence/pypi_osken_500.json,,high,verified
+C-X5OK-002,Imagen x5-osken:5.0.0 construida con Id sha256:cbd4e50fe3b1...,measurement,evidence/image_digest.txt,,high,verified
+C-X5OK-003,"Handshake OpenFlow 1.3 PASS, puerto 6653 del contenedor a la escucha",measurement,evidence/smoke_controller.txt,,high,verified
+C-X5OK-004,App de referencia paritaria con Ryu (49 líneas),measurement,evidence/parity_normalized_check.txt,,high,verified
+C-X5OK-005,Instalación repetible con bitácora de una línea por comando y fila LISTO,fact,install_log.md,,high,verified
+C-X5OK-006,LOC 49 líneas contadas con cloc 1.98,measurement,loc.csv,,high,verified

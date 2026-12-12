@@ -1,0 +1,12 @@
+# comando: docker run --rm python:3.11-slim sh -c "...apt-get install gcc...; pip install --no-cache-dir pytricia"
+# rc: 1
+# fecha: 2026-12-11T16:24Z
+# Qué demuestra: pytricia no tiene ruedas cp311 en PyPI (solo sdist) y su C necesita
+# cabeceras de libc (assert.h) que python:3.11-slim no trae ⇒ el Dockerfile instala
+# gcc + libc6-dev (y los purga en la misma capa).
+
+patricia.c:73:10: fatal error: assert.h: No such file or directory
+   73 | #include <assert.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+error: command '/usr/bin/gcc' failed with exit code 1

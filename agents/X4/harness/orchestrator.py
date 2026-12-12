@@ -26,7 +26,10 @@ _spec = importlib.util.spec_from_file_location(
 collect_env = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(collect_env)
 
-DEFAULT_LEASE = Path(__file__).resolve().parent.parent.parent / "shared" / "locks" / "hw.lease"
+# En agents/X4/harness hay un nivel más que en testbed/harness: la raíz del repo son
+# CUATRO padres (harness→X4→agents→raíz), no tres. Sin este ajuste el lease se buscaría
+# en agents/shared/locks/ en vez de <raíz>/shared/locks/ (hallazgo R2-potencial, ver kit_diff.md).
+DEFAULT_LEASE = Path(__file__).resolve().parent.parent.parent.parent / "shared" / "locks" / "hw.lease"
 
 
 def lease_is_held(lease_path: Path = DEFAULT_LEASE) -> bool:

@@ -152,6 +152,42 @@ La máquina se reinició entre sesiones (uptime 1 h 10 m al volver) y perdió **
 2. Los entregables con evidencia ya generada siguen siendo válidos (los archivos están en el repo); lo que se invalida son solo los binarios, no los resultados.
 3. El `install_log.tsv` acumula ejecuciones de distintos arranques: cada línea lleva su marca UTC, y el informe X3 debe declarar esta naturaleza efímera.
 
+## 2026-12-12T01:00:00Z — D-011: ejecución real completada y estado de cierre de fases
+
+El supervisor autorizó continuar con la ejecución real sobre la máquina efímera (D-010) tras re-ejecutar `./bootstrap.sh` (4ª vez, idempotente, OK). Se ejecutaron, de forma serializada bajo `hw.lease` y sin saltarse ninguna revisión:
+
+**Correcciones al kit de M0 (INPUT, documentadas con diff en `agents/X4/evidence/kit_diff.md` y `agents/X5-*/report.md §7`):**
+- `testbed/harness/scenarios.py`: `e1` leía `stdin` en vez de `stdout` (bloqueaba); `E2` redirigía ping a fichero sin prompt (bloqueaba el CLI de Mininet); `_first_host` no soportaba `hosts_per_switch>=2` (necesario para Faucet, un solo dp_id).
+- `testbed/harness/topology.py`: forzar `datapath_type=netdev` en los bridges de `mn` (sin módulo kernel de OVS, D-006b); limpieza de veths/bridges huérfanas de corridas abortadas (`RTNETLINK File exists`); `cmd()` con `select.select` y timeout real en vez de `readline()` bloqueante.
+- `testbed/provision/collect_env.py`: `fingerprint()` ahora solo sobre campos inmutables (versiones/digests/kernel), excluyendo reloj/carga/temperatura; antes descartaba TODAS las corridas como `off_protocol`.
+- `testbed/campaign/hw_lease.sh`: `exec 9>>"$LEASE"` para no truncar el mensaje del titular vigente al comprobar el lock.
+
+**Campañas X6 ejecutadas (5 repeticiones cada una, G3 cruzada D-009, matriz reducida D-009, todas `mode=EXPLORATORY`):**
+- X6-faucet: 50 corridas, 44 ok, 6 descartadas/crashed; mediana t_reconverge 1006.4 ms (n=5).
+- X6-ryu: 50 corridas, 42 ok, 8 descartadas/crashed; mediana t_reconverge 1009.95 ms (n=4).
+- X6-opendaylight: 50 corridas, 45 ok, 5 descartadas/crashed; mediana t_reconverge 1006.4 ms (n=5).
+- X6-osken: 50 corridas, 40 ok, 10 descartadas/crashed; mediana t_reconverge 1006.4 ms (n=5).
+- X6-tfs y X6-onos: no ejecutadas (X5-tfs y X5-onos BLOCKED, sin imagen).
+
+**Análisis X7 (v1.3, sobre datos reales de X6):**
+- Recalculo independiente de R4 (`agents/R4/scripts/recompute.py`, sin reusar código de X7 ni del arnés): schema OK, crudos completos, medianas de E4 coinciden con X7 (faucet 1006.4, ryu 1009.95, opendaylight 1006.4, os-ken 1006.4), descartes conservados con motivo, 0 fallos.
+- `agents/X7/analysis_plan.md` permanece INTACTO (firma `e6032657…` verificada). Veredictos H1–H4: **NO CONCLUYENTES** con causas verificadas (sin pares PACKET_IN→FLOW_MOD por xid: PACKET_IN con xid=0 en datapath userspace de OVS y Faucet proactivo; ONOS/TFS sin datos; n=5).
+
+**X8 funcional (v1.2, APPROVED):** SBOM con syft y escaneo con grype sobre 4 imágenes reales (ryu-sdn:4.34, x5-osken:5.0.0, sdn-cmp/faucet:1.10.12, sdn-bench/odl:chromium-sr1); grype sobre ryu-sdn:4.34: 821 hallazgos (33 Critical, 273 High, 341 Medium); base de vulnerabilidades 2026-12-11 (v6.1.10), caché movida a /var/tmp por falta de espacio en /home (fallo real documentado). TLS/NBI y prueba funcional: NO DISPONIBLE (sin canal TLS; RESTCONF de ODL responde 401 sin credenciales).
+
+**X9a y X9b (SUBMITTED):** 16 puntuaciones cada uno (4 criterios × 4 controladores; ONOS y TFS no puntuados por falta de evidencia, regla 5 de la rúbrica). Kappa ponderado con pesos lineales = 0,7576, IC95 [0,543, 0,907], acuerdo aceptable. Independencia respetada (ninguno leyó al otro).
+
+**Estado de validadores (todos OK):** X3, X4, X5-ryu, X5-osken, X5-faucet (APPROVED), X5-opendaylight, X5-onos (BLOCKED, imagen `onosproject/onos:2.7.0` no descargable tras 4 intentos, rc=124/143), X5-tfs (BLOCKED, MicroK8s sin systemd y debajo del mínimo oficial 4c/8GB/60GB, sin /dev/kvm), X6-faucet, X6-ryu, X6-opendaylight, X6-osken, X7, X8 (APPROVED v1.2), X9a, X9b, R2, R3, R4.
+
+**Revisiones completadas (SUBMITTED, validador OK):**
+- R2 (testbed/arnés): APROBADO CON CAMBIOS. RB-05 real con tshark: PASS, mediana |error| 0,593 ms < 5 ms, 50/50 pares. Hallazgos: aislamiento físico imposible (1 núcleo físico, 2 hilos hermanos); 7 diffs documentados del kit.
+- R3 (equidad/rúbrica): APROBADO CON CAMBIOS. Límites idénticos 2 CPU/4 GB; heap JVM fijo verificado en ODL, NO verificable en ONOS (imagen BLOCKED); tuning_logs SIN AJUSTES; paridad Ryu/os-ken (solo prefijo de import); kappa 0,7576.
+- R4 (datos/estadística): APROBADO CON CAMBIOS. Recalculo independiente coincide con X7; tabla `mode=EXPLORATORY` aceptada como extensión aprobada (D-008/D-009); no se afirman resultados de condiciones no ejecutadas.
+
+**Pendientes (no ejecutados en esta sesión):** R1 (referencias/X10), R5 (seguridad/X11), R6 (manuscrito), R7 (auditoría final), X10 (manuscrito IEEE), X11 (artefacto `make reproduce`). Puertas G4 y G5 las decide M0; G3 ya cruzada (humano); G6 la aprueba un humano, no M0.
+
+**Riesgo operativo abierto:** los datos son exploratorios por falta de aislamiento (un núcleo físico compartido). Ninguna puerta G4/G5 puede afirmar validez de medición; repetir las campañas en hardware con ≥6 núcleos físicos distintos es requisito para datos confirmatorios. El script `testbed/provision/isolation_quota_test.py --mode auto` repite automáticamente el modo original (0–1 vs 2–5) en una máquina futura sin cambios metodológicos.
+
 
 
 

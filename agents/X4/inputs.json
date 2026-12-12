@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "from": "M0",
+    "path": "tasks/X4.md",
+    "sha256": "537bd757755438eee5b1ac88e969b6dfc533140bb3487ae70f642f0ab642f02d"
+  },
+  {
+    "from": "M0",
+    "path": "shared/plan_v2.md",
+    "sha256": "7b2c10922eb39be5940e566a65c3dfba2a0b465b369be38404ea92439c77cdee"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/runbooks/RB-05_validacion_arnes.md",
+    "sha256": "8536a1b73993aa7a8917527dd6e9454985498ee6f36d37e3e3950e99619806b0"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/provision/collect_env.py",
+    "sha256": "3543589068d35d7bdb7e39a6b0d6a4cc55c83d3177f3fee06bfbf855bdd4d20f"
+  },
+  {
+    "from": "X7",
+    "path": "agents/X7/schema_expected.md",
+    "sha256": "5c21f83ac5ea3992bb47968f46059bac2cf8dda93fbc13dfece4d03622fab946"
+  },
+  {
+    "from": "X3",
+    "path": "agents/X3/STATUS.json",
+    "sha256": "884a51d4e49d30fab0d373aba30b77ff22dcf7bc38d69ef9a40d70fa3219d755"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/scenarios.py",
+    "sha256": "04001e6b74e1329e2fb7dc00cbb24613e673580daae94d6021ea27d6831d5ee5"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/capture.py",
+    "sha256": "5943d85de687c4d67b953bdfb92244160643bfab28a0f58e5058db6e83088454"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/orchestrator.py",
+    "sha256": "4788134aa29002d7f91ec60d6ae51e7f158be129d019a031b2f60e20583ba9a5"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/pairing.py",
+    "sha256": "b1dfec0783123d1e20c66ed6472bf54ddedd13ed8d8c0fe69c89ea2ab73da3c2"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/run_scenario.py",
+    "sha256": "ff12796c7d27abcf7e13615f4ea957bf50e7043ad48329be3e47f22d764c34f1"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/sampler.py",
+    "sha256": "5e2755b478fc8036f2270de425d48d82d02b3fc720addd6228a3e972677cbad1"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/schema.py",
+    "sha256": "20eaa84cfdb707c7d2a22c6a6d85a393b36386cfcfae1a5905f3b20fe55864ac"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/synthetic_controller.py",
+    "sha256": "265d3565c53fa703fc6f524c259ff4df736938be93e663af3545295da211f835"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/synthetic_switch.py",
+    "sha256": "b3ce1b58c88aed3c64c8f676415b71ba52099706097b37c5435fc57dd933c5d5"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/topology.py",
+    "sha256": "9b241ee1e037ce672e95d11092c2d07d6ba5db8d3e1c2b1e9e4afb7f307090ee"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/validate_synthetic.py",
+    "sha256": "2d52714f92e5aff59c07f292599f7d6109f03aca201429754d7b58900a0b3067"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/tests/test_harness.py",
+    "sha256": "867d62547a00bdd5ed8d60c1eba1a220191873fba6c100964650e6d3bea74bf5"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/harness/requirements.txt",
+    "sha256": "afa7941ec0bcba5d6ff2c04dad5452f644ee47520dd78f6bb2b90426faf8594b"
+  }
+]

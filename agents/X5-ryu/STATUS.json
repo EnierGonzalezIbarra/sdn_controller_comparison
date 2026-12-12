@@ -1,8 +1,8 @@
 {
   "agent": "X5-ryu",
-  "state": "PENDING",
+  "state": "SUBMITTED",
   "version": "1.0",
-  "updated": "2026-12-11T02:15:11Z",
+  "updated": "2026-12-11T16:35:45Z",
   "blockers": [],
   "mode": "EXPLORATORY"
 }

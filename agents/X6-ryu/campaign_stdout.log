@@ -1,0 +1,103 @@
+lease adquirido por X6-ryu en /home/gonzalezibarraenier/sdn_controller_comparison/shared/locks/hw.lease
+lease refrescado: 2026-12-11T18:23:03Z
+{"i": 1, "scenario": "E7", "repetition": 0, "run_id": "ryu_E7_r00", "status": "ok", "discard_reason": "", "duration_s": 67.8}
+lease refrescado: 2026-12-11T18:24:11Z
+{"i": 2, "scenario": "E1", "repetition": 3, "run_id": "ryu_E1_r03", "status": "ok", "discard_reason": "", "duration_s": 10.1}
+lease refrescado: 2026-12-11T18:24:21Z
+{"i": 3, "scenario": "E4", "repetition": 3, "run_id": "ryu_E4_r03", "status": "ok", "discard_reason": "", "duration_s": 11.2}
+lease refrescado: 2026-12-11T18:24:32Z
+{"i": 4, "scenario": "E6", "repetition": 2, "run_id": "ryu_E6_r02", "status": "ok", "discard_reason": "", "duration_s": 8.9}
+lease refrescado: 2026-12-11T18:24:41Z
+{"i": 5, "scenario": "E1", "repetition": 0, "run_id": "ryu_E1_r00", "status": "ok", "discard_reason": "", "duration_s": 10.6}
+lease refrescado: 2026-12-11T18:24:51Z
+{"i": 6, "scenario": "E2", "repetition": 3, "run_id": "ryu_E2_r03", "status": "ok", "discard_reason": "", "duration_s": 12.7}
+lease refrescado: 2026-12-11T18:25:04Z
+{"i": 7, "scenario": "E1", "repetition": 2, "run_id": "ryu_E1_r02", "status": "ok", "discard_reason": "", "duration_s": 10.7}
+lease refrescado: 2026-12-11T18:25:15Z
+{"i": 8, "scenario": "E2", "repetition": 4, "run_id": "ryu_E2_r04", "status": "ok", "discard_reason": "", "duration_s": 7.1}
+lease refrescado: 2026-12-11T18:25:22Z
+{"i": 9, "scenario": "E2", "repetition": 1, "run_id": "ryu_E2_r01", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 66.9}
+lease refrescado: 2026-12-11T18:26:29Z
+{"i": 10, "scenario": "E1", "repetition": 3, "run_id": "ryu_E1_r03", "status": "ok", "discard_reason": "", "duration_s": 8.0}
+lease refrescado: 2026-12-11T18:26:37Z
+{"i": 11, "scenario": "E6", "repetition": 4, "run_id": "ryu_E6_r04", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 7.4}
+lease refrescado: 2026-12-11T18:26:44Z
+{"i": 12, "scenario": "E4", "repetition": 4, "run_id": "ryu_E4_r04", "status": "ok", "discard_reason": "", "duration_s": 11.5}
+lease refrescado: 2026-12-11T18:26:56Z
+{"i": 13, "scenario": "E4", "repetition": 1, "run_id": "ryu_E4_r01", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 70.7}
+lease refrescado: 2026-12-11T18:28:07Z
+{"i": 14, "scenario": "E1", "repetition": 2, "run_id": "ryu_E1_r02", "status": "ok", "discard_reason": "", "duration_s": 12.9}
+lease refrescado: 2026-12-11T18:28:19Z
+{"i": 15, "scenario": "E7", "repetition": 2, "run_id": "ryu_E7_r02", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 76.8}
+lease refrescado: 2026-12-11T18:29:36Z
+{"i": 16, "scenario": "E0", "repetition": 4, "run_id": "ryu_E0_r04", "status": "ok", "discard_reason": "", "duration_s": 7.5}
+lease refrescado: 2026-12-11T18:29:44Z
+{"i": 17, "scenario": "E6", "repetition": 3, "run_id": "ryu_E6_r03", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:29:49Z
+{"i": 18, "scenario": "E6", "repetition": 1, "run_id": "ryu_E6_r01", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.6}
+lease refrescado: 2026-12-11T18:29:55Z
+{"i": 19, "scenario": "E1", "repetition": 4, "run_id": "ryu_E1_r04", "status": "ok", "discard_reason": "", "duration_s": 6.9}
+lease refrescado: 2026-12-11T18:30:02Z
+{"i": 20, "scenario": "E2", "repetition": 0, "run_id": "ryu_E2_r00", "status": "ok", "discard_reason": "", "duration_s": 7.5}
+lease refrescado: 2026-12-11T18:30:09Z
+{"i": 21, "scenario": "E2", "repetition": 3, "run_id": "ryu_E2_r03", "status": "ok", "discard_reason": "", "duration_s": 8.1}
+lease refrescado: 2026-12-11T18:30:17Z
+{"i": 22, "scenario": "E4", "repetition": 2, "run_id": "ryu_E4_r02", "status": "ok", "discard_reason": "", "duration_s": 11.2}
+lease refrescado: 2026-12-11T18:30:29Z
+{"i": 23, "scenario": "E4", "repetition": 0, "run_id": "ryu_E4_r00", "status": "ok", "discard_reason": "", "duration_s": 10.6}
+lease refrescado: 2026-12-11T18:30:39Z
+{"i": 24, "scenario": "E2", "repetition": 0, "run_id": "ryu_E2_r00", "status": "ok", "discard_reason": "", "duration_s": 7.8}
+lease refrescado: 2026-12-11T18:30:47Z
+{"i": 25, "scenario": "E2", "repetition": 2, "run_id": "ryu_E2_r02", "status": "ok", "discard_reason": "", "duration_s": 7.2}
+lease refrescado: 2026-12-11T18:30:54Z
+{"i": 26, "scenario": "E3", "repetition": 4, "run_id": "ryu_E3_r04", "status": "ok", "discard_reason": "", "duration_s": 37.3}
+lease refrescado: 2026-12-11T18:31:31Z
+{"i": 27, "scenario": "E1", "repetition": 1, "run_id": "ryu_E1_r01", "status": "ok", "discard_reason": "", "duration_s": 7.6}
+lease refrescado: 2026-12-11T18:31:39Z
+{"i": 28, "scenario": "E0", "repetition": 0, "run_id": "ryu_E0_r00", "status": "ok", "discard_reason": "", "duration_s": 6.4}
+lease refrescado: 2026-12-11T18:31:45Z
+{"i": 29, "scenario": "E0", "repetition": 2, "run_id": "ryu_E0_r02", "status": "ok", "discard_reason": "", "duration_s": 7.0}
+lease refrescado: 2026-12-11T18:31:53Z
+{"i": 30, "scenario": "E6", "repetition": 4, "run_id": "ryu_E6_r04", "status": "ok", "discard_reason": "", "duration_s": 7.2}
+lease refrescado: 2026-12-11T18:32:00Z
+{"i": 31, "scenario": "E6", "repetition": 0, "run_id": "ryu_E6_r00", "status": "ok", "discard_reason": "", "duration_s": 7.8}
+lease refrescado: 2026-12-11T18:32:08Z
+{"i": 32, "scenario": "E3", "repetition": 2, "run_id": "ryu_E3_r02", "status": "ok", "discard_reason": "", "duration_s": 37.1}
+lease refrescado: 2026-12-11T18:32:45Z
+{"i": 33, "scenario": "E7", "repetition": 1, "run_id": "ryu_E7_r01", "status": "ok", "discard_reason": "", "duration_s": 77.1}
+lease refrescado: 2026-12-11T18:34:02Z
+{"i": 34, "scenario": "E1", "repetition": 1, "run_id": "ryu_E1_r01", "status": "ok", "discard_reason": "", "duration_s": 12.9}
+lease refrescado: 2026-12-11T18:34:15Z
+{"i": 35, "scenario": "E1", "repetition": 4, "run_id": "ryu_E1_r04", "status": "ok", "discard_reason": "", "duration_s": 11.5}
+lease refrescado: 2026-12-11T18:34:26Z
+{"i": 36, "scenario": "E6", "repetition": 2, "run_id": "ryu_E6_r02", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 8.2}
+lease refrescado: 2026-12-11T18:34:34Z
+{"i": 37, "scenario": "E3", "repetition": 3, "run_id": "ryu_E3_r03", "status": "ok", "discard_reason": "", "duration_s": 35.5}
+lease refrescado: 2026-12-11T18:35:10Z
+{"i": 38, "scenario": "E6", "repetition": 3, "run_id": "ryu_E6_r03", "status": "ok", "discard_reason": "", "duration_s": 6.0}
+lease refrescado: 2026-12-11T18:35:16Z
+{"i": 39, "scenario": "E2", "repetition": 4, "run_id": "ryu_E2_r04", "status": "ok", "discard_reason": "", "duration_s": 5.7}
+lease refrescado: 2026-12-11T18:35:22Z
+{"i": 40, "scenario": "E7", "repetition": 3, "run_id": "ryu_E7_r03", "status": "ok", "discard_reason": "", "duration_s": 66.4}
+lease refrescado: 2026-12-11T18:36:28Z
+{"i": 41, "scenario": "E6", "repetition": 1, "run_id": "ryu_E6_r01", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:36:33Z
+{"i": 42, "scenario": "E3", "repetition": 0, "run_id": "ryu_E3_r00", "status": "ok", "discard_reason": "", "duration_s": 5.9}
+lease refrescado: 2026-12-11T18:36:39Z
+{"i": 43, "scenario": "E6", "repetition": 0, "run_id": "ryu_E6_r00", "status": "crashed", "discard_reason": "uninduced_crash", "duration_s": 5.9}
+lease refrescado: 2026-12-11T18:36:45Z
+{"i": 44, "scenario": "E2", "repetition": 2, "run_id": "ryu_E2_r02", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease refrescado: 2026-12-11T18:36:51Z
+{"i": 45, "scenario": "E7", "repetition": 4, "run_id": "ryu_E7_r04", "status": "ok", "discard_reason": "", "duration_s": 65.8}
+lease refrescado: 2026-12-11T18:37:56Z
+{"i": 46, "scenario": "E1", "repetition": 0, "run_id": "ryu_E1_r00", "status": "ok", "discard_reason": "", "duration_s": 5.3}
+lease refrescado: 2026-12-11T18:38:02Z
+{"i": 47, "scenario": "E0", "repetition": 1, "run_id": "ryu_E0_r01", "status": "ok", "discard_reason": "", "duration_s": 4.8}
+lease refrescado: 2026-12-11T18:38:07Z
+{"i": 48, "scenario": "E3", "repetition": 1, "run_id": "ryu_E3_r01", "status": "ok", "discard_reason": "", "duration_s": 35.2}
+lease refrescado: 2026-12-11T18:38:42Z
+{"i": 49, "scenario": "E0", "repetition": 3, "run_id": "ryu_E0_r03", "status": "ok", "discard_reason": "", "duration_s": 4.8}
+lease refrescado: 2026-12-11T18:38:47Z
+{"i": 50, "scenario": "E2", "repetition": 1, "run_id": "ryu_E2_r01", "status": "ok", "discard_reason": "", "duration_s": 5.4}
+lease liberado
+campaña ryu: 50 corridas

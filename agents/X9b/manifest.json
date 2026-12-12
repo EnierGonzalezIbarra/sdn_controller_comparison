@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "path": "agreement_report.json",
+      "sha256": "3a75adcbfc905b9dc1fad1b4f56eb9b9592d740f34163da09204969ad2e115e8",
+      "bytes": 371,
+      "description": "agreement_report.json"
+    },
+    {
+      "path": "claims.csv",
+      "sha256": "01fabba646442bf6cd963f261d6a06ff5594f41b3643584603781b06d78353a0",
+      "bytes": 3132,
+      "description": "claims.csv"
+    },
+    {
+      "path": "commands.log",
+      "sha256": "bcf37c92b5054279d98c968d4d1ffe1b0d271e59ab83d755ea08f71ff38dfab7",
+      "bytes": 4754,
+      "description": "commands.log"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "6972cd112a51f08b893c83bfb134a6d33e79f74d1e563b20c0824396cf9d4cac",
+      "bytes": 6573,
+      "description": "inputs.json"
+    },
+    {
+      "path": "justifications.md",
+      "sha256": "f41acd01b0a8baa04c1e33fe908c44645211b7572863629d24e4d955133bb953",
+      "bytes": 8129,
+      "description": "justifications.md"
+    },
+    {
+      "path": "references.bib",
+      "sha256": "8b220efb8ed8c2d6af088ebc31127237e4edd0d7ba184fccfacece9188a47a40",
+      "bytes": 4888,
+      "description": "references.bib"
+    },
+    {
+      "path": "report.md",
+      "sha256": "7b845c5f6f3a9a260618745af0374786360d2cd567538f0b64f28eed86e4daba",
+      "bytes": 10022,
+      "description": "report.md"
+    },
+    {
+      "path": "scores.csv",
+      "sha256": "8ef77b9d05f89ac8f2917d09ceb82f3b20547984b3900f27593eb13fbfe99d6b",
+      "bytes": 231,
+      "description": "scores.csv"
+    }
+  ]
+}

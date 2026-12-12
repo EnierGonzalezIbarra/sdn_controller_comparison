@@ -1,0 +1,6 @@
+odl-l2switch-addresstracker                                     | 4.0.2   |          | Started | odl-l2switch-addresstracker                                     | OpenDaylight :: L2Switch :: AddressTracker
+odl-l2switch-arphandler                                         | 4.0.2   |          | Started | odl-l2switch-arphandler                                         | OpenDaylight :: L2Switch :: ArpHandler
+odl-l2switch-hosttracker                                        | 4.0.2   |          | Started | odl-l2switch-hosttracker                                        | OpenDaylight :: L2Switch :: HostTracker
+odl-l2switch-switch                                             | 4.0.2   | x        | Started | odl-l2switch-switch                                             | OpenDaylight :: L2Switch :: Switch
+odl-l2switch-packethandler                                      | 4.0.2   |          | Started | odl-l2switch-packethandler                                      | OpenDaylight :: L2Switch :: PacketHandler
+odl-l2switch-loopremover                                        | 4.0.2   |          | Started | odl-l2switch-loopremover                                        | OpenDaylight :: L2Switch :: LoopRemover

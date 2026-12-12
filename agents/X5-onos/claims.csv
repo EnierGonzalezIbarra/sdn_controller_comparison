@@ -1,1 +1,5 @@
 id,statement,type,evidence_path,reference_key,confidence,status
+C-X5ON-001,ONOS 2.7.0 es la version congelada en versions.lock.yaml (commit a821487e),fact,../../shared/versions.lock.yaml,,high,verified
+C-X5ON-002,Cuatro intentos de docker pull agotaron timeout sin producir imagen final,measurement,evidence/pull_final.log,,high,verified
+C-X5ON-003,"No hay digest, arranque ni handshake verificado de ONOS en este entorno",fact,install_log.md,,high,verified
+C-X5ON-004,Configuracion de heap fijo preparada pero NO verificada en proceso,fact,tuning_log.md,,high,verified

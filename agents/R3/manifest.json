@@ -1,78 +1,142 @@
 {
-  "agent": "R3",
-  "generated_utc": "2026-12-11T00:15:00Z",
   "files": [
     {
       "path": "claims.csv",
-      "sha256": "980fa9d0a690dce768717669a3e60f61f1e5dee1e9dbd7c9f9b9b3663a31a863",
-      "bytes": 4779,
-      "description": "Afirmaciones C-R3-001..018 con evidencia"
+      "sha256": "c1365bd4f624f8e6e4b115fa6912ce0b973d0381f6500b6b7689465712b07610",
+      "bytes": 1321,
+      "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "29f00f5e7cfc9877ffb42abd73f9cdd711019d27a93dd34fa7bd586f72f3869c",
-      "bytes": 3273,
-      "description": "Bitácora de comandos ejecutados (incluye ciclo de re-verificación)"
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "commands.log"
+    },
+    {
+      "path": "evidence/agreement_recheck.json",
+      "sha256": "3a75adcbfc905b9dc1fad1b4f56eb9b9592d740f34163da09204969ad2e115e8",
+      "bytes": 371,
+      "description": "agreement_recheck.json"
     },
     {
       "path": "evidence/decisions_enmienda_extract.txt",
       "sha256": "03006e5e7c1cb7b02bf0a26a7f1ca5d2e7224886e66c54fbd5e92ab72cef1272",
       "bytes": 889,
-      "description": "Extracto de la enmienda de la v1.1 en shared/decisions.md"
+      "description": "decisions_enmienda_extract.txt"
     },
     {
       "path": "evidence/input_hashes.json",
       "sha256": "4c329c8adc4fd7e5a196a9a24c2a17d0fd0dab5b9564e631cd0e284df0ea2c58",
       "bytes": 1924,
-      "description": "Hashes reales de las entradas y comprobaciones de existencia"
+      "description": "input_hashes.json"
     },
     {
       "path": "evidence/logs/validator_output.txt",
       "sha256": "ba9f2162fdc2ff30341428d4595445fff85c817c6a6fa18845eb3497862c0826",
       "bytes": 417,
-      "description": "Salida del validador validate_agent_dir.py (termina en OK, exit 0)"
+      "description": "validator_output.txt"
+    },
+    {
+      "path": "evidence/parity_independent_check.txt",
+      "sha256": "19b23bd0fa6c1144f102432e5a05df202e699bc7bcab1963d0162d0d2b8a87ca",
+      "bytes": 453,
+      "description": "parity_independent_check.txt"
+    },
+    {
+      "path": "evidence/reviewed_hashes.txt",
+      "sha256": "1b287d94decd167b4b5981c2dca6509c0cf4131d2f26a5ff418221ea459ddc32",
+      "bytes": 5403,
+      "description": "reviewed_hashes.txt"
     },
     {
       "path": "evidence/rubric_v10_snapshot.md",
       "sha256": "a3d050d332934ef095535b64bda78cc421a6733e36271bbd915ccd85e8c62230",
       "bytes": 5905,
-      "description": "Snapshot byte-exacto de la rúbrica v1.0 (hash coincide con el original)"
+      "description": "rubric_v10_snapshot.md"
+    },
+    {
+      "path": "evidence/rubric_v11.md",
+      "sha256": "77be21dd802759e921924867019b144eae61785462257798912d2be57ea3d034",
+      "bytes": 7786,
+      "description": "rubric_v11.md"
     },
     {
       "path": "evidence/rubric_v11_diff.txt",
       "sha256": "6000808efa9880e4ee15387069957bef1008da533955d9bbc5af4c53e08fd1d5",
       "bytes": 7397,
-      "description": "Diff completo v1.0 -> v1.1 (control de regresiones)"
+      "description": "rubric_v11_diff.txt"
+    },
+    {
+      "path": "evidence/x5_parity_diff.diff",
+      "sha256": "92eea5be399e807689ee6013daf9645dd52bc681ab894a712b175099a25c076f",
+      "bytes": 3788,
+      "description": "x5_parity_diff.diff"
+    },
+    {
+      "path": "evidence/x5_ryu_install_log.md",
+      "sha256": "7c46dd42409de6203fa4ee3890758fb7fc19422c14c6e1e42f02a0c26e4452c7",
+      "bytes": 7917,
+      "description": "x5_ryu_install_log.md"
+    },
+    {
+      "path": "evidence/x5_ryu_tuning.md",
+      "sha256": "f192f91fe0dad17ad883335591a6fd4595242b8d410c6819518a01cd601f49ac",
+      "bytes": 1784,
+      "description": "x5_ryu_tuning.md"
+    },
+    {
+      "path": "evidence/x9_agreement.json",
+      "sha256": "3a75adcbfc905b9dc1fad1b4f56eb9b9592d740f34163da09204969ad2e115e8",
+      "bytes": 371,
+      "description": "x9_agreement.json"
+    },
+    {
+      "path": "evidence/x9_independence_check.txt",
+      "sha256": "6c0d589de82b49e51ea2790d8a3f94bd86619149a75f82f0233b1e2c073fe81b",
+      "bytes": 186,
+      "description": "x9_independence_check.txt"
     },
     {
       "path": "inputs.json",
-      "sha256": "e147b632f3dd085d469e226dc6358630ea9ad4dd96de8e4e1c73a570a9da5492",
-      "bytes": 536,
-      "description": "Entradas ajenas usadas con sha256"
+      "sha256": "889c1c034ff7956df1af90c2ddbe326e6ad4f82300fa0087039f776ef9891eca",
+      "bytes": 1708,
+      "description": "inputs.json"
     },
     {
       "path": "references.bib",
-      "sha256": "8921b59f684357584df2c11aec19bacefc83716c31acaf760b5f88dc51e4b199",
-      "bytes": 2677,
-      "description": "Fuentes internas citadas (rubric v1.0/v1.1, plan v1/v2, versions.lock, decisions)"
+      "sha256": "11ace5be8ede71c5156e3f710ee63389450d6c4760a1deebe91d33a2a3fde1db",
+      "bytes": 5305,
+      "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "cbfe32ddbb87283ac9259b8423c8d0a6fac644f75733c411f52080ed6a256767",
-      "bytes": 9818,
-      "description": "Informe R3 con las 10 secciones del plan v2 (actualizado con la re-verificación v1.1)"
+      "sha256": "a3a6500e84d5dbe8e4db12cd3b5f31ace453a0fd6f1ca491a1625c18e0bc84ef",
+      "bytes": 426,
+      "description": "report.md"
+    },
+    {
+      "path": "reviews/R3-on-X5-X9-v1.md",
+      "sha256": "f56099a96be4b57ce4312d1dda3f30374ffc21d226f22b346c67f0b315e2df62",
+      "bytes": 4743,
+      "description": "R3-on-X5-X9-v1.md"
     },
     {
       "path": "reviews/R3-on-rubric-v1.md",
       "sha256": "1d5e2a4ed5baf9c75536a86e1d5977816d0829698c3b60a753b11e23febd4171",
       "bytes": 11149,
-      "description": "Revisión formal v1.0: veredicto, comprobaciones, hallazgos F-1..F-7"
+      "description": "R3-on-rubric-v1.md"
     },
     {
       "path": "reviews/R3-on-rubric-v2.md",
       "sha256": "ffe23d223b5f6c5a834982e895fefed55c304756c386d3c75b6af89a29dcc867",
       "bytes": 6311,
-      "description": "Re-verificación v1.1: F-1..F-7 aplicados, sin regresiones, APROBADO"
+      "description": "R3-on-rubric-v2.md"
+    },
+    {
+      "path": "scripts/parity_independent_check.py",
+      "sha256": "cd936a55db14d772da5a25415dac0f136a2832c273356bf4b08cfcb4cc8bbaa0",
+      "bytes": 2992,
+      "description": "parity_independent_check.py"
     }
   ]
 }

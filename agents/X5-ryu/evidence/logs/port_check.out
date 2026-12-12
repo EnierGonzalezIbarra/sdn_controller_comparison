@@ -1,0 +1,4 @@
+TCP OK      127.0.0.2:16653 (peer=127.0.0.2:16653)
+TCP OK      172.17.0.2:6653 (peer=172.17.0.2:6653)
+OFP HELLO   172.17.0.2:6653 -> reply 16 bytes (version=0x04 type=0 length=8 xid=148185646; xid propio de Ryu (sin eco del cliente)) OK
+TODO OK

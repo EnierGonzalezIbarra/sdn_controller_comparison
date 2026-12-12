@@ -1,34 +1,214 @@
 {
   "files": [
     {
+      "path": "Dockerfile",
+      "sha256": "5295f1db722048af262389d077e4c49757b3c4be6398da4ff498e97d364f6704",
+      "bytes": 1606,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
       "path": "claims.csv",
-      "sha256": "7d77543d4ab5caa92eaae77ac8c57714d0664cd842cfb31bda89aa4949dc74a6",
-      "bytes": 64,
-      "description": "esqueleto inicial"
+      "sha256": "8007a98e564b9daa96676166338b41791d0e3f4e59200f75b151de4a44e0209a",
+      "bytes": 3751,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
     },
     {
       "path": "commands.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
-      "description": "esqueleto inicial"
+      "sha256": "a93319572a7d69466f49216cb03b89e37ecb94a596a61ba5676f7b06f3b1dbb9",
+      "bytes": 5093,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "f345a9f24e3d56f0c58c6258fcbb9d4790a747abb2bfcb29af0eeac0e6a9084d",
+      "bytes": 1409,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/docker_logs_odl_x5.txt",
+      "sha256": "d5b445d7617f14954c560262cf12edfb0420e51aa8026a759246544b5d6cd39c",
+      "bytes": 9842,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/feature_installed_l2switch.txt",
+      "sha256": "78241413df19d5ef35929613a4a84414850598a30ae0caa8d4703ff461456571",
+      "bytes": 1223,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/feature_list_full.txt",
+      "sha256": "c4c5a09b2dc400d4c49eea48ca1a4d65438c31529a8112f19a8a9f511d0fe985",
+      "bytes": 82775,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/feature_list_l2switch.txt",
+      "sha256": "9e19541e7125b23526ff3d8aa3d3733005996e6a543031208429e2aad2206898",
+      "bytes": 1928,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/features_boot_after_install.txt",
+      "sha256": "0e6776a8b50c4e232d425a53e1155cc89aae29856ecfd0c37da130c425dfb6d0",
+      "bytes": 92,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/image_digest.txt",
+      "sha256": "8fb3e8e6f1850fd77e9bb3f324ed46e9202f8791092b3d4e030b25fa09abf490",
+      "bytes": 356,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/java_version.txt",
+      "sha256": "8a710a5f14701a0b8dd97ae64ae9e2e7951078fe036190b0b59d37a51fb9ef7c",
+      "bytes": 205,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/karaf_boot.log",
+      "sha256": "50d922b6618786af82f5b1e8bc93b1f0802a7a4174b1e3553db3c5cf129a1272",
+      "bytes": 1720,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/karaf_java_process.txt",
+      "sha256": "dde5b1c4b3e9bbaa72c29f540ec0d37223a12731440a04bb355cb6b144f6ab7e",
+      "bytes": 2730,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/karaf_l2switch_init_log.txt",
+      "sha256": "94ebee8dfdebcc46b59bc345f72b14ad47e1497476a9d07ac0d48f66ac25ee37",
+      "bytes": 7450,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/karaf_log_full.txt",
+      "sha256": "538ba4b4a98e38cf8727379c4acb75067373cd3d9b71611d4586f3150ca10a74",
+      "bytes": 596346,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/karaf_tarball_sha256.txt",
+      "sha256": "cffb726381be80ac316ca83c879e28d0248cbc3e4d80b17500ebfce343a059d1",
+      "bytes": 323,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/of13_hello_probe.json",
+      "sha256": "805113c1576153366e37c1776929bc5fd0fca99ec0305312662e3ffd853bc52d",
+      "bytes": 471,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/of13_listener_ss.txt",
+      "sha256": "a8bbdda518fac824b7d0e8ec59dbba3f21e0dc4ac1f28e6ba6bbb051feb85547",
+      "bytes": 198,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/restconf_nbi_check.txt",
+      "sha256": "1b75df86edc0a1cac3fa41c2948ba944ab6ad6d94bcdf62ffc17a65375bb9c33",
+      "bytes": 318,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/sources/base_image_digest.txt",
+      "sha256": "3d2ed18bcb1b4904242f8eb2e817c1786d385ebe3992ff1c14cee982340996e3",
+      "bytes": 392,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/sources/dockerhub_opendaylight_tags.json",
+      "sha256": "794db23f09fa016e25a56fd1d06cbd02ccf9ac5fbd6e925a098688701ddfb74c",
+      "bytes": 9840,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/sources/features_l2switch_402.xml",
+      "sha256": "6991770e31b1db84d615ded44e5d0353f7c83018b7382e6627bafc9d1fff280d",
+      "bytes": 1987,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/sources/l2switch-config_yang.txt",
+      "sha256": "3fcaeff26a605d0722e94fc227a52461e429963186e06442472b2842e5b5130c",
+      "bytes": 1499,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/sources/nexus_head_0241.txt",
+      "sha256": "56e6a6eced36384a8d19734d3c4fec01db09b17581cf3394347d45d216bc3248",
+      "bytes": 878,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "evidence/sources/tarball_l2switch_files.txt",
+      "sha256": "40005fb22d9d2d8099995b3b437478276b37ab2e594b34eceb291b06fa7672bf",
+      "bytes": 6562,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
     },
     {
       "path": "inputs.json",
-      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "bytes": 3,
-      "description": "esqueleto inicial"
+      "sha256": "ff36a367c453efc477a9180cb27e866551de7ec2d5796c158700f8e043239696",
+      "bytes": 1376,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "install_log.md",
+      "sha256": "5c5843601a809073a1ded69be9672614f6983cdec96f7a01b661de74ba7c5d6d",
+      "bytes": 4668,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "loc.csv",
+      "sha256": "94376633aae580e2fc4cd21f141d4daf27268f7bd90000840a361b5902993adc",
+      "bytes": 211,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "reference_app/04-l2switch.xml.template",
+      "sha256": "267c34ef8f292dff5661892a6f2aede7d85a5702ffaa797dc6039dc359ed11c5",
+      "bytes": 1599,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "reference_app/README.md",
+      "sha256": "91351ad7561ae0f0160cd23aadc2728b2404e9615ded4af51413bde2e7fa1e1f",
+      "bytes": 3955,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
     },
     {
       "path": "references.bib",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
-      "description": "esqueleto inicial"
+      "sha256": "05cdfdc2bd84f62d1d10ce8fb3311d3f4cd1e9647f7997cd71a6e48e88ebf139",
+      "bytes": 3926,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
     },
     {
       "path": "report.md",
-      "sha256": "46d8d748d5ecb4bd4ba9a52dee02b6212c71722758fac6f66a5cb8ee710d2876",
-      "bytes": 414,
-      "description": "esqueleto inicial"
+      "sha256": "469548f6faa4f0dc6575b42f8161983bd2a17f962a921d5422fb8a32b6f74264",
+      "bytes": 16524,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "scripts/of13_hello_probe.py",
+      "sha256": "04eac4a419e85e8a1c4c0073087b5c4c4675d7d1727fe5ecd65d036604c491f2",
+      "bytes": 3073,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "smoke_test_results/README.md",
+      "sha256": "97f9919ad197ab3edadcd2f6e82064cba2868f0cef4decfdf778975a001ec9f8",
+      "bytes": 3116,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
+    },
+    {
+      "path": "tuning_log.md",
+      "sha256": "715ab55f1b6d0bc34f60b516ca55e124a8aef430a484884b92ce02078b992890",
+      "bytes": 1208,
+      "description": "entregable X5-OD v1.0 SUBMITTED"
     }
   ]
 }

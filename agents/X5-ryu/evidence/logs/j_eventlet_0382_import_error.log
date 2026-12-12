@@ -1,0 +1,11 @@
+Unable to find image 'python:3.7-slim' locally
+3.7-slim: Pulling from library/python
+Digest: sha256:b53f496ca43e5af6994f8e316cf03af31050bf7944e0e4a308ad86c001cf028b
+Status: Downloaded newer image for python:3.7-slim
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.7/site-packages/ryu/app/wsgi.py", line 109, in <module>
+    class _AlreadyHandledResponse(Response):
+  File "/usr/local/lib/python3.7/site-packages/ryu/app/wsgi.py", line 111, in _AlreadyHandledResponse
+    from eventlet.wsgi import ALREADY_HANDLED
+ImportError: cannot import name 'ALREADY_HANDLED' from 'eventlet.wsgi' (/usr/local/lib/python3.7/site-packages/eventlet/wsgi.py)

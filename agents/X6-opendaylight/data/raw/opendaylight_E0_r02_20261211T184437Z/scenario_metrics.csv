@@ -1,0 +1,5 @@
+run_id,metric,value,source
+opendaylight_E0_r02_20261211T184437Z,t_ready_s,0.001,time
+opendaylight_E0_r02_20261211T184437Z,rss_rest_mb,2.2,psutil
+opendaylight_E0_r02_20261211T184437Z,install_steps,26,logs
+opendaylight_E0_r02_20261211T184437Z,install_success,0,logs

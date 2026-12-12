@@ -1,0 +1,5 @@
+# comando: sh -c 'sleep 4; docker exec faucet python3 -c "import socket; s=socket.socket(); s.settimeout(3); print(s.connect_ex((\"127.0.0.1\", 6653)))"'
+# rc: 0
+# fecha: 2026-12-11T16:24:23Z
+
+0

@@ -1,0 +1,4 @@
+run_id,metric,value,source
+opendaylight_E7_r01_20261211T184442Z,log_errors_warning,0,logs
+opendaylight_E7_r01_20261211T184442Z,log_errors_error,0,logs
+opendaylight_E7_r01_20261211T184442Z,log_errors_critical,0,logs

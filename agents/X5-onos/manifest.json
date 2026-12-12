@@ -1,34 +1,94 @@
 {
   "files": [
     {
+      "path": "Dockerfile",
+      "sha256": "18ac411aaa97bddd037d493935d3c4dafdd00f023a46e91dfa4be39a07d99d8d",
+      "bytes": 809,
+      "description": "Dockerfile"
+    },
+    {
       "path": "claims.csv",
-      "sha256": "7d77543d4ab5caa92eaae77ac8c57714d0664cd842cfb31bda89aa4949dc74a6",
-      "bytes": 64,
+      "sha256": "55f0d19092bb963c077fd39a4fca278b08f111278266034244f248c1b160cdf2",
+      "bytes": 575,
       "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "e7b0db0f34a065fa8a1d8f080884337e495418d2a3559f29566fcca64035caa7",
+      "bytes": 697,
       "description": "commands.log"
     },
     {
+      "path": "evidence/cloc_stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "cloc_stderr.txt"
+    },
+    {
+      "path": "evidence/pull_final.log",
+      "sha256": "2d983e2f81a6d895c9e849f19bd856500f84ab7f7bea5fbf8103bfaaf9e1f83e",
+      "bytes": 596,
+      "description": "pull_final.log"
+    },
+    {
+      "path": "evidence/repo_digest_headers.txt",
+      "sha256": "b4147ed642760c514cb64dc45b3792de6280667a6e10c4608053d20ea23595ef",
+      "bytes": 449,
+      "description": "repo_digest_headers.txt"
+    },
+    {
       "path": "inputs.json",
-      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "bytes": 3,
+      "sha256": "ea7ef8a9cefa97e2f5a97208eaa9e2bd7e31a7244d4ce72d46907f1b9c9f8bdf",
+      "bytes": 1961,
       "description": "inputs.json"
     },
     {
+      "path": "install_log.md",
+      "sha256": "eb4314d03f8ac3ce934b2bacd830f1a5e61dad1e9c7cacc9519abeb97a5b06bc",
+      "bytes": 665,
+      "description": "install_log.md"
+    },
+    {
+      "path": "loc.csv",
+      "sha256": "eceac3fd529df87613a67092d0b7890b6a75957d22c82165edf83b3cc496a76d",
+      "bytes": 161,
+      "description": "loc.csv"
+    },
+    {
+      "path": "reference_app/README.md",
+      "sha256": "de12956ab8d1470bc4c82d50bfbf47ee24b39dec6fc06454b6e3cb7076f4086a",
+      "bytes": 2287,
+      "description": "README.md"
+    },
+    {
+      "path": "reference_app/activate_apps.sh",
+      "sha256": "0df495971318af1f6ce56fd9182d3cce665a22c0b205d9d330c97fdbcdf7cd07",
+      "bytes": 534,
+      "description": "activate_apps.sh"
+    },
+    {
       "path": "references.bib",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "91c186dd80b6d05f24aa454a4ea13b59b3942f2d5067baf23b8794b83ef20433",
+      "bytes": 3655,
       "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "87b1085fd7b38684e45a15911200d55a1d4db19f251966ba1c42f05690b5cd3a",
-      "bytes": 398,
+      "sha256": "2479b5a5f875de94bbf928583d28f926d205ff128ceb616ab4a9091c394359ae",
+      "bytes": 3160,
       "description": "report.md"
+    },
+    {
+      "path": "smoke_test_results/README.md",
+      "sha256": "af96f359ab4013a825553fdc2c114252243785cb4df80ffc741baf40b788cdbd",
+      "bytes": 2230,
+      "description": "README.md"
+    },
+    {
+      "path": "tuning_log.md",
+      "sha256": "2d90b48ac6b331b5e2b395f986fc0fa4344d33a484b63546ae0b52efdaf8d57a",
+      "bytes": 1548,
+      "description": "tuning_log.md"
     }
   ]
 }

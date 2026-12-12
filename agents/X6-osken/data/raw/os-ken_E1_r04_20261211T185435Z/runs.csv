@@ -1,0 +1,2 @@
+run_id,controller,scenario,repetition,param_n_switches,param_n_flows,param_mode,param_extra,started_at,ended_at,warmup_s,status,discard_reason,env_fingerprint
+os-ken_E1_r04_20261211T185435Z,os-ken,E1,4,5,,,,2026-12-11T18:54:36.866596Z,2026-12-11T18:54:41.072565Z,2,ok,,6fd445f89ff159cefbcd9283a6ac5ad592681f8d719b10ffce6599e55d927e11

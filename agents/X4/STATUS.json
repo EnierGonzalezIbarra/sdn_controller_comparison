@@ -1,8 +1,13 @@
 {
   "agent": "X4",
-  "state": "PENDING",
+  "state": "SUBMITTED",
   "version": "1.0",
-  "updated": "2026-12-11T02:15:29Z",
-  "blockers": [],
+  "updated": "2026-12-11T16:15:38Z",
+  "blockers": [
+    "Modo EXPLORATORY (D-008): sin aislamiento demostrado en esta máquina (pruebas de X3 FAIL 5/5); los resultados de X4 validan el instrumento, no la validez de mediciones de campaña; ninguna puerta G4/G5 puede apoyarse aquí.",
+    "Pendientes declarados de la ficha X4: schema.md propio, validation_report.md dedicado, pytest adicional contra contenedor docker real y pcap no sintético, generación E3 masiva, hooks por controlador (FA/ON/OD/TF) y campaign_runner (NO VERIFICADO, sin datos inventados).",
+    "Entorno de validación desviado del encargo de forma documentada: puerto 6653 ocupado por instancia ajena de otra sesión (pid 20614, no detenida) => validación en 46653 y sonda en 46654; dumpcap sin permiso de fichero en sandbox => pcaps via tshark -w -; Mininet E1 (fix stdout) no ejercitado en campaña real.",
+    "Dos fixes del arnés esperan decisión de M0 para el kit: capture.py decode-as para puertos != 6653 y orchestrator.py DEFAULT_LEASE con 4 parents (evidence/kit_diff.md, Diffs 2 y 4)."
+  ],
   "mode": "EXPLORATORY"
 }

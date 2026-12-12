@@ -1,0 +1,7 @@
+# Hashes de las configuraciones faucet_dpN.yaml generadas para E1 (script determinista scripts/gen_faucet_config.py)
+# generadas: 2026-12-11T15:38:06Z
+c880490e41d55f4b5c010ffa7ed288d25e1e1839c46b18cb1f9590fe6b8b8c53  data/processed/faucet_dp1.yaml
+91e1b243aceceaa8915e01de3ca269e2206cd3043a02a88790b3b78c206ceb1e  data/processed/faucet_dp2.yaml
+b5538c95831c017cd940f83820e87b59866e793a5f46f4ff5a1a340aa248fe5a  data/processed/faucet_dp3.yaml
+be475d7165be3bdf035f34e3441e464945bc8f23719833f809019396d781c406  data/processed/faucet_dp4.yaml
+b7fd5fd7a9363db86297c8e643ca984a6b9dee7e3cc5e09fbf2a206880224f12  data/processed/faucet_dp5.yaml

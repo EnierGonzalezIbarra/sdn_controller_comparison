@@ -1,0 +1,27 @@
+name: x5-ryu
+services:
+  ryu-sdn:
+    deploy:
+      resources:
+        limits:
+          cpus: 2
+          memory: "4294967296"
+    restart: "no"
+    container_name: ryu-sdn
+    environment:
+      RYU_HUB_TYPE: eventlet
+    image: ryu-sdn:4.34
+    init: true
+    networks:
+      default: null
+    build:
+      context: /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-ryu
+      dockerfile: Dockerfile
+    ports:
+      - mode: ingress
+        target: 6653
+        published: "6653"
+        protocol: tcp
+networks:
+  default:
+    name: x5-ryu_default

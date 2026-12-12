@@ -1,373 +1,490 @@
 {
-  "agent": "X8",
-  "generated_at": "2026-12-11T00:11:00Z",
-  "version": "1.1",
   "files": [
     {
       "path": "checklist_H.csv",
       "sha256": "5f5ec5d0e2cd114f3d009060d4042a356ed662e63353ee018ee340947b465bcd",
       "bytes": 8557,
-      "description": "Checklist operabilidad H: 30 celdas con evidencia"
+      "description": "checklist_H.csv"
     },
     {
       "path": "claims.csv",
-      "sha256": "6d9dc4d8a3715917af4b8acb58accfac9ef925d86599524296c3251e39330ae6",
-      "bytes": 6704,
-      "description": "27 afirmaciones C-X8-001..027 con evidencia"
+      "sha256": "372a78ec7ab6be9a98636350c4b8e1fd22ec0e6c117d1363fa8ac80bd0a5a8d1",
+      "bytes": 7100,
+      "description": "claims.csv"
     },
     {
       "path": "commands.log",
       "sha256": "f42c63207331f119d6ec5151433ffd780a834ec24ccc4b5a43bea3f41900af77",
       "bytes": 8739,
-      "description": "Bitácora cronológica de comandos y resultados"
+      "description": "commands.log"
     },
     {
       "path": "cve_history.csv",
       "sha256": "de1fa481b9266ec79cd33c0c321b4640e2c34d0c8f10e27b6b50b7b07c74b8e6",
       "bytes": 36758,
-      "description": "100 CVEs NVD filtrados con motivo de exclusión"
+      "description": "cve_history.csv"
     },
     {
       "path": "data/processed/cve_by_year.csv",
       "sha256": "e3c94e68c172704e803fde07e13bb3890e1f3f59fa97c40317e033fd28fa6c9a",
       "bytes": 147,
-      "description": "CVEs incluidos por proyecto y año"
+      "description": "cve_by_year.csv"
     },
     {
       "path": "data/processed/cve_counts_summary.csv",
       "sha256": "4af0b9b28cdad63038818025d152256e8d253135db371f191df567bf95b6b575",
       "bytes": 456,
-      "description": "Conteo NVD incluidos/excluidos por proyecto"
+      "description": "cve_counts_summary.csv"
     },
     {
       "path": "evidence/logs/validator_output.txt",
       "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
       "bytes": 3,
-      "description": "Salida final del validador (OK)"
+      "description": "validator_output.txt"
     },
     {
       "path": "evidence/nvd/faucet.json",
       "sha256": "0422af67a30826f4e1434b8f9e69bde4fdebe6fed073c609c04b36f4443dc690",
       "bytes": 58116,
-      "description": "Respuesta cruda NVD keywordSearch=faucet"
+      "description": "faucet.json"
     },
     {
       "path": "evidence/nvd/onos.json",
       "sha256": "d50f95ac08318f34d72b906156788e028a1ecd1a0fe7e58d79d4311cd7dd9cec",
       "bytes": 126975,
-      "description": "Respuesta cruda NVD keywordSearch=onos"
+      "description": "onos.json"
     },
     {
       "path": "evidence/nvd/opendaylight.json",
       "sha256": "6a90babd2e39a4ab541d3909d5b8925e22ec11a94336601badb12e60c779320f",
       "bytes": 82766,
-      "description": "Respuesta cruda NVD keywordSearch=opendaylight"
+      "description": "opendaylight.json"
     },
     {
       "path": "evidence/nvd/os-ken.json",
       "sha256": "1cf28df928a7c413d162e336b13d6c688f6236692c928452a769bf9437ffb190",
       "bytes": 146,
-      "description": "Respuesta cruda NVD keywordSearch=os-ken (0 resultados)"
+      "description": "os-ken.json"
     },
     {
       "path": "evidence/nvd/queries_log.txt",
       "sha256": "8198125ff61bcaefe1e20913c535af385db3731d5247e305d2f69cd01d4c664d",
       "bytes": 1011,
-      "description": "Log de 6 consultas NVD: query, fecha, HTTP"
+      "description": "queries_log.txt"
     },
     {
       "path": "evidence/nvd/ryu.json",
       "sha256": "04e27c1f8737d4700ee2a38e72d757499b27c2833cf313c388b85e4aa531450a",
       "bytes": 38795,
-      "description": "Respuesta cruda NVD keywordSearch=ryu"
+      "description": "ryu.json"
     },
     {
       "path": "evidence/nvd/teraflowsdn.json",
       "sha256": "3a8f7e6f717bff141a43a1c2c9c368f841da1b1b3e80711a7cdb4b123168f8cc",
       "bytes": 146,
-      "description": "Respuesta cruda NVD keywordSearch=teraflowsdn (0 resultados)"
+      "description": "teraflowsdn.json"
     },
     {
       "path": "evidence/sources/faucet_configuration.html",
       "sha256": "38dd6dea545b151fe77094398d8ca376406cb993b7499a7f240629636039a2f0",
       "bytes": 103867,
-      "description": "Faucet: referencia faucet.yaml y TLS ausente"
+      "description": "faucet_configuration.html"
     },
     {
       "path": "evidence/sources/faucet_index.html",
       "sha256": "72dca90bc1ba9dbc66115dccd653af4985c6b72960ad84ab2ca6d9671e30528b",
       "bytes": 15689,
-      "description": "Faucet: índice de documentación oficial"
+      "description": "faucet_index.html"
     },
     {
       "path": "evidence/sources/faucet_installation.html",
       "sha256": "ecd73614d84576d82752d178a95b304216ade60fe01c4b0d59889c7dc136e062",
       "bytes": 27512,
-      "description": "Faucet: guía de instalación como servicio"
+      "description": "faucet_installation.html"
     },
     {
       "path": "evidence/sources/faucet_monitoring.html",
       "sha256": "196917f59d985554b62762c01a42cb96f3a3f2ec2084cdadea0a6f8e21174b12",
       "bytes": 18397,
-      "description": "Faucet: métricas Prometheus nativas documentadas"
+      "description": "faucet_monitoring.html"
     },
     {
       "path": "evidence/sources/fetch_log.txt",
       "sha256": "1c2a9bdd712e70dcf881a4ff474af334b4cd2a60a81d59a18416e5814f560add",
       "bytes": 5472,
-      "description": "Log de descargas documentales con 3 timeouts"
+      "description": "fetch_log.txt"
     },
     {
       "path": "evidence/sources/odl_aaa_index.html",
       "sha256": "847cf4754adc53da515565334ed0a5d7bf83354e9da5b6439cd428dc2de63644",
       "bytes": 5538,
-      "description": "ODL: índice de documentación AAA"
+      "description": "odl_aaa_index.html"
     },
     {
       "path": "evidence/sources/odl_aaa_userguide.html",
       "sha256": "b638df35453e07756736a5ad24a5a989ea079d456243c63a51cd86a16f242201",
       "bytes": 140775,
-      "description": "ODL: guía AAA (realms, Shiro, CLI)"
+      "description": "odl_aaa_userguide.html"
     },
     {
       "path": "evidence/sources/odl_downloads.html",
       "sha256": "c46c4e8903f22a88eb8fbd8971eb0845ff68ed7f222b4d109d8afde0f710b133",
       "bytes": 13508,
-      "description": "ODL: página oficial de descargas Chromium"
+      "description": "odl_downloads.html"
     },
     {
       "path": "evidence/sources/odl_ofp_installation.html",
       "sha256": "3e9463408aa68b3495143de012df46cfde6a1f5a42788829bce8bac2f6751d18",
       "bytes": 7879,
-      "description": "ODL: instalación del OpenFlow Plugin"
+      "description": "odl_ofp_installation.html"
     },
     {
       "path": "evidence/sources/odl_ofp_operation.html",
       "sha256": "c12b3e36322d707fcefe5717174b46ae76c0a7b0548b3cdd2704c2a0ab1d92ed",
       "bytes": 118787,
-      "description": "ODL: operación OpenFlow Plugin con TLS"
+      "description": "odl_ofp_operation.html"
     },
     {
       "path": "evidence/sources/odl_ofplugin_index.html",
       "sha256": "01f4daac471c09e7ce27499e003b0b1ed6e1db90165e81280abca86ca9d225c1",
       "bytes": 7748,
-      "description": "ODL: índice de docs del OpenFlow Plugin"
+      "description": "odl_ofplugin_index.html"
     },
     {
       "path": "evidence/sources/odl_release_notes.html",
       "sha256": "a6c123e70ca1c21cba0d6e91d8e7cb7611b67da19417939b98cfa7ef70671916",
       "bytes": 13917,
-      "description": "ODL: índice de release notes Chromium"
+      "description": "odl_release_notes.html"
     },
     {
       "path": "evidence/sources/odl_upgrade_process.html",
       "sha256": "04301a13a15a7f4a0f0f97b7b6202f0bab7328bc4ab518b74b31b907f352c37e",
       "bytes": 50002,
-      "description": "ODL: upgrade oficial Vanadium→Chromium"
+      "description": "odl_upgrade_process.html"
     },
     {
       "path": "evidence/sources/onos_OpenFlowManagerImpl.java",
       "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
       "bytes": 14,
-      "description": "ONOS: fuente auxiliar consultada (404)"
+      "description": "onos_OpenFlowManagerImpl.java"
     },
     {
       "path": "evidence/sources/onos_docs_root.html",
       "sha256": "f34d54a9ec6d73d412843563f9db00700273abb1549f23f7183b6daf37a2ca17",
       "bytes": 22209,
-      "description": "ONOS: docs.onosproject.org (plataforma nueva)"
+      "description": "onos_docs_root.html"
     },
     {
       "path": "evidence/sources/onos_of_Controller.java",
       "sha256": "340b53304ef86de1672b71ed93b838a091dfcbb4a3c2a49e1cf1b8876605e06d",
       "bytes": 25865,
-      "description": "ONOS: TlsMode DISABLED/ENABLED/STRICT en código"
+      "description": "onos_of_Controller.java"
     },
     {
       "path": "evidence/sources/onos_ofp_docs.html",
       "sha256": "6d8771efaa8400c5c3b832991ca47f6f37ea2b738a6f92d1570276612821b8fa",
       "bytes": 24276,
-      "description": "ONOS: ruta docs provider OpenFlow (404)"
+      "description": "onos_ofp_docs.html"
     },
     {
       "path": "evidence/sources/onos_readme.md",
       "sha256": "cec5a3bdd97f55ffffc78e0cbf1011010a3874198d3e72f7fb578d61a05ecb31",
       "bytes": 4918,
-      "description": "ONOS: README con REST, CLI y credenciales"
+      "description": "onos_readme.md"
     },
     {
       "path": "evidence/sources/onos_tree.json",
       "sha256": "07fe9b7260c7f88ea1756d3f937d15fa198b184fd007c8628ccaccd618651e0b",
       "bytes": 4583337,
-      "description": "ONOS: árbol del repo (16.568 rutas) para netcfg/exporter"
+      "description": "onos_tree.json"
     },
     {
       "path": "evidence/sources/osken_admin.html",
       "sha256": "fc1ede097967482a01d42034df5e19573448f2c8583777bf3a31d8598cd5cebf",
       "bytes": 22758,
-      "description": "os-ken: índice de la guía de administradores"
+      "description": "osken_admin.html"
     },
     {
       "path": "evidence/sources/osken_app.html",
       "sha256": "d896ef668fa90fa9dcd1ca3ebd0242ee796c9037cdd52d658465d23f3af2dc93",
       "bytes": 23572,
-      "description": "os-ken: apps incluidas (solo os_ken.app.ofctl)"
+      "description": "osken_app.html"
     },
     {
       "path": "evidence/sources/osken_configuration.html",
       "sha256": "75783fc16e2904546d5369b313b4994352ff5cb05314412272b3821bedfba648",
       "bytes": 22783,
-      "description": "os-ken: índice de configuración"
+      "description": "osken_configuration.html"
     },
     {
       "path": "evidence/sources/osken_configuration_top.html",
       "sha256": "3c46187b22fd2a5d598b2dd7d3ddaf77d9ae3fffb5963e6a418eaee6e9c1ad15",
       "bytes": 23623,
-      "description": "os-ken: página configuración con enlace TLS"
+      "description": "osken_configuration_top.html"
     },
     {
       "path": "evidence/sources/osken_index.html",
       "sha256": "0fdf197d037d1e008f7205a2b510b8aad6f490f1098659ee3cbc5df273dc2044",
       "bytes": 24105,
-      "description": "os-ken: índice de la documentación oficial"
+      "description": "osken_index.html"
     },
     {
       "path": "evidence/sources/osken_releasenotes_2026_1.html",
       "sha256": "c7a8d542f766e1d16c9c6502caac12e20a1a69c58ad014256265fdedeafe598d",
       "bytes": 25300,
-      "description": "os-ken: release notes 2026.1 (CLI eliminadas)"
+      "description": "osken_releasenotes_2026_1.html"
     },
     {
       "path": "evidence/sources/osken_tls.html",
       "sha256": "2786d0019bc01b914240b6c00ee048cc936f87179a51e44cd184eae6622730f6",
       "bytes": 33230,
-      "description": "os-ken: Setup TLS Connection heredado de Ryu"
+      "description": "osken_tls.html"
     },
     {
       "path": "evidence/sources/ryu_app_manager.html",
       "sha256": "ee553079367944e07b1699d7c8de17a484d8ed43601108b5a631eaca49725879",
       "bytes": 2546,
-      "description": "Ryu: intento de ruta ryu_app_manager (404)"
+      "description": "ryu_app_manager.html"
     },
     {
       "path": "evidence/sources/ryu_configuration.html",
       "sha256": "a8323d0dce73c765adc8095280eb69ec114c1c88e6112e4dafff171d30bd9a9b",
       "bytes": 7718,
-      "description": "Ryu: índice de configuración (TLS)"
+      "description": "ryu_configuration.html"
     },
     {
       "path": "evidence/sources/ryu_docs_index.html",
       "sha256": "3880dd748093ce736e6985466921c502f0e570b0a49531faaaf07369220858f7",
       "bytes": 10576,
-      "description": "Ryu: índice readthedocs rev. d6cda4f4"
+      "description": "ryu_docs_index.html"
     },
     {
       "path": "evidence/sources/ryu_getting_started.html",
       "sha256": "7a605ac139e70ea86f6ce35d58f8f75614e1955bd3f898ff49d546d2a8ff0884",
       "bytes": 12688,
-      "description": "Ryu: getting started con ryu-manager y NOT MAINTAINED"
+      "description": "ryu_getting_started.html"
     },
     {
       "path": "evidence/sources/ryu_manager_man.html",
       "sha256": "7808aef570683a09dd82c7239656358475fdc742acdb23cd8dbfe42cd1280dbf",
       "bytes": 2546,
-      "description": "Ryu: intento de ruta man/ryu-manager (404)"
+      "description": "ryu_manager_man.html"
     },
     {
       "path": "evidence/sources/ryu_ofctl_rest.html",
       "sha256": "b7dec95dde2a6eeab0a00581519e1903e1f04bbb29b57a049f2d64ce0ac36d95",
       "bytes": 255979,
-      "description": "Ryu: NBI REST ofctl_rest sin auth declarada"
+      "description": "ryu_ofctl_rest.html"
     },
     {
       "path": "evidence/sources/ryu_readme.rst",
       "sha256": "f0ece643fb784b4b9ab4a5f1a99d79c04b8bc39b84e739b037572ce1a4264c9a",
       "bytes": 2245,
-      "description": "Ryu: README «NOT CURRENTLY MAINTAINED»"
+      "description": "ryu_readme.rst"
     },
     {
       "path": "evidence/sources/ryu_tls.html",
       "sha256": "e0d919c7296bac9d30b43e43fba739dafb42cb14d272d6efaa77cd395c8a89da",
       "bytes": 16964,
-      "description": "Ryu: Setup TLS Connection con ovs-pki"
+      "description": "ryu_tls.html"
     },
     {
       "path": "evidence/sources/tfs_deployment.html",
       "sha256": "5255abea6616ead2ac759b2f80d27ae9a95683dbbb24f8630692d5046856b6c0",
       "bytes": 92459,
-      "description": "TFS: guía de despliegue (prometheus/Grafana)"
+      "description": "tfs_deployment.html"
     },
     {
       "path": "evidence/sources/tfs_docs.html",
       "sha256": "1f9c6abe125367dc956943fafffdb749623964b7baf57af6176a60e53c4fada6",
       "bytes": 28359,
-      "description": "TFS: índice de documentación ETSI v8.0.0"
+      "description": "tfs_docs.html"
     },
     {
       "path": "evidence/sources/tfs_nbis.html",
       "sha256": "f634f39a25f2a4a0cb5c964138610eba6d3407b0f550b98289d73471c2695c3a",
       "bytes": 45859,
-      "description": "TFS: NBIs REST+gRPC sin auth declarada"
+      "description": "tfs_nbis.html"
     },
     {
       "path": "evidence/sources/tfs_sbis.html",
       "sha256": "3df365d5e7d77c89e91f6794fb75cafccf7e2b96eda674fa69360b5448dd8255",
       "bytes": 34939,
-      "description": "TFS: SBIs sin TLS OpenFlow declarado"
+      "description": "tfs_sbis.html"
     },
     {
       "path": "figures/cves_by_project_year.png",
       "sha256": "89ca099509bb2f6135ea745d2818ca7dfc6298a837187ef2475db34155e140ac",
       "bytes": 61373,
-      "description": "Figura barras CVEs por proyecto y año"
+      "description": "cves_by_project_year.png"
     },
     {
       "path": "figures/cves_by_project_year.svg",
       "sha256": "5e2f054973b35658ce3fb5be9dd7ac3c96a6ec00041959a53e2396b5d0b3d846",
       "bytes": 55049,
-      "description": "Figura SVG equivalente (metadatos matplotlib)"
+      "description": "cves_by_project_year.svg"
+    },
+    {
+      "path": "functional/grype_db_status.csv",
+      "sha256": "a9d1921084aa9c6ed91caefecc5b299d65f6b7865b1df0d173f66d11a9576214",
+      "bytes": 55,
+      "description": "grype_db_status.csv"
+    },
+    {
+      "path": "functional/grype_ryu-sdn_4.34.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "grype_ryu-sdn_4.34.err"
+    },
+    {
+      "path": "functional/grype_ryu-sdn_4.34.json",
+      "sha256": "f9ed63a7a13070384bd07494f09044f3be54de003afd3eb2c7d52e72aaa2887b",
+      "bytes": 4071256,
+      "description": "grype_ryu-sdn_4.34.json"
+    },
+    {
+      "path": "functional/grype_sdn-bench_odl_chromium-sr1.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "grype_sdn-bench_odl_chromium-sr1.err"
+    },
+    {
+      "path": "functional/grype_sdn-bench_odl_chromium-sr1.json",
+      "sha256": "a3122d245c6f710976a7a8ac6c929116a8dd34b3c4728c366b82518d07eca66d",
+      "bytes": 1198904,
+      "description": "grype_sdn-bench_odl_chromium-sr1.json"
+    },
+    {
+      "path": "functional/grype_sdn-cmp_faucet_1.10.12.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "grype_sdn-cmp_faucet_1.10.12.err"
+    },
+    {
+      "path": "functional/grype_sdn-cmp_faucet_1.10.12.json",
+      "sha256": "b6d4337a71817616504e187edebc449436aa7cb9d0ffad13e12636b94528029b",
+      "bytes": 1212673,
+      "description": "grype_sdn-cmp_faucet_1.10.12.json"
+    },
+    {
+      "path": "functional/grype_summary.csv",
+      "sha256": "8accb31bb16b68a174c49bfc6d8878e332bc367257b76a5b0e8006e888dc7c51",
+      "bytes": 266,
+      "description": "grype_summary.csv"
+    },
+    {
+      "path": "functional/grype_x5-osken_5.0.0.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "grype_x5-osken_5.0.0.err"
+    },
+    {
+      "path": "functional/grype_x5-osken_5.0.0.json",
+      "sha256": "8354d33d212a945e89e8b216f53d36985711f01bcd61e5c8fa22d5dced698975",
+      "bytes": 1310127,
+      "description": "grype_x5-osken_5.0.0.json"
+    },
+    {
+      "path": "functional/sbom_index.csv",
+      "sha256": "5066f6e3263b852246d07990b2be1828b1a4cddf72aa055932d1f6ef6c555955",
+      "bytes": 350,
+      "description": "sbom_index.csv"
+    },
+    {
+      "path": "functional/sbom_ryu-sdn_4.34.cdx.json",
+      "sha256": "2083fd1516c02c6a9b426e0def219e5ccf3657b7908246c4ab0dde1627765bbb",
+      "bytes": 1301864,
+      "description": "sbom_ryu-sdn_4.34.cdx.json"
+    },
+    {
+      "path": "functional/sbom_ryu-sdn_4.34.syft.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "sbom_ryu-sdn_4.34.syft.err"
+    },
+    {
+      "path": "functional/sbom_sdn-bench_odl_chromium-sr1.cdx.json",
+      "sha256": "40351c9aac276be44899888f91c6e2275b56076b5894837412592e9175fd48de",
+      "bytes": 5712160,
+      "description": "sbom_sdn-bench_odl_chromium-sr1.cdx.json"
+    },
+    {
+      "path": "functional/sbom_sdn-bench_odl_chromium-sr1.syft.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "sbom_sdn-bench_odl_chromium-sr1.syft.err"
+    },
+    {
+      "path": "functional/sbom_sdn-cmp_faucet_1.10.12.cdx.json",
+      "sha256": "8cd511ebec21fe1876d7b922ef2ecabb9b7aae906fde0c829c6ef02c1762e205",
+      "bytes": 1265296,
+      "description": "sbom_sdn-cmp_faucet_1.10.12.cdx.json"
+    },
+    {
+      "path": "functional/sbom_sdn-cmp_faucet_1.10.12.syft.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "sbom_sdn-cmp_faucet_1.10.12.syft.err"
+    },
+    {
+      "path": "functional/sbom_x5-osken_5.0.0.cdx.json",
+      "sha256": "d23b12ca6ef22cc2759660f30ac3bf47398b8ab542388da106c4d9cd1dd35f13",
+      "bytes": 1161083,
+      "description": "sbom_x5-osken_5.0.0.cdx.json"
+    },
+    {
+      "path": "functional/sbom_x5-osken_5.0.0.syft.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "description": "sbom_x5-osken_5.0.0.syft.err"
     },
     {
       "path": "inputs.json",
-      "sha256": "6bd1dc784553abbd795af5923ea75f349315ca2b777629429715aebebe81a609",
-      "bytes": 975,
-      "description": "Entradas externas con sha256 recalculado"
+      "sha256": "8e24da647bdb0ff8f6f8cf72ddd9d0cbe5485446dc965eff7aa02cbb7e756d31",
+      "bytes": 1164,
+      "description": "inputs.json"
     },
     {
       "path": "references.bib",
       "sha256": "dcc0ae387c67409193ecc0e54eb9bde28fafd0137a721ea4069a6101ec16e122",
       "bytes": 10701,
-      "description": "23 fuentes con x-tier, x-retrieved, x-method"
+      "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "6c5bdc9f2a6d3c2dd56d679ae340e3baede1419e5282216dca42b806502df904",
-      "bytes": 15416,
-      "description": "Informe del agente en 10 secciones"
+      "sha256": "4781e42e9354495ec779f4bdc53b464155044e9df898e56ea842118e60d774fc",
+      "bytes": 16952,
+      "description": "report.md"
     },
     {
       "path": "scripts/build_cve_history.py",
       "sha256": "37a8fe657254d8e8b4b8131274bfc158ec4b15c75a9fff6f27f29fe888085b4d",
       "bytes": 14517,
-      "description": "Aplica criterio F1-F6 como tabla de decisiones"
+      "description": "build_cve_history.py"
     },
     {
       "path": "scripts/plot_cves.py",
       "sha256": "2f08d32feaba9f7d650129483a4cbb3f4ce5de7a546b57f805dad69607f70fa3",
       "bytes": 2198,
-      "description": "Figura determinista desde cve_history.csv"
+      "description": "plot_cves.py"
     },
     {
       "path": "scripts/requirements.txt",
       "sha256": "6161f8be81afe920f610c351d56a2d494a60e750fa84fe368141d38b9b090323",
       "bytes": 83,
-      "description": "Dependencia matplotlib fijada para la figura"
+      "description": "requirements.txt"
+    },
+    {
+      "path": "scripts/sbom_grype.sh",
+      "sha256": "6fe8adfeb590f5ec017e8a9158251c3567d2a5a19ce189c54b003331da8ffc45",
+      "bytes": 1869,
+      "description": "sbom_grype.sh"
     },
     {
       "path": "security_notes.md",
       "sha256": "00260ad05a28c30f999ce4357a48ee1cd37df6131ae0c8132f420423b33332e7",
       "bytes": 16005,
-      "description": "Criterio pre-escrito y tabla TLS/NBI documental"
+      "description": "security_notes.md"
     }
   ]
 }

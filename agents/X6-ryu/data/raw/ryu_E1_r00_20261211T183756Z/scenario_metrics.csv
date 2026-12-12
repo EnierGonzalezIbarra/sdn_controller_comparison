@@ -1,0 +1,2 @@
+run_id,metric,value,source
+ryu_E1_r00_20261211T183756Z,t_all_switches_s,0.343,tshark

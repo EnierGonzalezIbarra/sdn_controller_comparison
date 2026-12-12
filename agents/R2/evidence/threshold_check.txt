@@ -1,0 +1,10 @@
+=== sha256 umbrales ===
+d4e61e57afa43fe60be383a9ddaa5962bc738f1d0010633db27a9e1d9712804d  agents/X3/evidence/isolation_threshold.md
+2652d41e0e1a6d28805c478955a41871f094f074dba71e93fc95bcfc1716ec82  agents/X3/evidence/isolation_quota_threshold.md
+=== .sha256 contents ===
+d4e61e57afa43fe60be383a9ddaa5962bc738f1d0010633db27a9e1d9712804d  agents/X3/evidence/isolation_threshold.md
+4485ca9f6c23fc216416a03b512808e7cc7fe5bdf161a4563c8660e9df6c78b9  testbed/provision/isolation_test.py
+c0dace771a419e042ca7a4fc721302e065b68bff61be5d7e6e69eb66bcab9d14  testbed/provision/isolation_quota_test.py
+=== FAIL cifras ===
+physical 21.61 False 5
+quota 39.831 False 3

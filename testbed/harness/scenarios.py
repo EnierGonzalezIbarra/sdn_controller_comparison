@@ -26,6 +26,10 @@ def _mn(ctx) -> Mininet:
 
 
 def _first_host(ctx, n_switches: int) -> tuple[str, str]:
+    # Con 2 hosts en el mismo switch (hosts_per_switch=2) también hay extremo a extremo,
+    # necesario para la config de referencia de Faucet (un solo dp_id).
+    if int(ctx.param("hosts_per_switch", 1)) >= 2:
+        return ("h1", "h2")
     return ("h1", "h2") if n_switches >= 2 else ("h1", "h1")
 
 
@@ -67,11 +71,17 @@ def e0(ctx) -> None:
     except Exception as e:                      # sin contenedor: se registra, no se simula
         ctx.notes["rss_rest_mb_error"] = f"{type(e).__name__}: {e}"
 
-    # install_steps e install_success salen de la bitácora «una línea por comando» de X5-C
+    # install_steps e install_success salen de la bitácora «una línea por comando» de X5-C.
+    # Solo cuentan las filas con forma <UTC>\t<comando>\t<rc> (los encabezados markdown no son comandos).
     log_path = ctx.param("install_log")
     if log_path:
+        import re
+        ts_re = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        rows = []
         with open(log_path, newline="", encoding="utf-8") as f:
-            rows = list(csv.reader(f, delimiter="\t"))
+            for row in csv.reader(f, delimiter="\t"):
+                if len(row) >= 3 and ts_re.match(row[0].strip()):
+                    rows.append(row)
         ctx.metric("install_steps", len(rows), "logs")
         ctx.metric("install_success", 1 if rows and rows[-1][1].startswith("LISTO") else 0, "logs")
 
@@ -115,15 +125,21 @@ def e2(ctx) -> None:
         h1, h2 = _first_host(ctx, int(ctx.param("n_switches", 2)))
         t0 = time.monotonic()
         if mode == "latency":
-            mn.cmd(h1, f"ping -c 30 -i 1.0 {h2} > /tmp/e2_latency.out 2>&1")
+            # -W 2 evita que un destino sin respuesta deje el CLI colgado indefinitely;
+            # n_pings/interval son parámetros de G3 (D-009), defaults del plan v1.
+            n = int(ctx.param("n_pings", 30))
+            iv = float(ctx.param("ping_interval", 1.0))
+            # SIN redirección: `> /tmp/...` en el CLI de Mininet se queda sin prompt
+            # (fallo real detectado en E2) y el arnés se bloquea. Se captura la salida.
+            out = mn.cmd(h1, f"ping -c {n} -i {iv} -W 2 {h2}")
         elif mode == "saturation":
-            mn.cmd(h1, f"ping -c 10000 -f -w {int(window)} {h2} > /tmp/e2_sat.out 2>&1")
+            out = mn.cmd(h1, f"ping -c 10000 -f -w {int(window)} {h2}")
         else:
             raise ValueError(f"modo E2 inválido: {mode}")
         elapsed = time.monotonic() - t0
         # El RATE fino viene del pcap (tshark); el conteo del host es una cota inferior auditable.
-        out = mn.cmd(h1, "grep -c 'bytes from' /tmp/e2_latency.out /tmp/e2_sat.out || true")
-        ctx.notes["e2_host_replies"] = out.strip()
+        replies = sum(1 for line in out.splitlines() if "bytes from" in line)
+        ctx.notes["e2_host_replies"] = str(replies)
         ctx.notes["window_s"] = round(elapsed, 3)
         ctx.metric("pkt_in_rate_pkt_s", round(int(out.strip().split(":")[-1] or 0) / max(elapsed, 1e-9), 3),
                    "tshark")

@@ -1,0 +1,5 @@
+run_id,metric,value,source
+ryu_E0_r00_20261211T183139Z,t_ready_s,0.001,time
+ryu_E0_r00_20261211T183139Z,rss_rest_mb,49.971,psutil
+ryu_E0_r00_20261211T183139Z,install_steps,26,logs
+ryu_E0_r00_20261211T183139Z,install_success,0,logs

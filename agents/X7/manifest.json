@@ -1,96 +1,130 @@
 {
-  "agent": "X7",
-  "generated": "2026-12-11T00:36:00Z",
   "files": [
     {
       "path": "analysis_plan.md",
       "sha256": "164eb9fc40dfaacc5fd48a864fe4c54a28030b599c3a25b26834968d80da3ebd",
       "bytes": 19821,
-      "description": "Pre-registro del análisis, firmado con sha256 en línea 1"
+      "description": "analysis_plan.md"
     },
     {
       "path": "claims.csv",
-      "sha256": "74fbcf1d02d6a3241a570dd17b1b7cc0334b7f7eebb4e9b04375129c514890ae",
-      "bytes": 4720,
-      "description": "Afirmaciones C-X7-nnn con evidencia"
+      "sha256": "d6fb499d696d8744981486bf6cf02fd14a8ae0d3e8532b6c93e9a1ceb70df698",
+      "bytes": 731,
+      "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "76ca0ac669c65c67ad9a428ed083f439ca8fc9e88c731b47f4db648f5a602d7d",
-      "bytes": 5233,
-      "description": "Bitácora de comandos con fecha y código de salida"
+      "sha256": "96892a562e70a9d503cf96b41db682b08b45b910e4eac08c9d9be02038c0a34c",
+      "bytes": 5294,
+      "description": "commands.log"
     },
     {
       "path": "evidence/logs/pytest_output.txt",
       "sha256": "712845aec6fc3297df13565913f9ee97b1709f8c4319d1fd422474ed008688bd",
       "bytes": 4958,
-      "description": "Salida de pytest: 20 passed"
+      "description": "pytest_output.txt"
     },
     {
       "path": "evidence/logs/skpost_check.txt",
       "sha256": "0e239250cf967adb9afcb697a61e3793c23cc0ca253085b0e6970fb7b6ab212e",
       "bytes": 415,
-      "description": ""
+      "description": "skpost_check.txt"
     },
     {
       "path": "evidence/logs/validator_output.txt",
       "sha256": "a12b7cb43c9d9134b5bb1b35e9096b66775d9e92e7611d1cc92b02edd6782a87",
       "bytes": 3,
-      "description": "Salida del validador del directorio: OK"
+      "description": "validator_output.txt"
+    },
+    {
+      "path": "figures/fig_rq1_summary_medians.png",
+      "sha256": "176255c9e481cf848521e4b2bbb6ff8a5cb2db847307269938e4399a17e81519",
+      "bytes": 56230,
+      "description": "fig_rq1_summary_medians.png"
+    },
+    {
+      "path": "figures/fig_rq1_summary_medians.svg",
+      "sha256": "5f8ed87c6ee09577b5b6f73b43a0339777b3afc38b94b0506fbc1e8e35820161",
+      "bytes": 44008,
+      "description": "fig_rq1_summary_medians.svg"
+    },
+    {
+      "path": "hypothesis_verdicts.md",
+      "sha256": "b22a903d960ffeabbc380952005ed323443ce2a13f43528b6d00c7d8b9630e88",
+      "bytes": 1249,
+      "description": "hypothesis_verdicts.md"
     },
     {
       "path": "inputs.json",
-      "sha256": "9e6253f444252445850e8ab32e7727091f597dbbb079372fae139523c9fc8e2c",
-      "bytes": 635,
-      "description": "Hashes de las entradas de solo lectura usadas"
+      "sha256": "ae47a7a8fb5ee1f08b5118e78bc695dc77d97cd7111eebfedec7918228e7f7a2",
+      "bytes": 1040,
+      "description": "inputs.json"
     },
     {
       "path": "references.bib",
       "sha256": "ac67d5ba453f4813fc95ce0ff91e4260cdd25e1895aa6eea7b564ba3d939150b",
       "bytes": 3189,
-      "description": "Fuentes verificadas localmente (sin citas no comprobadas)"
+      "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "040a2df6cf06c4265573731103f56f64b34f2592707740e0b7cd848d71957011",
-      "bytes": 9592,
-      "description": "Informe del agente (10 secciones del plan v2 §4)"
+      "sha256": "0ea3ee9361be8b52eb5eca44a857dea2dae666761e28a96a64374548842148b5",
+      "bytes": 3617,
+      "description": "report.md"
     },
     {
       "path": "schema_expected.md",
       "sha256": "5c21f83ac5ea3992bb47968f46059bac2cf8dda93fbc13dfece4d03622fab946",
       "bytes": 7790,
-      "description": "Contrato de esquema de datos esperado de X6/X4"
+      "description": "schema_expected.md"
+    },
+    {
+      "path": "scripts/analyze_exploratory.py",
+      "sha256": "cb0bbc58d9964d722c2745082039d49ec892930fcaa59c92a375efce9488e97d",
+      "bytes": 16966,
+      "description": "analyze_exploratory.py"
     },
     {
       "path": "scripts/build_manifest.py",
       "sha256": "dac4728052bb17ef36a1678bbe247516a22675299f416f2a133a9536c44bead2",
       "bytes": 2365,
-      "description": ""
+      "description": "build_manifest.py"
     },
     {
       "path": "scripts/figures.py",
       "sha256": "c2e344c2eaa4f23dfc0fbff290efe0ca32195bf45bf2e73dd3506c2ea23f9be7",
       "bytes": 11113,
-      "description": "Figuras por RQ desde DataFrames del esquema"
+      "description": "figures.py"
     },
     {
       "path": "scripts/requirements.txt",
       "sha256": "2e53da2f03ba0dcf8c8baf3cad1f99f59310dce66c3c36cab784e5f93e23491f",
       "bytes": 606,
-      "description": "Versiones fijadas; dependencias opcionales como comentario"
+      "description": "requirements.txt"
     },
     {
       "path": "scripts/stats.py",
       "sha256": "1b6b4b711db58e16c374083e2638cb7d70c3ecd5960dc8f2be9e71f61bd9bb0a",
       "bytes": 14769,
-      "description": "Funciones puras: bootstrap_ci, kruskal_dunn, cliffs_delta, fit_curve"
+      "description": "stats.py"
     },
     {
       "path": "scripts/test_stats.py",
       "sha256": "b0807dae3027104e56136f859663299e7db24a1213864eed08f522e4cbf22088",
       "bytes": 14676,
-      "description": "20 tests pytest con semilla fija"
+      "description": "test_stats.py"
+    },
+    {
+      "path": "tables/comparisons.json",
+      "sha256": "424d5bc503ff5a7627feeee61c7a31233faee9ac6ea91290982a3a4bfbe68c46",
+      "bytes": 12161,
+      "description": "comparisons.json"
+    },
+    {
+      "path": "tables/summaries.csv",
+      "sha256": "5cc58fc828bc10561b01ab3e81ccc38e9812189279c0e550debdb3a3aa6ea811",
+      "bytes": 4647,
+      "description": "summaries.csv"
     }
   ]
 }

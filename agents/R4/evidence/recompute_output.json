@@ -1,0 +1,77 @@
+{
+  "checks": [
+    [
+      "schema",
+      []
+    ],
+    [
+      "raw_completeness",
+      []
+    ],
+    [
+      "reconverge_median_faucet",
+      "OK"
+    ],
+    [
+      "reconverge_median_opendaylight",
+      "OK"
+    ],
+    [
+      "reconverge_median_os-ken",
+      "OK"
+    ],
+    [
+      "reconverge_median_ryu",
+      "OK"
+    ],
+    [
+      "discarded_count_X6-faucet",
+      "OK"
+    ],
+    [
+      "discarded_count_X6-ryu",
+      "OK"
+    ],
+    [
+      "discarded_count_X6-opendaylight",
+      "OK"
+    ],
+    [
+      "discarded_count_X6-osken",
+      "OK"
+    ]
+  ],
+  "errors": [],
+  "values": {
+    "reconverge_median_ms": {
+      "X6-faucet": {
+        "n": 5,
+        "median": 1006.4
+      },
+      "X6-ryu": {
+        "n": 4,
+        "median": 1009.95
+      },
+      "X6-opendaylight": {
+        "n": 5,
+        "median": 1006.4
+      },
+      "X6-osken": {
+        "n": 5,
+        "median": 1006.4
+      }
+    },
+    "packet_in_count": {
+      "X6-faucet": 0,
+      "X6-ryu": 119,
+      "X6-opendaylight": 0,
+      "X6-osken": 91
+    },
+    "discarded_rows": {
+      "X6-faucet": 6,
+      "X6-ryu": 8,
+      "X6-opendaylight": 5,
+      "X6-osken": 10
+    }
+  }
+}

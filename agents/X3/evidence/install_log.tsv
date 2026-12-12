@@ -45,3 +45,31 @@
 2026-12-11T14:24:01Z	DEBIAN_FRONTEND=noninteractive apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommended latexmk	0
 2026-12-11T14:24:01Z	pdflatex --version	0
 2026-12-11T14:24:01Z	/opt/arnes-venv/bin/python /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/collect_env.py --out /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/env_bootstrap.json	0
+2026-12-12T02:32:26Z	apt-get update -y	0
+2026-12-12T02:32:49Z	DEBIAN_FRONTEND=noninteractive apt-get install -y ethtool tcpdump tshark iperf3 sysstat cpufrequtils cloc openvswitch-switch openvswitch-common mininet	0
+2026-12-12T02:32:49Z	debconf-set-selections <<< 'tshark tshark/install-setuid boolean true' || true	0
+2026-12-12T02:32:49Z	docker --version	0
+2026-12-12T02:32:49Z	groupadd tshark	0
+2026-12-12T02:32:49Z	usermod -aG docker,tshark 'gonzalezibarraenier'	0
+2026-12-12T02:32:49Z	mkdir -p /var/run/openvswitch /var/log/openvswitch /etc/openvswitch	0
+2026-12-12T02:32:49Z	ovsdb-tool create /etc/openvswitch/conf.db /usr/share/openvswitch/vswitch.ovsschema	0
+2026-12-12T02:32:49Z	ovsdb-server --remote=punix:/var/run/openvswitch/db.sock --remote=ptcp:6640:127.0.0.1 --log-file=/var/log/openvswitch/ovsdb-server.log --pidfile=/var/run/openvswitch/ovsdb-server.pid --detach	0
+2026-12-12T02:32:49Z	ovs-vsctl --no-wait init	0
+2026-12-12T02:32:49Z	ovs-vswitchd --log-file=/var/log/openvswitch/ovs-vswitchd.log --pidfile=/var/run/openvswitch/ovs-vswitchd.pid --detach	0
+2026-12-12T02:32:49Z	ovs-vsctl set Open_vSwitch . other_config:datapath-type=netdev	0
+2026-12-12T02:32:49Z	ovs-vsctl --version	0
+2026-12-12T02:32:49Z	ovs-ofctl --version	0
+2026-12-12T02:32:49Z	mn --version	0
+2026-12-12T02:32:49Z	cpupower frequency-set -g performance	127
+2026-12-12T02:32:49Z	swapoff -a	0
+2026-12-12T02:32:54Z	python3 -m venv /opt/arnes-venv	0
+2026-12-12T02:33:11Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check -r /home/gonzalezibarraenier/sdn_controller_comparison/testbed/harness/requirements.txt	0
+2026-12-12T02:33:44Z	/opt/arnes-venv/bin/pip install --disable-pip-version-check pytest pyyaml scipy pandas matplotlib scikit-posthocs statsmodels	0
+2026-12-12T02:33:45Z	/opt/arnes-venv/bin/python -c 'import pandas,psutil,pytest,scipy,matplotlib; print("arnes python OK")'	0
+2026-12-12T02:33:49Z	curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin	0
+2026-12-12T02:33:55Z	curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin	0
+2026-12-12T02:33:55Z	syft version	0
+2026-12-12T02:33:55Z	grype version	0
+2026-12-12T02:36:24Z	DEBIAN_FRONTEND=noninteractive apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommended latexmk	0
+2026-12-12T02:36:24Z	pdflatex --version	0
+2026-12-12T02:36:26Z	/opt/arnes-venv/bin/python /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/collect_env.py --out /home/gonzalezibarraenier/sdn_controller_comparison/testbed/provision/env_bootstrap.json	0

@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/arnes-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/gonzalezibarraenier/sdn_controller_comparison/agents/R2/evidence/repro/harness
+collecting ... collected 12 items
+
+tests/test_harness.py::test_run_id_format_and_closed_labels PASSED       [  8%]
+tests/test_harness.py::test_applicability_tfs_no_e2 PASSED               [ 16%]
+tests/test_harness.py::test_validate_run_row_discards PASSED             [ 25%]
+tests/test_harness.py::test_metric_catalog_and_scenario_binding PASSED   [ 33%]
+tests/test_harness.py::test_tables_have_exact_contract_columns PASSED    [ 41%]
+tests/test_harness.py::test_pairing_matches_by_xid PASSED                [ 50%]
+tests/test_harness.py::test_pairing_unmatched_and_ambiguous PASSED       [ 58%]
+tests/test_harness.py::test_pairing_out_of_order_counted PASSED          [ 66%]
+tests/test_harness.py::test_synthetic_roundtrip_recovers_known_delay PASSED [ 75%]
+tests/test_harness.py::test_synthetic_controller_deterministic_delays PASSED [ 83%]
+tests/test_harness.py::test_tshark_capture_module_present PASSED         [ 91%]
+tests/test_harness.py::test_mininet_wrapper_present PASSED               [100%]
+
+============================== 12 passed in 1.77s ==============================

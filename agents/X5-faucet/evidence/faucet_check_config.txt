@@ -1,0 +1,99 @@
+# comando: docker run --rm --entrypoint check_faucet_config -v /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-faucet/reference_app/faucet.yaml:/etc/faucet/faucet.yaml:ro sdn-cmp/faucet:1.10.12 /etc/faucet/faucet.yaml
+# rc: 0
+# fecha: 2026-12-11T16:24:17Z
+
+['{\n'
+ '    "advertise_interval": 30,\n'
+ '    "arp_neighbor_timeout": 30,\n'
+ '    "cache_update_guard_time": 150,\n'
+ '    "combinatorial_port_flood": false,\n'
+ '    "cookie": 1524372928,\n'
+ '    "description": "switch-ref",\n'
+ '    "dot1x": {},\n'
+ '    "dp_id": 1,\n'
+ '    "drop_broadcast_source_address": true,\n'
+ '    "drop_spoofed_faucet_mac": true,\n'
+ '    "egress_pipeline": false,\n'
+ '    "fast_advertise_interval": 5,\n'
+ '    "faucet_dp_mac": "0e:00:00:00:00:01",\n'
+ '    "global_vlan": 0,\n'
+ '    "group_table": false,\n'
+ '    "hardware": "Open vSwitch",\n'
+ '    "high_priority": 9001,\n'
+ '    "highest_priority": 9099,\n'
+ '    "idle_dst": true,\n'
+ '    "ignore_learn_ins": 10,\n'
+ '    "interface_ranges": {},\n'
+ '    "interfaces": {\n'
+ '        "1": {\n'
+ '            "name": "h1-link",\n'
+ '            "native_vlan": "vlan-ref"\n'
+ '        },\n'
+ '        "2": {\n'
+ '            "name": "h2-link",\n'
+ '            "native_vlan": "vlan-ref"\n'
+ '        },\n'
+ '        "3": {\n'
+ '            "name": "h3-link",\n'
+ '            "native_vlan": "vlan-ref"\n'
+ '        },\n'
+ '        "4": {\n'
+ '            "name": "h4-link",\n'
+ '            "native_vlan": "vlan-ref"\n'
+ '        }\n'
+ '    },\n'
+ '    "lacp_timeout": 30,\n'
+ '    "learn_ban_timeout": 51,\n'
+ '    "learn_jitter": 51,\n'
+ '    "lldp_beacon": {},\n'
+ '    "low_priority": 9000,\n'
+ '    "lowest_priority": 0,\n'
+ '    "max_host_fib_retry_count": 10,\n'
+ '    "max_hosts_per_resolve_cycle": 5,\n'
+ '    "max_resolve_backoff_time": 64,\n'
+ '    "max_wildcard_table_size": 1280,\n'
+ '    "metrics_rate_limit_sec": 0,\n'
+ '    "min_wildcard_table_size": 32,\n'
+ '    "multi_out": true,\n'
+ '    "nd_neighbor_timeout": 30,\n'
+ '    "port_table_scale_factor": null,\n'
+ '    "priority_offset": 0,\n'
+ '    "proactive_learn_v4": true,\n'
+ '    "proactive_learn_v6": true,\n'
+ '    "stack": {\n'
+ '        "down_time_multiple": 3,\n'
+ '        "min_lacp_health": null,\n'
+ '        "min_stack_health": null,\n'
+ '        "route_learning": false\n'
+ '    },\n'
+ '    "strict_packet_in_cookie": true,\n'
+ '    "table_sizes": {},\n'
+ '    "timeout": 300,\n'
+ '    "use_classification": false,\n'
+ '    "use_idle_timeout": false\n'
+ '}']
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPublicKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:15: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPublicKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:77: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPrivateKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:78: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPrivateKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPublicKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:15: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPublicKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:77: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key: dsa.DSAPrivateKey
+/usr/local/lib/python3.11/site-packages/dns/dnssecalgs/dsa.py:78: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  key_cls = dsa.DSAPrivateKey
+/usr/local/lib/python3.11/site-packages/os_ken/lib/hub.py:160: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet

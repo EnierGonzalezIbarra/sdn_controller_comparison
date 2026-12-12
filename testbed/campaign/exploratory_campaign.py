@@ -40,12 +40,14 @@ LEASE_SH = HERE / "hw_lease.sh"
 EXPLORATORY_PARAMS = {
     "E0": [{}],
     "E1": [{"n_switches": 1}, {"n_switches": 5}],
-    "E2": [{"mode": "latency", "window_s": 10}, {"mode": "saturation", "window_s": 10}],
-    "E3": [{"n_flows": 1000, "n_switches": 2}],
-    "E4": [{"n_switches": 2, "down_s": 1.0}],
-    "E5": [{"n_switches": 2}],          # requiere restart_cmd; se omite si no se da
-    "E6": [{"mode": "reactive"}, {"mode": "proactive"}],
-    "E7": [{"duration_s": 60}],
+    "E2": [{"mode": "latency", "window_s": 10, "n_pings": 10, "ping_interval": 0.3, "n_switches": 1, "hosts_per_switch": 2},
+           {"mode": "saturation", "window_s": 10, "n_switches": 1, "hosts_per_switch": 2}],
+    "E3": [{"n_flows": 1000, "n_switches": 1, "hosts_per_switch": 2}],
+    "E4": [{"n_switches": 1, "hosts_per_switch": 2, "down_s": 1.0}],
+    "E5": [{"n_switches": 1, "hosts_per_switch": 2}],          # requiere restart_cmd; se omite si no se da
+    "E6": [{"mode": "reactive", "n_switches": 1, "hosts_per_switch": 2},
+           {"mode": "proactive", "n_switches": 1, "hosts_per_switch": 2}],
+    "E7": [{"duration_s": 60, "n_switches": 1, "hosts_per_switch": 2}],
     "E8": [{"concurrency": 4, "duration_s": 10}],   # requiere --e8-url
 }
 
@@ -159,8 +161,9 @@ def main() -> int:
             w = csv.writer(fo)
             w.writerow(header + ["mode"])
             for f in sorted((out / "data" / "raw").glob(f"*/{name}.csv")):
-                for r in list(csv.reader(f))[1:]:
-                    w.writerow(r + ["EXPLORATORY"])
+                with f.open(newline="", encoding="utf-8") as fi:
+                    for r in list(csv.reader(fi))[1:]:
+                        w.writerow(r + ["EXPLORATORY"])
     with (out / "discarded_runs.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["run_id", "scenario", "repetition", "status",
                                           "discard_reason", "duration_s"])

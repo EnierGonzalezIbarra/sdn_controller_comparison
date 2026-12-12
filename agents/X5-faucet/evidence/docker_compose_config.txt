@@ -1,0 +1,22 @@
+name: sdn-bench-x5fa
+services:
+  faucet:
+    profiles:
+      - faucet
+    restart: "no"
+    container_name: faucet
+    cpus: 2
+    cpuset: 0-1
+    image: sdn-cmp/faucet:1.10.12
+    mem_limit: "4294967296"
+    memswap_limit: "4294967296"
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-faucet/reference_app/faucet.yaml
+        target: /etc/faucet/faucet.yaml
+        read_only: true
+        bind: {}
+    build:
+      context: /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-faucet
+      dockerfile: Dockerfile

@@ -60,6 +60,11 @@ class Capture:
         fields = ["frame.number", "frame.time_epoch", "openflow_v4.type",
                   "openflow_v4.xid", "eth.src"]
         cmd = ["tshark", "-r", str(self.pcap), "-Y", "openflow_v4", "-T", "fields"]
+        if self.port not in (6653, 6633):
+            # El disector openflow solo está registrado en 6653/6633; con el puerto
+            # configurable de start() la extracción necesita el decode-as explícito
+            # (verificado: sin él, -Y openflow_v4 no decodifica ninguna trama).
+            cmd += ["-d", f"tcp.port=={self.port},openflow"]
         for f in fields:
             cmd += ["-e", f]
         res = subprocess.run(cmd, capture_output=True, text=True, check=True)

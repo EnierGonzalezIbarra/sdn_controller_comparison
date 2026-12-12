@@ -1,0 +1,1 @@
+TimeoutError: mininet no respondió en 60.0s a: h1 ping -i 1.0 -c 60 h2 > /tmp/e7.out 2>&1 & echo bg

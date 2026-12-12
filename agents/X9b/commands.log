@@ -1,0 +1,44 @@
+2026-12-11T18:27:38Z	python3 shared/tools/agentctl.py init X9b 'Evaluación desarrollabilidad B' --mode EXPLORATORY	0
+2026-12-11T18:27:38Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/install_log.md	0
+2026-12-11T18:27:38Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/loc.csv	0
+2026-12-11T18:27:38Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/reference_app/simple_switch_13.py	0
+2026-12-11T18:27:38Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/tuning_log.md	0
+2026-12-11T18:27:39Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/smoke_test_results/README.md	0
+2026-12-11T18:27:39Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/report.md	0
+2026-12-11T18:27:39Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/references.bib	0
+2026-12-11T18:27:39Z	python3 shared/tools/agentctl.py input X9b X5-ryu agents/X5-ryu/evidence/app_diff_vs_kit.patch	0
+2026-12-11T18:27:39Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/install_log.md	0
+2026-12-11T18:27:40Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/loc.csv	0
+2026-12-11T18:27:40Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/reference_app/simple_switch_13.py	0
+2026-12-11T18:27:40Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/tuning_log.md	0
+2026-12-11T18:27:40Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/smoke_test_results/README.md	0
+2026-12-11T18:27:40Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/report.md	0
+2026-12-11T18:27:41Z	python3 shared/tools/agentctl.py input X9b X5-osken agents/X5-osken/references.bib	0
+2026-12-11T18:27:41Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/install_log.md	0
+2026-12-11T18:27:41Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/loc.csv	0
+2026-12-11T18:27:41Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/reference_app/faucet.yaml	0
+2026-12-11T18:27:42Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/reference_app/README.md	0
+2026-12-11T18:27:42Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/tuning_log.md	0
+2026-12-11T18:27:42Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/smoke_test_results/README.md	0
+2026-12-11T18:27:42Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/report.md	0
+2026-12-11T18:27:43Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/references.bib	0
+2026-12-11T18:27:43Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/Dockerfile	0
+2026-12-11T18:27:43Z	python3 shared/tools/agentctl.py input X9b X5-faucet agents/X5-faucet/evidence/sources/dockerfile_faucet_1.10.12.txt	0
+2026-12-11T18:27:43Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/install_log.md	0
+2026-12-11T18:27:43Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/loc.csv	0
+2026-12-11T18:27:44Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/reference_app/04-l2switch.xml.template	0
+2026-12-11T18:27:44Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/reference_app/README.md	0
+2026-12-11T18:27:44Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/tuning_log.md	0
+2026-12-11T18:27:44Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/smoke_test_results/README.md	0
+2026-12-11T18:27:45Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/report.md	0
+2026-12-11T18:27:45Z	python3 shared/tools/agentctl.py input X9b X5-opendaylight agents/X5-opendaylight/references.bib	0
+2026-12-11T18:27:45Z	python3 shared/tools/agentctl.py input X9b X5-onos agents/X5-onos/STATUS.json	0
+2026-12-11T18:27:45Z	python3 shared/tools/agentctl.py input X9b X5-onos agents/X5-onos/report.md	0
+2026-12-11T18:27:46Z	python3 shared/tools/agentctl.py input X9b X5-onos agents/X5-onos/loc.csv	0
+2026-12-11T18:27:46Z	python3 shared/tools/agentctl.py input X9b X5-tfs agents/X5-tfs/STATUS.json	0
+2026-12-11T18:27:46Z	python3 shared/tools/agentctl.py input X9b X5-tfs agents/X5-tfs/install_log.md	0
+2026-12-11T18:27:47Z	python3 shared/tools/agentctl.py input X9b M0 shared/rubric.md	0
+2026-12-11T18:27:47Z	python3 shared/tools/agentctl.py input X9b M0 shared/decisions.md	0
+2026-12-11T18:27:57Z	python3 shared/tools/agentctl.py status X9b SUBMITTED	0
+2026-12-11T18:27:57Z	python3 shared/tools/agentctl.py manifest X9b	0
+2026-12-11T18:28:04Z	python3 -I shared/tools/validate_agent_dir.py agents/X9b	0

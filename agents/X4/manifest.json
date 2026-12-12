@@ -2,32 +2,188 @@
   "files": [
     {
       "path": "claims.csv",
-      "sha256": "7d77543d4ab5caa92eaae77ac8c57714d0664cd842cfb31bda89aa4949dc74a6",
-      "bytes": 64,
+      "sha256": "a210e3cc84ddf66f02187163d6d8c88c91b7fc87bad5bd83cfaee18a720f3025",
+      "bytes": 4776,
       "description": "claims.csv"
     },
     {
       "path": "commands.log",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "82e799e2bec7c02560a764507500fa4eeb55dc5b4380dca36fc13609fbaa9e7f",
+      "bytes": 2876,
       "description": "commands.log"
     },
     {
+      "path": "evidence/kit_diff.md",
+      "sha256": "cd2b871f15f7d0405755379fb3b9366b70519c68657829b97b1e22b1bb00e32c",
+      "bytes": 8219,
+      "description": "kit_diff.md"
+    },
+    {
+      "path": "evidence/logs/pytest_output.txt",
+      "sha256": "c62593129095e2eb1df9b7e468bbc8839dd18828d9e107657e3a3ea584de2bc1",
+      "bytes": 1358,
+      "description": "pytest_output.txt"
+    },
+    {
+      "path": "evidence/validation_report_tshark.json",
+      "sha256": "501ece953992c50ca0511367f184a86f021a413ff5519562aec5adc945f3b1fc",
+      "bytes": 813,
+      "description": "validation_report_tshark.json"
+    },
+    {
+      "path": "harness/.pytest_cache/.gitignore",
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      "bytes": 37,
+      "description": ".gitignore"
+    },
+    {
+      "path": "harness/.pytest_cache/CACHEDIR.TAG",
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      "bytes": 191,
+      "description": "CACHEDIR.TAG"
+    },
+    {
+      "path": "harness/.pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "bytes": 302,
+      "description": "README.md"
+    },
+    {
+      "path": "harness/.pytest_cache/v/cache/nodeids",
+      "sha256": "5ceedc9bcfdb58092490881844db00b564d67a69e5d66398c600aa5eb8b6e754",
+      "bytes": 772,
+      "description": "nodeids"
+    },
+    {
+      "path": "harness/__pycache__/pairing.cpython-312.pyc",
+      "sha256": "5688db024cdb2ec6ee814d3178098386a6bf3aa7f0d2708f06acb008791febff",
+      "bytes": 4611,
+      "description": "pairing.cpython-312.pyc"
+    },
+    {
+      "path": "harness/__pycache__/schema.cpython-312.pyc",
+      "sha256": "ce33c8b097d35336f86c096c8ee15ebb6ae159f748f012600ed777b42ecdda7f",
+      "bytes": 10287,
+      "description": "schema.cpython-312.pyc"
+    },
+    {
+      "path": "harness/__pycache__/synthetic_controller.cpython-312.pyc",
+      "sha256": "5a0e1c0f48b2fd8b3bc58b8655d79706d34c857a3425ec943ee9ecfae2ae1923",
+      "bytes": 8463,
+      "description": "synthetic_controller.cpython-312.pyc"
+    },
+    {
+      "path": "harness/__pycache__/synthetic_switch.cpython-312.pyc",
+      "sha256": "bb1b937a990e3d56abdc6a2b02e76938fb9cf9aa50a529ca561fc247d74797a1",
+      "bytes": 3980,
+      "description": "synthetic_switch.cpython-312.pyc"
+    },
+    {
+      "path": "harness/capture.py",
+      "sha256": "5eb5976d52155f3e6f7c3cb9f11b159a2671a75ee40d764b2d5dec9b905d1bf7",
+      "bytes": 4918,
+      "description": "capture.py"
+    },
+    {
+      "path": "harness/orchestrator.py",
+      "sha256": "d899a6796f69c9d99494c97afd5d94fd37a7124ee662e7e50aac3a87403050eb",
+      "bytes": 7634,
+      "description": "orchestrator.py"
+    },
+    {
+      "path": "harness/pairing.py",
+      "sha256": "b1dfec0783123d1e20c66ed6472bf54ddedd13ed8d8c0fe69c89ea2ab73da3c2",
+      "bytes": 3388,
+      "description": "pairing.py"
+    },
+    {
+      "path": "harness/requirements.txt",
+      "sha256": "afa7941ec0bcba5d6ff2c04dad5452f644ee47520dd78f6bb2b90426faf8594b",
+      "bytes": 174,
+      "description": "requirements.txt"
+    },
+    {
+      "path": "harness/run_scenario.py",
+      "sha256": "ff12796c7d27abcf7e13615f4ea957bf50e7043ad48329be3e47f22d764c34f1",
+      "bytes": 2264,
+      "description": "run_scenario.py"
+    },
+    {
+      "path": "harness/sampler.py",
+      "sha256": "5e2755b478fc8036f2270de425d48d82d02b3fc720addd6228a3e972677cbad1",
+      "bytes": 3343,
+      "description": "sampler.py"
+    },
+    {
+      "path": "harness/scenarios.py",
+      "sha256": "2c9d44b13e024ae6651d98472a1c9cea98fb9c2d1f8ab627b6e7f896c22bf461",
+      "bytes": 15756,
+      "description": "scenarios.py"
+    },
+    {
+      "path": "harness/schema.py",
+      "sha256": "20eaa84cfdb707c7d2a22c6a6d85a393b36386cfcfae1a5905f3b20fe55864ac",
+      "bytes": 7603,
+      "description": "schema.py"
+    },
+    {
+      "path": "harness/synthetic_controller.py",
+      "sha256": "265d3565c53fa703fc6f524c259ff4df736938be93e663af3545295da211f835",
+      "bytes": 5239,
+      "description": "synthetic_controller.py"
+    },
+    {
+      "path": "harness/synthetic_switch.py",
+      "sha256": "b3ce1b58c88aed3c64c8f676415b71ba52099706097b37c5435fc57dd933c5d5",
+      "bytes": 2948,
+      "description": "synthetic_switch.py"
+    },
+    {
+      "path": "harness/tests/__pycache__/test_harness.cpython-312-pytest-9.2.0.pyc",
+      "sha256": "901e29ef3c6fb4b2b33a85b53bb1c086357d5e6a5fa8acc86da1b80984aec128",
+      "bytes": 24846,
+      "description": "test_harness.cpython-312-pytest-9.2.0.pyc"
+    },
+    {
+      "path": "harness/tests/test_harness.py",
+      "sha256": "867d62547a00bdd5ed8d60c1eba1a220191873fba6c100964650e6d3bea74bf5",
+      "bytes": 6214,
+      "description": "test_harness.py"
+    },
+    {
+      "path": "harness/topology.py",
+      "sha256": "6e234b5ad4f5a75a7a7b8311ded9a206426778a17331b14127f590e74fa10c8e",
+      "bytes": 6314,
+      "description": "topology.py"
+    },
+    {
+      "path": "harness/validate_synthetic.py",
+      "sha256": "2d52714f92e5aff59c07f292599f7d6109f03aca201429754d7b58900a0b3067",
+      "bytes": 5194,
+      "description": "validate_synthetic.py"
+    },
+    {
       "path": "inputs.json",
-      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
-      "bytes": 3,
+      "sha256": "c355b9799b996c0e4b3f09a47f1e133eed9d0b77d74dc8be1d958de1649d3cd5",
+      "bytes": 3053,
       "description": "inputs.json"
     },
     {
+      "path": "provision/collect_env.py",
+      "sha256": "3543589068d35d7bdb7e39a6b0d6a4cc55c83d3177f3fee06bfbf855bdd4d20f",
+      "bytes": 4320,
+      "description": "collect_env.py"
+    },
+    {
       "path": "references.bib",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
+      "sha256": "5a8d109f7b79f5b591b17a79d628a751572877c94cdafaa4a8498b8373d4b689",
+      "bytes": 3250,
       "description": "references.bib"
     },
     {
       "path": "report.md",
-      "sha256": "b33fe56f56271c0b32f879d6673835389a630c029e55b730f59f4f2acd7ce80c",
-      "bytes": 395,
+      "sha256": "4a17c249c5920f55d83370d6c9990edb2bd2ae1714a9a1edf2d365b45c8a68b8",
+      "bytes": 21684,
       "description": "report.md"
     }
   ]

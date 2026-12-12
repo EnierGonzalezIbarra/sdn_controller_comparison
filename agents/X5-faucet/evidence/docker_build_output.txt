@@ -1,0 +1,672 @@
+# comando: docker build -t sdn-cmp/faucet:1.10.12 /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-faucet
+# rc: 0
+# fecha: 2026-12-11T16:24:13Z
+
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.85kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 80B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 CACHED
+
+#6 [2/3] RUN apt-get update     && apt-get install -y --no-install-recommends gcc libc6-dev     && pip install --no-cache-dir "faucet==1.10.12"     && pip show faucet | grep -q "Version: 1.10.12"     && faucet -V | grep -q "Faucet 1.10.12"     && apt-get purge -y --auto-remove gcc libc6-dev     && rm -rf /var/lib/apt/lists/*     && mkdir -p /var/log/faucet
+#6 0.421 Hit:1 http://deb.debian.org/debian trixie InRelease
+#6 0.421 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#6 0.440 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#6 0.459 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#6 0.764 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#6 0.765 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+#6 1.958 Fetched 10.1 MB in 2s (6312 kB/s)
+#6 1.958 Reading package lists...
+#6 2.996 Reading package lists...
+#6 3.983 Building dependency tree...
+#6 4.271 Reading state information...
+#6 4.708 The following additional packages will be installed:
+#6 4.709   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+#6 4.709   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-14 gcc-14-x86-64-linux-gnu
+#6 4.709   gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libc-bin libc-dev-bin
+#6 4.710   libc6 libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libgcc-14-dev libgomp1
+#6 4.710   libgprofng0 libhwasan0 libisl23 libitm1 libjansson4 liblsan0 libmpc3
+#6 4.712   libmpfr6 libquadmath0 libsframe1 libtsan2 libubsan1 linux-libc-dev
+#6 4.713   rpcsvc-proto
+#6 4.717 Suggested packages:
+#6 4.717   binutils-doc gprofng-gui binutils-gold cpp-doc gcc-14-locales cpp-14-doc
+#6 4.717   gcc-multilib make manpages-dev autoconf automake libtool flex bison gdb
+#6 4.717   gcc-doc gcc-14-multilib gcc-14-doc gdb-x86-64-linux-gnu libc-devtools
+#6 4.717   glibc-doc
+#6 4.717 Recommended packages:
+#6 4.717   manpages manpages-dev
+#6 4.892 The following NEW packages will be installed:
+#6 4.893   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+#6 4.893   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc gcc-14
+#6 4.893   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+#6 4.893   libc-dev-bin libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0 libctf0
+#6 4.893   libgcc-14-dev libgomp1 libgprofng0 libhwasan0 libisl23 libitm1 libjansson4
+#6 4.894   liblsan0 libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2 libubsan1
+#6 4.895   linux-libc-dev rpcsvc-proto
+#6 4.898 The following packages will be upgraded:
+#6 4.901   libc-bin libc6
+#6 4.968 2 upgraded, 36 newly installed, 0 to remove and 6 not upgraded.
+#6 4.968 Need to get 60.8 MB of archives.
+#6 4.968 After this operation, 217 MB of additional disk space will be used.
+#6 4.968 Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libc6 amd64 2.41-12+deb13u6 [2853 kB]
+#6 5.069 Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libc-bin amd64 2.41-12+deb13u6 [640 kB]
+#6 5.086 Get:3 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+#6 5.091 Get:4 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+#6 5.156 Get:5 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+#6 5.169 Get:6 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+#6 5.191 Get:7 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+#6 5.195 Get:8 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+#6 5.197 Get:9 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+#6 5.198 Get:10 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+#6 5.225 Get:11 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+#6 5.232 Get:12 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+#6 5.250 Get:13 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+#6 5.269 Get:14 http://deb.debian.org/debian trixie/main amd64 libmpc3 amd64 1.3.1-1+b3 [52.2 kB]
+#6 5.271 Get:15 http://deb.debian.org/debian trixie/main amd64 cpp-14-x86-64-linux-gnu amd64 14.2.0-19 [11.0 MB]
+#6 5.650 Get:16 http://deb.debian.org/debian trixie/main amd64 cpp-14 amd64 14.2.0-19 [1280 B]
+#6 5.650 Get:17 http://deb.debian.org/debian trixie/main amd64 cpp-x86-64-linux-gnu amd64 4:14.2.0-1 [4840 B]
+#6 5.652 Get:18 http://deb.debian.org/debian trixie/main amd64 cpp amd64 4:14.2.0-1 [1568 B]
+#6 5.652 Get:19 http://deb.debian.org/debian trixie/main amd64 libcc1-0 amd64 14.2.0-19 [42.8 kB]
+#6 5.653 Get:20 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+#6 5.655 Get:21 http://deb.debian.org/debian trixie/main amd64 libitm1 amd64 14.2.0-19 [26.0 kB]
+#6 5.656 Get:22 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+#6 5.656 Get:23 http://deb.debian.org/debian trixie/main amd64 libasan8 amd64 14.2.0-19 [2725 kB]
+#6 5.754 Get:24 http://deb.debian.org/debian trixie/main amd64 liblsan0 amd64 14.2.0-19 [1204 kB]
+#6 5.796 Get:25 http://deb.debian.org/debian trixie/main amd64 libtsan2 amd64 14.2.0-19 [2460 kB]
+#6 5.882 Get:26 http://deb.debian.org/debian trixie/main amd64 libubsan1 amd64 14.2.0-19 [1074 kB]
+#6 5.918 Get:27 http://deb.debian.org/debian trixie/main amd64 libhwasan0 amd64 14.2.0-19 [1488 kB]
+#6 5.968 Get:28 http://deb.debian.org/debian trixie/main amd64 libquadmath0 amd64 14.2.0-19 [145 kB]
+#6 5.972 Get:29 http://deb.debian.org/debian trixie/main amd64 libgcc-14-dev amd64 14.2.0-19 [2672 kB]
+#6 6.064 Get:30 http://deb.debian.org/debian trixie/main amd64 gcc-14-x86-64-linux-gnu amd64 14.2.0-19 [21.4 MB]
+#6 6.853 Get:31 http://deb.debian.org/debian trixie/main amd64 gcc-14 amd64 14.2.0-19 [540 kB]
+#6 6.877 Get:32 http://deb.debian.org/debian trixie/main amd64 gcc-x86-64-linux-gnu amd64 4:14.2.0-1 [1436 B]
+#6 6.879 Get:33 http://deb.debian.org/debian trixie/main amd64 gcc amd64 4:14.2.0-1 [5136 B]
+#6 6.879 Get:34 http://deb.debian.org/debian-security trixie-security/main amd64 libc-dev-bin amd64 2.41-12+deb13u6 [61.0 kB]
+#6 6.880 Get:35 http://deb.debian.org/debian-security trixie-security/main amd64 linux-libc-dev all 6.12.121-1 [3173 kB]
+#6 7.009 Get:36 http://deb.debian.org/debian trixie/main amd64 libcrypt-dev amd64 1:4.4.38-1 [119 kB]
+#6 7.016 Get:37 http://deb.debian.org/debian trixie/main amd64 rpcsvc-proto amd64 1.4.3-1 [63.3 kB]
+#6 7.018 Get:38 http://deb.debian.org/debian-security trixie-security/main amd64 libc6-dev amd64 2.41-12+deb13u6 [1993 kB]
+#6 7.351 debconf: unable to initialize frontend: Dialog
+#6 7.351 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 7.351 debconf: falling back to frontend: Readline
+#6 7.352 debconf: unable to initialize frontend: Readline
+#6 7.352 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 38.)
+#6 7.352 debconf: falling back to frontend: Teletype
+#6 7.360 debconf: unable to initialize frontend: Teletype
+#6 7.360 debconf: (This frontend requires a controlling tty.)
+#6 7.360 debconf: falling back to frontend: Noninteractive
+#6 9.677 Preconfiguring packages ...
+#6 9.767 Fetched 60.8 MB in 2s (28.0 MB/s)
+#6 9.813 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5657 files and directories currently installed.)
+#6 9.824 Preparing to unpack .../libc6_2.41-12+deb13u6_amd64.deb ...
+#6 9.940 debconf: unable to initialize frontend: Dialog
+#6 9.940 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 9.940 debconf: falling back to frontend: Readline
+#6 9.941 debconf: unable to initialize frontend: Readline
+#6 9.941 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#6 9.941 debconf: falling back to frontend: Teletype
+#6 9.948 debconf: unable to initialize frontend: Teletype
+#6 9.948 debconf: (This frontend requires a controlling tty.)
+#6 9.948 debconf: falling back to frontend: Noninteractive
+#6 10.02 Unpacking libc6:amd64 (2.41-12+deb13u6) over (2.41-12+deb13u5) ...
+#6 11.08 Setting up libc6:amd64 (2.41-12+deb13u6) ...
+#6 11.19 debconf: unable to initialize frontend: Dialog
+#6 11.19 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 11.19 debconf: falling back to frontend: Readline
+#6 11.19 debconf: unable to initialize frontend: Readline
+#6 11.19 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#6 11.19 debconf: falling back to frontend: Teletype
+#6 11.20 debconf: unable to initialize frontend: Teletype
+#6 11.20 debconf: (This frontend requires a controlling tty.)
+#6 11.20 debconf: falling back to frontend: Noninteractive
+#6 11.28 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5657 files and directories currently installed.)
+#6 11.30 Preparing to unpack .../libc-bin_2.41-12+deb13u6_amd64.deb ...
+#6 11.31 Unpacking libc-bin (2.41-12+deb13u6) over (2.41-12+deb13u5) ...
+#6 11.46 Setting up libc-bin (2.41-12+deb13u6) ...
+#6 11.54 Selecting previously unselected package libsframe1:amd64.
+#6 11.54 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5657 files and directories currently installed.)
+#6 11.55 Preparing to unpack .../00-libsframe1_2.44-3_amd64.deb ...
+#6 11.56 Unpacking libsframe1:amd64 (2.44-3) ...
+#6 11.60 Selecting previously unselected package binutils-common:amd64.
+#6 11.60 Preparing to unpack .../01-binutils-common_2.44-3_amd64.deb ...
+#6 11.60 Unpacking binutils-common:amd64 (2.44-3) ...
+#6 11.81 Selecting previously unselected package libbinutils:amd64.
+#6 11.81 Preparing to unpack .../02-libbinutils_2.44-3_amd64.deb ...
+#6 11.82 Unpacking libbinutils:amd64 (2.44-3) ...
+#6 11.90 Selecting previously unselected package libgprofng0:amd64.
+#6 11.90 Preparing to unpack .../03-libgprofng0_2.44-3_amd64.deb ...
+#6 11.90 Unpacking libgprofng0:amd64 (2.44-3) ...
+#6 12.00 Selecting previously unselected package libctf-nobfd0:amd64.
+#6 12.00 Preparing to unpack .../04-libctf-nobfd0_2.44-3_amd64.deb ...
+#6 12.01 Unpacking libctf-nobfd0:amd64 (2.44-3) ...
+#6 12.05 Selecting previously unselected package libctf0:amd64.
+#6 12.05 Preparing to unpack .../05-libctf0_2.44-3_amd64.deb ...
+#6 12.06 Unpacking libctf0:amd64 (2.44-3) ...
+#6 12.10 Selecting previously unselected package libjansson4:amd64.
+#6 12.10 Preparing to unpack .../06-libjansson4_2.14-2+b3_amd64.deb ...
+#6 12.11 Unpacking libjansson4:amd64 (2.14-2+b3) ...
+#6 12.14 Selecting previously unselected package binutils-x86-64-linux-gnu.
+#6 12.14 Preparing to unpack .../07-binutils-x86-64-linux-gnu_2.44-3_amd64.deb ...
+#6 12.15 Unpacking binutils-x86-64-linux-gnu (2.44-3) ...
+#6 12.28 Selecting previously unselected package binutils.
+#6 12.29 Preparing to unpack .../08-binutils_2.44-3_amd64.deb ...
+#6 12.29 Unpacking binutils (2.44-3) ...
+#6 12.36 Selecting previously unselected package libisl23:amd64.
+#6 12.36 Preparing to unpack .../09-libisl23_0.27-1_amd64.deb ...
+#6 12.36 Unpacking libisl23:amd64 (0.27-1) ...
+#6 12.45 Selecting previously unselected package libmpfr6:amd64.
+#6 12.45 Preparing to unpack .../10-libmpfr6_4.2.2-1_amd64.deb ...
+#6 12.45 Unpacking libmpfr6:amd64 (4.2.2-1) ...
+#6 12.51 Selecting previously unselected package libmpc3:amd64.
+#6 12.52 Preparing to unpack .../11-libmpc3_1.3.1-1+b3_amd64.deb ...
+#6 12.52 Unpacking libmpc3:amd64 (1.3.1-1+b3) ...
+#6 12.55 Selecting previously unselected package cpp-14-x86-64-linux-gnu.
+#6 12.56 Preparing to unpack .../12-cpp-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+#6 12.56 Unpacking cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+#6 13.29 Selecting previously unselected package cpp-14.
+#6 13.29 Preparing to unpack .../13-cpp-14_14.2.0-19_amd64.deb ...
+#6 13.30 Unpacking cpp-14 (14.2.0-19) ...
+#6 13.33 Selecting previously unselected package cpp-x86-64-linux-gnu.
+#6 13.33 Preparing to unpack .../14-cpp-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+#6 13.34 Unpacking cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+#6 13.38 Selecting previously unselected package cpp.
+#6 13.38 Preparing to unpack .../15-cpp_4%3a14.2.0-1_amd64.deb ...
+#6 13.39 Unpacking cpp (4:14.2.0-1) ...
+#6 13.43 Selecting previously unselected package libcc1-0:amd64.
+#6 13.43 Preparing to unpack .../16-libcc1-0_14.2.0-19_amd64.deb ...
+#6 13.44 Unpacking libcc1-0:amd64 (14.2.0-19) ...
+#6 13.48 Selecting previously unselected package libgomp1:amd64.
+#6 13.48 Preparing to unpack .../17-libgomp1_14.2.0-19_amd64.deb ...
+#6 13.48 Unpacking libgomp1:amd64 (14.2.0-19) ...
+#6 13.53 Selecting previously unselected package libitm1:amd64.
+#6 13.53 Preparing to unpack .../18-libitm1_14.2.0-19_amd64.deb ...
+#6 13.53 Unpacking libitm1:amd64 (14.2.0-19) ...
+#6 13.57 Selecting previously unselected package libatomic1:amd64.
+#6 13.57 Preparing to unpack .../19-libatomic1_14.2.0-19_amd64.deb ...
+#6 13.58 Unpacking libatomic1:amd64 (14.2.0-19) ...
+#6 13.61 Selecting previously unselected package libasan8:amd64.
+#6 13.62 Preparing to unpack .../20-libasan8_14.2.0-19_amd64.deb ...
+#6 13.62 Unpacking libasan8:amd64 (14.2.0-19) ...
+#6 13.86 Selecting previously unselected package liblsan0:amd64.
+#6 13.86 Preparing to unpack .../21-liblsan0_14.2.0-19_amd64.deb ...
+#6 13.86 Unpacking liblsan0:amd64 (14.2.0-19) ...
+#6 13.99 Selecting previously unselected package libtsan2:amd64.
+#6 13.99 Preparing to unpack .../22-libtsan2_14.2.0-19_amd64.deb ...
+#6 13.99 Unpacking libtsan2:amd64 (14.2.0-19) ...
+#6 14.21 Selecting previously unselected package libubsan1:amd64.
+#6 14.21 Preparing to unpack .../23-libubsan1_14.2.0-19_amd64.deb ...
+#6 14.22 Unpacking libubsan1:amd64 (14.2.0-19) ...
+#6 14.34 Selecting previously unselected package libhwasan0:amd64.
+#6 14.34 Preparing to unpack .../24-libhwasan0_14.2.0-19_amd64.deb ...
+#6 14.34 Unpacking libhwasan0:amd64 (14.2.0-19) ...
+#6 14.49 Selecting previously unselected package libquadmath0:amd64.
+#6 14.49 Preparing to unpack .../25-libquadmath0_14.2.0-19_amd64.deb ...
+#6 14.50 Unpacking libquadmath0:amd64 (14.2.0-19) ...
+#6 14.54 Selecting previously unselected package libgcc-14-dev:amd64.
+#6 14.54 Preparing to unpack .../26-libgcc-14-dev_14.2.0-19_amd64.deb ...
+#6 14.55 Unpacking libgcc-14-dev:amd64 (14.2.0-19) ...
+#6 14.78 Selecting previously unselected package gcc-14-x86-64-linux-gnu.
+#6 14.78 Preparing to unpack .../27-gcc-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+#6 14.78 Unpacking gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+#6 16.14 Selecting previously unselected package gcc-14.
+#6 16.14 Preparing to unpack .../28-gcc-14_14.2.0-19_amd64.deb ...
+#6 16.15 Unpacking gcc-14 (14.2.0-19) ...
+#6 16.19 Selecting previously unselected package gcc-x86-64-linux-gnu.
+#6 16.19 Preparing to unpack .../29-gcc-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+#6 16.20 Unpacking gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+#6 16.23 Selecting previously unselected package gcc.
+#6 16.24 Preparing to unpack .../30-gcc_4%3a14.2.0-1_amd64.deb ...
+#6 16.24 Unpacking gcc (4:14.2.0-1) ...
+#6 16.28 Selecting previously unselected package libc-dev-bin.
+#6 16.28 Preparing to unpack .../31-libc-dev-bin_2.41-12+deb13u6_amd64.deb ...
+#6 16.28 Unpacking libc-dev-bin (2.41-12+deb13u6) ...
+#6 16.33 Selecting previously unselected package linux-libc-dev.
+#6 16.33 Preparing to unpack .../32-linux-libc-dev_6.12.121-1_all.deb ...
+#6 16.34 Unpacking linux-libc-dev (6.12.121-1) ...
+#6 16.90 Selecting previously unselected package libcrypt-dev:amd64.
+#6 16.90 Preparing to unpack .../33-libcrypt-dev_1%3a4.4.38-1_amd64.deb ...
+#6 16.92 Unpacking libcrypt-dev:amd64 (1:4.4.38-1) ...
+#6 16.97 Selecting previously unselected package rpcsvc-proto.
+#6 16.97 Preparing to unpack .../34-rpcsvc-proto_1.4.3-1_amd64.deb ...
+#6 16.98 Unpacking rpcsvc-proto (1.4.3-1) ...
+#6 17.03 Selecting previously unselected package libc6-dev:amd64.
+#6 17.03 Preparing to unpack .../35-libc6-dev_2.41-12+deb13u6_amd64.deb ...
+#6 17.04 Unpacking libc6-dev:amd64 (2.41-12+deb13u6) ...
+#6 17.42 Setting up binutils-common:amd64 (2.44-3) ...
+#6 17.43 Setting up linux-libc-dev (6.12.121-1) ...
+#6 17.44 Setting up libctf-nobfd0:amd64 (2.44-3) ...
+#6 17.45 Setting up libgomp1:amd64 (14.2.0-19) ...
+#6 17.47 Setting up libsframe1:amd64 (2.44-3) ...
+#6 17.48 Setting up libjansson4:amd64 (2.14-2+b3) ...
+#6 17.49 Setting up rpcsvc-proto (1.4.3-1) ...
+#6 17.50 Setting up libmpfr6:amd64 (4.2.2-1) ...
+#6 17.51 Setting up libquadmath0:amd64 (14.2.0-19) ...
+#6 17.52 Setting up libmpc3:amd64 (1.3.1-1+b3) ...
+#6 17.53 Setting up libatomic1:amd64 (14.2.0-19) ...
+#6 17.54 Setting up libubsan1:amd64 (14.2.0-19) ...
+#6 17.55 Setting up libhwasan0:amd64 (14.2.0-19) ...
+#6 17.56 Setting up libcrypt-dev:amd64 (1:4.4.38-1) ...
+#6 17.58 Setting up libasan8:amd64 (14.2.0-19) ...
+#6 17.59 Setting up libtsan2:amd64 (14.2.0-19) ...
+#6 17.60 Setting up libbinutils:amd64 (2.44-3) ...
+#6 17.61 Setting up libisl23:amd64 (0.27-1) ...
+#6 17.62 Setting up libc-dev-bin (2.41-12+deb13u6) ...
+#6 17.63 Setting up libcc1-0:amd64 (14.2.0-19) ...
+#6 17.64 Setting up liblsan0:amd64 (14.2.0-19) ...
+#6 17.65 Setting up libitm1:amd64 (14.2.0-19) ...
+#6 17.66 Setting up libctf0:amd64 (2.44-3) ...
+#6 17.67 Setting up libgprofng0:amd64 (2.44-3) ...
+#6 17.68 Setting up cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+#6 17.69 Setting up cpp-14 (14.2.0-19) ...
+#6 17.70 Setting up libc6-dev:amd64 (2.41-12+deb13u6) ...
+#6 17.71 Setting up libgcc-14-dev:amd64 (14.2.0-19) ...
+#6 17.73 Setting up binutils-x86-64-linux-gnu (2.44-3) ...
+#6 17.74 Setting up cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+#6 17.75 Setting up binutils (2.44-3) ...
+#6 17.76 Setting up cpp (4:14.2.0-1) ...
+#6 17.78 Setting up gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+#6 17.79 Setting up gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+#6 17.81 Setting up gcc-14 (14.2.0-19) ...
+#6 17.82 Setting up gcc (4:14.2.0-1) ...
+#6 17.85 Processing triggers for libc-bin (2.41-12+deb13u6) ...
+#6 20.32 Collecting faucet==1.10.12
+#6 20.41   Downloading faucet-1.10.12.tar.gz (4.1 MB)
+#6 20.55      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 28.6 MB/s eta 0:00:00
+#6 20.76   Preparing metadata (setup.py): started
+#6 22.46   Preparing metadata (setup.py): finished with status 'done'
+#6 22.51 Collecting ncclient (from faucet==1.10.12)
+#6 22.52   Downloading ncclient-0.7.2-py3-none-any.whl.metadata (12 kB)
+#6 22.56 Collecting chewie==0.0.25 (from faucet==1.10.12)
+#6 22.58   Downloading chewie-0.0.25.tar.gz (118 kB)
+#6 22.58      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.3/118.3 kB 218.5 MB/s eta 0:00:00
+#6 22.62   Preparing metadata (setup.py): started
+#6 23.86   Preparing metadata (setup.py): finished with status 'done'
+#6 23.92 Collecting networkx>=1.9 (from faucet==1.10.12)
+#6 23.94   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+#6 24.00 Collecting pbr>=1.9 (from faucet==1.10.12)
+#6 24.02   Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+#6 24.06 Collecting prometheus_client==0.24.1 (from faucet==1.10.12)
+#6 24.08   Downloading prometheus_client-0.24.1-py3-none-any.whl.metadata (2.1 kB)
+#6 24.33 Collecting ruamel.yaml==0.18.16 (from faucet==1.10.12)
+#6 24.36   Downloading ruamel.yaml-0.18.16-py3-none-any.whl.metadata (25 kB)
+#6 24.41 Collecting os_ken==3.1.0 (from faucet==1.10.12)
+#6 24.43   Downloading os_ken-3.1.0-py3-none-any.whl.metadata (1.6 kB)
+#6 24.53 Collecting beka==0.4.2 (from faucet==1.10.12)
+#6 24.54   Downloading beka-0.4.2.tar.gz (28 kB)
+#6 24.56   Preparing metadata (setup.py): started
+#6 25.79   Preparing metadata (setup.py): finished with status 'done'
+#6 25.82 Collecting pytricia>=1.0.0 (from faucet==1.10.12)
+#6 25.84   Downloading pytricia-1.3.0.tar.gz (34 kB)
+#6 25.85   Preparing metadata (setup.py): started
+#6 26.11   Preparing metadata (setup.py): finished with status 'done'
+#6 26.16 Collecting eventlet>=0.33.3 (from beka==0.4.2->faucet==1.10.12)
+#6 26.18   Downloading eventlet-0.41.4-py3-none-any.whl.metadata (5.4 kB)
+#6 26.22 Collecting transitions (from chewie==0.0.25->faucet==1.10.12)
+#6 26.24   Downloading transitions-0.9.3-py2.py3-none-any.whl.metadata (97 kB)
+#6 26.24      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 230.2 MB/s eta 0:00:00
+#6 26.49 Collecting msgpack>=1.0.0 (from os_ken==3.1.0->faucet==1.10.12)
+#6 26.50   Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#6 26.55 Collecting netaddr>=0.7.18 (from os_ken==3.1.0->faucet==1.10.12)
+#6 26.56   Downloading netaddr-1.3.0-py3-none-any.whl.metadata (5.0 kB)
+#6 26.64 Collecting oslo.config>=5.1.0 (from os_ken==3.1.0->faucet==1.10.12)
+#6 26.65   Downloading oslo_config-10.8.1-py3-none-any.whl.metadata (2.5 kB)
+#6 26.70 Collecting ovs>=2.8.0 (from os_ken==3.1.0->faucet==1.10.12)
+#6 26.71   Downloading ovs-4.0.0.tar.gz (155 kB)
+#6 26.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.1/155.1 kB 132.4 MB/s eta 0:00:00
+#6 26.75   Installing build dependencies: started
+#6 29.24   Installing build dependencies: finished with status 'done'
+#6 29.24   Getting requirements to build wheel: started
+#6 29.53   Getting requirements to build wheel: finished with status 'done'
+#6 29.53   Preparing metadata (pyproject.toml): started
+#6 29.81   Preparing metadata (pyproject.toml): finished with status 'done'
+#6 29.82 Requirement already satisfied: packaging>=20.4 in /usr/local/lib/python3.11/site-packages (from os_ken==3.1.0->faucet==1.10.12) (26.4)
+#6 29.85 Collecting Routes>=2.3.1 (from os_ken==3.1.0->faucet==1.10.12)
+#6 29.87   Downloading Routes-2.5.1-py2.py3-none-any.whl.metadata (25 kB)
+#6 29.91 Collecting WebOb>=1.8.2 (from os_ken==3.1.0->faucet==1.10.12)
+#6 29.93   Downloading webob-1.8.11-py2.py3-none-any.whl.metadata (13 kB)
+#6 30.02 Collecting ruamel.yaml.clib>=0.2.7 (from ruamel.yaml==0.18.16->faucet==1.10.12)
+#6 30.04   Downloading ruamel_yaml_clib-0.2.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.5 kB)
+#6 30.51 Collecting lxml>=3.3.0 (from ncclient->faucet==1.10.12)
+#6 30.53   Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+#6 30.65 Collecting paramiko>=3.2.0 (from ncclient->faucet==1.10.12)
+#6 30.67   Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+#6 30.71 Requirement already satisfied: setuptools in /usr/local/lib/python3.11/site-packages (from pbr>=1.9->faucet==1.10.12) (79.0.1)
+#6 30.75 Collecting dnspython>=1.15.0 (from eventlet>=0.33.3->beka==0.4.2->faucet==1.10.12)
+#6 30.78   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+#6 31.06 Collecting greenlet>=1.0 (from eventlet>=0.33.3->beka==0.4.2->faucet==1.10.12)
+#6 31.08   Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#6 31.16 Collecting stevedore>=5.6.0 (from oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.18   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+#6 31.22 Collecting oslo.i18n>=3.15.3 (from oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.24   Downloading oslo_i18n-6.9.0-py3-none-any.whl.metadata (2.0 kB)
+#6 31.27 Collecting rfc3986>=1.2.0 (from oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.29   Downloading rfc3986-2.0.0-py2.py3-none-any.whl.metadata (6.6 kB)
+#6 31.38 Collecting PyYAML>=5.1 (from oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.40   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#6 31.46 Collecting requests>=2.18.0 (from oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.48   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#6 31.52 Collecting typing-extensions>=4.11.0 (from oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.54   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#6 31.59 Collecting sortedcontainers (from ovs>=2.8.0->os_ken==3.1.0->faucet==1.10.12)
+#6 31.60   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+#6 31.78 Collecting bcrypt>=3.2 (from paramiko>=3.2.0->ncclient->faucet==1.10.12)
+#6 31.79   Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+#6 32.20 Collecting cryptography>=3.3 (from paramiko>=3.2.0->ncclient->faucet==1.10.12)
+#6 32.22   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#6 32.26 Collecting invoke>=2.0 (from paramiko>=3.2.0->ncclient->faucet==1.10.12)
+#6 32.28   Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#6 32.33 Collecting pynacl>=1.5 (from paramiko>=3.2.0->ncclient->faucet==1.10.12)
+#6 32.35   Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+#6 32.40 Collecting six (from Routes>=2.3.1->os_ken==3.1.0->faucet==1.10.12)
+#6 32.42   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#6 32.45 Collecting repoze.lru>=0.3 (from Routes>=2.3.1->os_ken==3.1.0->faucet==1.10.12)
+#6 32.47   Downloading repoze_lru-0.8-py3-none-any.whl.metadata (1.8 kB)
+#6 32.86 Collecting cffi>=2.0.0 (from cryptography>=3.3->paramiko>=3.2.0->ncclient->faucet==1.10.12)
+#6 32.88   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#6 33.22 Collecting charset_normalizer<4,>=2 (from requests>=2.18.0->oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 33.24   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#6 33.24      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 197.2 MB/s eta 0:00:00
+#6 33.29 Collecting idna<4,>=2.5 (from requests>=2.18.0->oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 33.30   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#6 33.39 Collecting urllib3<3,>=1.26 (from requests>=2.18.0->oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 33.40   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#6 33.45 Collecting certifi>=2023.5.7 (from requests>=2.18.0->oslo.config>=5.1.0->os_ken==3.1.0->faucet==1.10.12)
+#6 33.47   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#6 33.56 Collecting pycparser (from cffi>=2.0.0->cryptography>=3.3->paramiko>=3.2.0->ncclient->faucet==1.10.12)
+#6 33.57   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#6 33.64 Downloading os_ken-3.1.0-py3-none-any.whl (2.0 MB)
+#6 33.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 31.4 MB/s eta 0:00:00
+#6 33.73 Downloading prometheus_client-0.24.1-py3-none-any.whl (64 kB)
+#6 33.73    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.1/64.1 kB 238.0 MB/s eta 0:00:00
+#6 33.75 Downloading ruamel.yaml-0.18.16-py3-none-any.whl (119 kB)
+#6 33.75    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.9/119.9 kB 144.7 MB/s eta 0:00:00
+#6 33.77 Downloading ncclient-0.7.2-py3-none-any.whl (95 kB)
+#6 33.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.6/95.6 kB 200.5 MB/s eta 0:00:00
+#6 33.79 Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+#6 33.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 24.3 MB/s eta 0:00:00
+#6 33.90 Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+#6 33.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 136.7/136.7 kB 87.6 MB/s eta 0:00:00
+#6 33.92 Downloading eventlet-0.41.4-py3-none-any.whl (365 kB)
+#6 33.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.3/365.3 kB 27.4 MB/s eta 0:00:00
+#6 33.95 Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+#6 34.18    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 24.0 MB/s eta 0:00:00
+#6 34.19 Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (480 kB)
+#6 34.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 480.2/480.2 kB 28.5 MB/s eta 0:00:00
+#6 34.23 Downloading netaddr-1.3.0-py3-none-any.whl (2.3 MB)
+#6 34.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 24.9 MB/s eta 0:00:00
+#6 34.34 Downloading oslo_config-10.8.1-py3-none-any.whl (145 kB)
+#6 34.35    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 145.0/145.0 kB 100.9 MB/s eta 0:00:00
+#6 34.37 Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+#6 34.37    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 211.6/211.6 kB 53.3 MB/s eta 0:00:00
+#6 34.39 Downloading Routes-2.5.1-py2.py3-none-any.whl (40 kB)
+#6 34.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.1/40.1 kB 181.2 MB/s eta 0:00:00
+#6 34.41 Downloading ruamel_yaml_clib-0.2.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (777 kB)
+#6 34.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 777.6/777.6 kB 27.5 MB/s eta 0:00:00
+#6 34.46 Downloading webob-1.8.11-py2.py3-none-any.whl (118 kB)
+#6 34.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.3/118.3 kB 115.5 MB/s eta 0:00:00
+#6 34.48 Downloading transitions-0.9.3-py2.py3-none-any.whl (112 kB)
+#6 34.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 112.8/112.8 kB 56.3 MB/s eta 0:00:00
+#6 34.51 Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+#6 34.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 265.3/265.3 kB 43.0 MB/s eta 0:00:00
+#6 34.53 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#6 34.73    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 26.0 MB/s eta 0:00:00
+#6 34.74 Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+#6 34.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 360.5/360.5 kB 27.5 MB/s eta 0:00:00
+#6 34.78 Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+#6 34.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 30.2 MB/s eta 0:00:00
+#6 34.82 Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+#6 34.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.0/161.0 kB 104.1 MB/s eta 0:00:00
+#6 34.84 Downloading oslo_i18n-6.9.0-py3-none-any.whl (47 kB)
+#6 34.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.8/47.8 kB 217.3 MB/s eta 0:00:00
+#6 34.86 Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+#6 34.92    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 27.0 MB/s eta 0:00:00
+#6 34.93 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#6 34.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 29.1 MB/s eta 0:00:00
+#6 34.98 Downloading repoze_lru-0.8-py3-none-any.whl (6.4 kB)
+#6 35.00 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#6 35.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 209.3 MB/s eta 0:00:00
+#6 35.02 Downloading rfc3986-2.0.0-py2.py3-none-any.whl (31 kB)
+#6 35.03 Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+#6 35.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.8/56.8 kB 191.2 MB/s eta 0:00:00
+#6 35.06 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#6 35.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 175.6 MB/s eta 0:00:00
+#6 35.08 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#6 35.09 Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+#6 35.11 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#6 35.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 216.9 MB/s eta 0:00:00
+#6 35.13 Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+#6 35.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 59.4 MB/s eta 0:00:00
+#6 35.16 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#6 35.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 49.2 MB/s eta 0:00:00
+#6 35.19 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#6 35.19    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 83.3 MB/s eta 0:00:00
+#6 35.21 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#6 35.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 138.5 MB/s eta 0:00:00
+#6 35.23 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#6 35.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 172.9 MB/s eta 0:00:00
+#6 35.39 Building wheels for collected packages: faucet, beka, chewie, pytricia, ovs
+#6 35.39   Building wheel for faucet (setup.py): started
+#6 35.87   Building wheel for faucet (setup.py): finished with status 'done'
+#6 35.87   Created wheel for faucet: filename=faucet-1.10.12-py3-none-any.whl size=196365 sha256=51f6f86c097e91aac8c58daab88fa0b64496030de0cc092140286d4c95a6770f
+#6 35.87   Stored in directory: /tmp/pip-ephem-wheel-cache-msqbqmfi/wheels/00/1a/69/9a567d670dd992fa88e02728dba8998ae8f040ea33b0d0c250
+#6 35.87   Building wheel for beka (setup.py): started
+#6 36.25   Building wheel for beka (setup.py): finished with status 'done'
+#6 36.25   Created wheel for beka: filename=beka-0.4.2-py3-none-any.whl size=18516 sha256=114d2b79d8879a1aff7e1d79c2533ebf9cf291b47dd508ddf1f4cd4d5de85d25
+#6 36.25   Stored in directory: /tmp/pip-ephem-wheel-cache-msqbqmfi/wheels/39/13/41/ceb9854844def8143eae18f4efe7aa0c0dac42f868f8d5578f
+#6 36.25   Building wheel for chewie (setup.py): started
+#6 36.64   Building wheel for chewie (setup.py): finished with status 'done'
+#6 36.65   Created wheel for chewie: filename=chewie-0.0.25-py3-none-any.whl size=44460 sha256=7c16e2053f46d9c9c16aa95f603f16f7a64ca04ea31527dbf6b4d55b3dbb3610
+#6 36.65   Stored in directory: /tmp/pip-ephem-wheel-cache-msqbqmfi/wheels/54/fb/d8/7d2b68ecbd3d43f9fabc940c1c8b256297f8ac2d76a800ef88
+#6 36.65   Building wheel for pytricia (setup.py): started
+#6 38.24   Building wheel for pytricia (setup.py): finished with status 'done'
+#6 38.24   Created wheel for pytricia: filename=pytricia-1.3.0-cp311-cp311-linux_x86_64.whl size=66855 sha256=80d4964e4e0c580dfa7f7f5b21c3440faaabacc702adc9b03241e91a9920c4b3
+#6 38.25   Stored in directory: /tmp/pip-ephem-wheel-cache-msqbqmfi/wheels/85/36/81/47465532a225a116da1ed6d9700980d7804800f5286d08f64c
+#6 38.25   Building wheel for ovs (pyproject.toml): started
+#6 38.77   Building wheel for ovs (pyproject.toml): finished with status 'done'
+#6 38.77   Created wheel for ovs: filename=ovs-4.0.0-py3-none-any.whl size=183282 sha256=949006a544c085c36075dd0c34052453c5825c5105784d8192f915cadf9b8c3a
+#6 38.77   Stored in directory: /tmp/pip-ephem-wheel-cache-msqbqmfi/wheels/e4/9c/aa/6dabe39c3736f5166142a463f60ca42351aed01a159b937923
+#6 38.77 Successfully built faucet beka chewie pytricia ovs
+#6 39.06 Installing collected packages: sortedcontainers, pytricia, WebOb, urllib3, typing-extensions, stevedore, six, ruamel.yaml.clib, rfc3986, repoze.lru, PyYAML, pycparser, prometheus_client, pbr, ovs, networkx, netaddr, msgpack, lxml, invoke, idna, greenlet, dnspython, charset_normalizer, certifi, bcrypt, transitions, ruamel.yaml, Routes, requests, oslo.i18n, eventlet, cffi, pynacl, oslo.config, cryptography, chewie, beka, paramiko, ncclient, os_ken, faucet
+#6 46.81 Successfully installed PyYAML-6.0.4 Routes-2.5.1 WebOb-1.8.11 bcrypt-5.1.0 beka-0.4.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 chewie-0.0.25 cryptography-51.0.1 dnspython-2.9.2 eventlet-0.41.4 faucet-1.10.12 greenlet-3.5.6 idna-3.22 invoke-3.0.3 lxml-6.2.1 msgpack-1.2.4 ncclient-0.7.2 netaddr-1.3.0 networkx-3.6.1 os_ken-3.1.0 oslo.config-10.8.1 oslo.i18n-6.9.0 ovs-4.0.0 paramiko-5.1.0 pbr-7.1.3 prometheus_client-0.24.1 pycparser-3.12 pynacl-1.6.2 pytricia-1.3.0 repoze.lru-0.8 requests-2.34.2 rfc3986-2.0.0 ruamel.yaml-0.18.16 ruamel.yaml.clib-0.2.15 six-1.17.0 sortedcontainers-2.4.0 stevedore-5.10.0 transitions-0.9.3 typing-extensions-4.16.0 urllib3-2.8.0
+#6 46.81 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#6 46.96 
+#6 46.96 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#6 46.96 [notice] To update, run: pip install --upgrade pip
+#6 48.65 ERROR: Pipe to stdout was broken
+#6 48.66 Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+#6 48.66 BrokenPipeError: [Errno 32] Broken pipe
+#6 48.85 Reading package lists...
+#6 49.81 Building dependency tree...
+#6 50.08 Reading state information...
+#6 50.52 The following packages will be REMOVED:
+#6 50.53   binutils* binutils-common* binutils-x86-64-linux-gnu* cpp* cpp-14*
+#6 50.53   cpp-14-x86-64-linux-gnu* cpp-x86-64-linux-gnu* gcc* gcc-14*
+#6 50.53   gcc-14-x86-64-linux-gnu* gcc-x86-64-linux-gnu* libasan8* libatomic1*
+#6 50.53   libbinutils* libc-dev-bin* libc6-dev* libcc1-0* libcrypt-dev* libctf-nobfd0*
+#6 50.53   libctf0* libgcc-14-dev* libgomp1* libgprofng0* libhwasan0* libisl23*
+#6 50.53   libitm1* libjansson4* liblsan0* libmpc3* libmpfr6* libquadmath0* libsframe1*
+#6 50.53   libtsan2* libubsan1* linux-libc-dev* rpcsvc-proto*
+#6 50.91 0 upgraded, 0 newly installed, 36 to remove and 6 not upgraded.
+#6 50.91 After this operation, 217 MB disk space will be freed.
+#6 50.93 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 9708 files and directories currently installed.)
+#6 50.94 Removing gcc (4:14.2.0-1) ...
+#6 50.99 Removing gcc-14 (14.2.0-19) ...
+#6 51.03 Removing binutils (2.44-3) ...
+#6 51.05 Removing libgprofng0:amd64 (2.44-3) ...
+#6 51.09 Removing gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+#6 51.13 Removing gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+#6 51.17 Removing binutils-x86-64-linux-gnu (2.44-3) ...
+#6 51.22 Removing libctf0:amd64 (2.44-3) ...
+#6 51.25 Removing libbinutils:amd64 (2.44-3) ...
+#6 51.28 Removing binutils-common:amd64 (2.44-3) ...
+#6 51.31 Removing cpp (4:14.2.0-1) ...
+#6 51.35 Removing cpp-14 (14.2.0-19) ...
+#6 51.39 Removing cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+#6 51.43 Removing cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+#6 51.47 Removing libgcc-14-dev:amd64 (14.2.0-19) ...
+#6 51.52 Removing libasan8:amd64 (14.2.0-19) ...
+#6 51.55 Removing libatomic1:amd64 (14.2.0-19) ...
+#6 51.59 Removing libc6-dev:amd64 (2.41-12+deb13u6) ...
+#6 51.64 Removing libc-dev-bin (2.41-12+deb13u6) ...
+#6 51.68 Removing libcc1-0:amd64 (14.2.0-19) ...
+#6 51.71 Removing libcrypt-dev:amd64 (1:4.4.38-1) ...
+#6 51.75 Removing libctf-nobfd0:amd64 (2.44-3) ...
+#6 51.79 Removing libgomp1:amd64 (14.2.0-19) ...
+#6 51.82 Removing libhwasan0:amd64 (14.2.0-19) ...
+#6 51.86 Removing libisl23:amd64 (0.27-1) ...
+#6 51.89 Removing libitm1:amd64 (14.2.0-19) ...
+#6 51.92 Removing libjansson4:amd64 (2.14-2+b3) ...
+#6 51.95 Removing liblsan0:amd64 (14.2.0-19) ...
+#6 51.99 Removing libmpc3:amd64 (1.3.1-1+b3) ...
+#6 52.02 Removing libmpfr6:amd64 (4.2.2-1) ...
+#6 52.05 Removing libquadmath0:amd64 (14.2.0-19) ...
+#6 52.09 Removing libsframe1:amd64 (2.44-3) ...
+#6 52.12 Removing libtsan2:amd64 (14.2.0-19) ...
+#6 52.16 Removing libubsan1:amd64 (14.2.0-19) ...
+#6 52.19 Removing linux-libc-dev (6.12.121-1) ...
+#6 52.32 Removing rpcsvc-proto (1.4.3-1) ...
+#6 52.38 Processing triggers for libc-bin (2.41-12+deb13u6) ...
+#6 52.44 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5658 files and directories currently installed.)
+#6 52.45 Purging configuration files for binutils-common:amd64 (2.44-3) ...
+#6 52.47 Purging configuration files for binutils (2.44-3) ...
+#6 52.50 Purging configuration files for libcrypt-dev:amd64 (1:4.4.38-1) ...
+#6 52.53 Purging configuration files for cpp (4:14.2.0-1) ...
+#6 DONE 53.4s
+
+#7 [3/3] COPY reference_app/faucet.yaml /etc/faucet/faucet.yaml
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 8.7s done
+#8 exporting manifest sha256:6f9f9d4a4d9b9f1173a258e74d688b5588b87bc7dd287edb68741b729a39dd22 0.0s done
+#8 exporting config sha256:08ff6b791a7f1f12503bb35f531cbb8277faecb0b99c20c37f55403414e5ca65 0.0s done
+#8 exporting attestation manifest sha256:a3754844ba45f163760f33f58c05147cb90031b8d32b4a2c0061e9b51926e02f 0.0s done
+#8 exporting manifest list sha256:7b4e639bd7ebe84f7e441d207b3eff020e5b6f230d82313d06dbc784dc10ccf0 0.0s done
+#8 naming to docker.io/sdn-cmp/faucet:1.10.12 done
+#8 unpacking to docker.io/sdn-cmp/faucet:1.10.12
+#8 unpacking to docker.io/sdn-cmp/faucet:1.10.12 3.3s done
+#8 DONE 12.1s

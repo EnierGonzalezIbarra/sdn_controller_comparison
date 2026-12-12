@@ -16,8 +16,12 @@ RUN pip install --no-cache-dir "os-ken==${OSKEN_VERSION}"
 RUN pip show os-ken | grep -q "Version: ${OSKEN_VERSION}"
 
 COPY reference_app/simple_switch_13.py /apps/osken_app/simple_switch_13.py
+COPY scripts/osken_launch.py /apps/osken_launch.py
 
-# os-ken 5.0.0 eliminó las CLI `osken`/`osken-manager`: lanzamiento por módulo (RB-06 §1).
+# CORRECCIÓN 5.0.0 (RB-06 §1, anotada en install_log.md): os-ken 5.0.0 eliminó el lanzador.
+# Ni las CLI (`osken-manager`) ni el módulo del kit (`python3 -m osken.cmd.manager`) existen
+# (pyproject.toml del tag: packages=["os_ken"], sin [project.scripts]; os_ken/cmd ausente).
+# El punto de entrada documentado equivalente es AppManager.run_apps([...]) de la librería.
 # Puerto OpenFlow del plan v1: 6653. Con network_mode: host (compose) se enlaza en el host.
 EXPOSE 6653
-CMD ["python3", "-m", "osken.cmd.manager", "--verbose", "/apps/osken_app/simple_switch_13.py"]
+CMD ["python3", "/apps/osken_launch.py", "/apps/osken_app/simple_switch_13.py"]

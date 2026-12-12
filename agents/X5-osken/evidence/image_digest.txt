@@ -1,0 +1,20 @@
+# evidence/image_digest.txt — digests REALES obtenidos con `docker image inspect` (X5-osken, 2026-12-11).
+# Todas las líneas siguientes son salida literal de docker image inspect sobre esta máquina.
+# Nota: NO se inventa ningún RepoDigest — se muestran los que Docker reporta de verdad.
+# El identificador inmutable registrado para RB-01 §7 es el .Id de cada imagen.
+
+# --- 1) Imagen base, python:3.11-slim (docker pull, Docker Hub) ---
+$ docker image inspect --format '{{.Id}}' python:3.11-slim
+sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+$ docker image inspect --format '{{json .RepoDigests}}' python:3.11-slim
+["python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"]
+
+# --- 2) Imagen final, x5-osken:5.0.0 (build local desde agents/X5-osken/Dockerfile) ---
+# NOTA: la imagen se reconstruyó dos veces durante la corrección del paquete/lanzador
+# (os_ken con guion bajo, OSKenApp, ether_types) y de la paridad estructural de imports;
+# el Id VIGENTE es el último (build con el que pasó el humo final). Builds intermedios
+# descartados bajo el mismo tag: 68311845df004c1d..., 99d7a72394add93f...
+$ docker image inspect --format '{{.Id}}' x5-osken:5.0.0
+sha256:cbd4e50fe3b19a645d6e454fa492dfae0d0f6f19b2b55e55e444ee3b05e7df84
+$ docker image inspect --format '{{json .RepoDigests}}' x5-osken:5.0.0
+["x5-osken@sha256:cbd4e50fe3b19a645d6e454fa492dfae0d0f6f19b2b55e55e444ee3b05e7df84"]

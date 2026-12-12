@@ -1,0 +1,2 @@
+eventlet 0.30.1: ALREADY_HANDLED PRESENTE
+eventlet 0.31.1: AUSENTE

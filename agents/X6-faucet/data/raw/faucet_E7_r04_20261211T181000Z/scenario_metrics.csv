@@ -1,0 +1,4 @@
+run_id,metric,value,source
+faucet_E7_r04_20261211T181000Z,log_errors_warning,0,logs
+faucet_E7_r04_20261211T181000Z,log_errors_error,0,logs
+faucet_E7_r04_20261211T181000Z,log_errors_critical,0,logs

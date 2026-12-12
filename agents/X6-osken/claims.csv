@@ -1,0 +1,4 @@
+id,statement,type,evidence_path,reference_key,confidence,status
+C-X6OSKEN-001,"La campaña de osken ejecutó 50 corridas (40 ok, 10 crashed, 10 descartadas) bajo hw.lease con orden aleatorizado",measurement,data/processed/runs.csv,,high,verified
+C-X6OSKEN-002,Todas las tablas agregadas llevan mode=EXPLORATORY y no se pre-calculó latencia (contrato X7),fact,campaign_log.md,,high,verified
+C-X6OSKEN-003,Contaminación registrada antes/después en 100 filas (loadavg/temperatura),measurement,contamination_log.csv,,high,verified

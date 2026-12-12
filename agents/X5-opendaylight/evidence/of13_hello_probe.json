@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-12-11T15:58:46.728159Z",
+  "host": "127.0.0.1",
+  "port": 6653,
+  "tcp_connect": "OK",
+  "hello_sent_hex": "0400000800000001",
+  "hello_received_hex": "040000100000001500010008000000120405000800000002",
+  "of_header_received": {
+    "version": 4,
+    "type": 0,
+    "length": 16,
+    "xid": 21
+  },
+  "of_version_received": "0x04",
+  "interpretation": "OFPT_HELLO recibido del controlador (OF versión 0x04); el listener 6653 habla OpenFlow"
+}

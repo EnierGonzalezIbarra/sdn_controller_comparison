@@ -1,0 +1,5 @@
+# comando: docker image inspect sdn-cmp/faucet:1.10.12 --format '{{json .RepoDigests}} {{json .Config.Env}}'
+# rc: 0
+# fecha: 2026-12-11T16:24:13Z
+
+["sdn-cmp/faucet@sha256:7b4e639bd7ebe84f7e441d207b3eff020e5b6f230d82313d06dbc784dc10ccf0"] ["PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","LANG=C.UTF-8","GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D","PYTHON_VERSION=3.11.18","PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290","FAUCET_CONFIG=/etc/faucet/faucet.yaml","FAUCET_LOG=/var/log/faucet/faucet.log","FAUCET_EXCEPTION_LOG=/var/log/faucet/faucet_exception.log"]

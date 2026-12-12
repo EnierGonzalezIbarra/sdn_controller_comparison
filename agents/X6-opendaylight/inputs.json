@@ -1,0 +1,17 @@
+[
+  {
+    "from": "X5-opendaylight",
+    "path": "agents/X5-opendaylight/install_log.md",
+    "sha256": "5c5843601a809073a1ded69be9672614f6983cdec96f7a01b661de74ba7c5d6d"
+  },
+  {
+    "from": "M0",
+    "path": "testbed/campaign/exploratory_campaign.py",
+    "sha256": "e7f78939e13ea4d928ef1a1b817b28e884c82c44a327451c5d72c2f068a8c864"
+  },
+  {
+    "from": "M0",
+    "path": "shared/decisions.md",
+    "sha256": "9e5eb148fa42dcc0ea27ae84d744f4d771e1e1c6d885d61c66246a696b26253b"
+  }
+]

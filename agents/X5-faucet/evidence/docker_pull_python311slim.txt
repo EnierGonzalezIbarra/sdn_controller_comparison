@@ -1,13 +1,8 @@
+# comando: docker pull python:3.11-slim
+# rc: 0
+# fecha: 2026-12-11T16:23:07Z
+
 3.11-slim: Pulling from library/python
-7cb68d39cd28: Pulling fs layer
-03bf319e97a9: Pulling fs layer
-ac4f3e55c849: Pulling fs layer
-40748add9f4f: Pulling fs layer
-7cb68d39cd28: Download complete
-ac4f3e55c849: Download complete
-40748add9f4f: Download complete
-e4c916ade7df: Download complete
-f6984b1a9430: Download complete
-40748add9f4f: Pull complete
-ac4f3e55c849: Pull complete
-failed to copy: read tcp 10.88.0.4:42062->173.194.217.82:443: read: connection reset by peer
+Digest: sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+Status: Image is up to date for python:3.11-slim
+docker.io/library/python:3.11-slim

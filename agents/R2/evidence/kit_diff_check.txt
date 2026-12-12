@@ -1,0 +1,26 @@
+=== diff -q / cmp: modulos X4 vs kit M0 ===
+DIFIERE  harness/capture.py
+DIFIERE  harness/orchestrator.py
+IGUAL    harness/pairing.py
+IGUAL    harness/run_scenario.py
+IGUAL    harness/sampler.py
+IGUAL    harness/scenarios.py
+IGUAL    harness/schema.py
+IGUAL    harness/synthetic_controller.py
+IGUAL    harness/synthetic_switch.py
+IGUAL    harness/topology.py
+IGUAL    harness/validate_synthetic.py
+IGUAL    harness/requirements.txt
+IGUAL    tests/test_harness.py
+IGUAL    provision/collect_env.py
+=== hashes actuales ===
+5eb5976d52155f3e6f7c3cb9f11b159a2671a75ee40d764b2d5dec9b905d1bf7  agents/X4/harness/capture.py
+d899a6796f69c9d99494c97afd5d94fd37a7124ee662e7e50aac3a87403050eb  agents/X4/harness/orchestrator.py
+2c9d44b13e024ae6651d98472a1c9cea98fb9c2d1f8ab627b6e7f896c22bf461  agents/X4/harness/scenarios.py
+3543589068d35d7bdb7e39a6b0d6a4cc55c83d3177f3fee06bfbf855bdd4d20f  agents/X4/provision/collect_env.py
+2c9d44b13e024ae6651d98472a1c9cea98fb9c2d1f8ab627b6e7f896c22bf461  testbed/harness/scenarios.py
+=== historico git de testbed/harness/scenarios.py ===
+639a7d38  701e92322698ec1043956c15bc232e4566f53fbadc501d102477c40abb3a760a
+a974a2cb  f06571a052593ceeddd053e20cba472e4d7a5b437d7b4bdd4f2c92ad084541bf
+=== inputs.json X4 declara ===
+['04001e6b74e1329e2fb7dc00cbb24613e673580daae94d6021ea27d6831d5ee5']

@@ -1,10 +1,4 @@
-Traceback (most recent call last):
-  File "/usr/local/bin/ryu-manager", line 5, in <module>
-    from ryu.cmd.manager import main
-  File "/usr/local/lib/python3.7/site-packages/ryu/cmd/manager.py", line 33, in <module>
-    from ryu.app import wsgi
-  File "/usr/local/lib/python3.7/site-packages/ryu/app/wsgi.py", line 109, in <module>
-    class _AlreadyHandledResponse(Response):
-  File "/usr/local/lib/python3.7/site-packages/ryu/app/wsgi.py", line 111, in _AlreadyHandledResponse
-    from eventlet.wsgi import ALREADY_HANDLED
-ImportError: cannot import name 'ALREADY_HANDLED' from 'eventlet.wsgi' (/usr/local/lib/python3.7/site-packages/eventlet/wsgi.py)
+loading app /app/simple_switch_13.py
+loading app ryu.controller.ofp_handler
+instantiating app /app/simple_switch_13.py of SimpleSwitch13
+instantiating app ryu.controller.ofp_handler of OFPHandler

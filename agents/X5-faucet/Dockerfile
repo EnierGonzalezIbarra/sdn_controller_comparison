@@ -14,16 +14,28 @@
 #   3. FROM fijado por el RepoDigest REAL de python:3.11-slim observado en esta máquina
 #      (el placeholder sha256:REEMPLAZAR_EN_RB01 del kit se resuelve en RB-01 §7).
 # Instalación repetible desde cero: scripts/build_faucet_image.py (bitácora en install_log.md).
-FROM python:3.11-slim@sha256:PENDING_PULL_REPODIGEST
+FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
 
 ARG FAUCET_VERSION=1.10.12
 ENV FAUCET_CONFIG=/etc/faucet/faucet.yaml \
     FAUCET_LOG=/var/log/faucet/faucet.log \
     FAUCET_EXCEPTION_LOG=/var/log/faucet/faucet_exception.log
 
-RUN pip install --no-cache-dir "faucet==${FAUCET_VERSION}" \
+# pytricia>=1.0.0 (dependencia de faucet) solo publica sdist en PyPI (sin ruedas cp311:
+# https://pypi.org/pypi/pytricia/json) y es una extensión C ⇒ hace falta toolchain:
+# gcc Y libc6-dev (python:3.11-slim no trae cabeceras de libc: sin libc6-dev falla con
+# «fatal error: assert.h: No such file or directory», error real capturado en
+# evidence/pip_pytricia_diagnostico.txt). Los headers de Python (/usr/local/include/
+# python3.11/Python.h) SÍ vienen en la imagen oficial. Ambos paquetes se purgan en la
+# MISMA capa para no engordar la imagen final. Paso documentado en install_log.md
+# (dimensión J: requisitos de instalación, no afinación).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && pip install --no-cache-dir "faucet==${FAUCET_VERSION}" \
     && pip show faucet | grep -q "Version: ${FAUCET_VERSION}" \
     && faucet -V | grep -q "Faucet ${FAUCET_VERSION}" \
+    && apt-get purge -y --auto-remove gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /var/log/faucet
 
 COPY reference_app/faucet.yaml /etc/faucet/faucet.yaml

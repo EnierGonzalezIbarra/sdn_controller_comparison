@@ -67,5 +67,9 @@ class SimpleSwitch13(app_manager.RyuApp):
 
 
 # Imports de procesamiento de paquetes (declarados al final para no ofuscar la lógica central)
-from ryu.lib import ether_types                      # noqa: E402
+# CORRECCIÓN X5-RY vs. el kit de M0 (diff documentado en evidence/app_diff_vs_kit.patch):
+# en Ryu 4.34 las constantes viven en ryu.lib.packet.ether_types; el módulo
+# ryu.lib.ether_types es de la API moderna y NO existe en el sdist 4.34
+# (ImportError real registrado en la bitácora). La paridad con os-ken la revisa R3.
+from ryu.lib.packet import ether_types                # noqa: E402
 from ryu.lib.packet import ethernet, packet           # noqa: E402

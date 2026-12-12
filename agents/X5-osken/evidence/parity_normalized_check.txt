@@ -1,9 +1,12 @@
 Paridad lógica ryu_app vs osken_app de simple_switch_13 (X5-OK, 2026-12-11)
-Transformación aplicada a os-ken: osken -> ryu en cada línea; se ignoran comentarios y líneas vacías.
+Transformaciones aplicadas SOLO al lado os-ken (renombraciones upstream 5.0.0,
+documentadas): os_ken->ryu, OSKenApp->RyuApp, canonización de la importación de
+ether_types a la forma de dos líneas de Ryu. Se ignoran comentarios y líneas vacías.
 ryu:   /home/gonzalezibarraenier/sdn_controller_comparison/testbed/controllers/ryu_app/simple_switch_13.py
 osken: /home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-osken/reference_app/simple_switch_13.py
 
-VEREDICTO: PARIDAD OK — 49 líneas de código ejecutable idénticas tras normalizar
-el prefijo de import y retirar comentarios/docstrings (documentación, no lógica).
-Las únicas diferencias del archivo original son: (1) prefijo osken./ryu. en imports,
-(2) comentarios y docstrings (los de la app de Ryu son más explícitos; lógica idéntica).
+VEREDICTO: PARIDAD OK — 49 líneas de código ejecutable idénticas tras aplicar
+las renombraciones documentadas. Diferencias reales del archivo original: (1) prefijo
+de import os_ken. (paquete real del fork), (2) clase base OSKenApp (renombrada),
+(3) ether_types bajo os_ken.lib.packet (módulo reubicado upstream),
+(4) comentarios y docstrings (los de la app de Ryu son más explícitos; lógica idéntica).

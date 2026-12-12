@@ -1,0 +1,4 @@
+run_id,metric,value,source
+faucet_E3_r04_20261211T181948Z,flow_mod_rate_flps,0.0,tshark
+faucet_E3_r04_20261211T181948Z,t_total_s,0.0,tshark
+faucet_E3_r04_20261211T181948Z,flow_count_ratio,0.0,ovs-ofctl

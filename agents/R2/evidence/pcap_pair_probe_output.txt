@@ -1,0 +1,9 @@
+extract_qa (con decode-as): {'frames_openflow_kept': 102, 'frames_dropped': 0, 'pcap': '/home/gonzalezibarraenier/sdn_controller_comparison/agents/R2/evidence/repro/validation_R2_46655.pcap', 'filter': 'tcp port 46655 on lo'}
+columnas of_events.csv: run_id,ts,frame_no,msg_type,xid,dp_id
+filas of_events.csv: 102
+conteo por msg_type: {'HELLO': 2, 'PACKET_IN': 50, 'FLOW_MOD': 50}
+pares recuperados: 50
+pairing_qa: PairingQA(packet_in=50, flow_mod=50, packet_out=0, matched=50, unmatched=[], ambiguous=0, out_of_order=0)
+type de un par: tuple claves: ['ts', 'frame_no', 'msg_type', 'xid', 'dp_id']
+tramas OF sin decode-as (puerto 46655): 0
+VEREDICTO R2: cadena tshark->of_events->pairing confirmada (50/50) y Diff 2 necesario

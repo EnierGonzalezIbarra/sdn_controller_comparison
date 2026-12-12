@@ -1,0 +1,1 @@
+puerto 6653 del controlador: LISTEN y conexion TCP OK dentro del contenedor

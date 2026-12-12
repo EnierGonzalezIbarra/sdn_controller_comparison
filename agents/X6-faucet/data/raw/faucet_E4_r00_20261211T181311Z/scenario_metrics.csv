@@ -1,0 +1,3 @@
+run_id,metric,value,source
+faucet_E4_r00_20261211T181311Z,t_reconverge_ms,1006.1,ping
+faucet_E4_r00_20261211T181311Z,pkts_lost_reconverge,0,ping

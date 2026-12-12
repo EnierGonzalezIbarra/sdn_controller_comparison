@@ -1,0 +1,6 @@
+{
+  "frames_openflow_kept": 128,
+  "frames_dropped": 122,
+  "pcap": "/home/gonzalezibarraenier/sdn_controller_comparison/agents/X6-faucet/data/raw/faucet_E7_r04_20261211T181000Z/capture.pcap",
+  "filter": "tcp port 6653 on lo"
+}

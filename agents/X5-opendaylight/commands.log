@@ -1,0 +1,30 @@
+2026-12-11T14:19:15Z	/home/gonzalezibarraenier/sdn_controller_comparison	curl -sI https://nexus.opendaylight.org/content/repositories/opendaylight.release/org/opendaylight/integration/karaf/0.24.1/karaf-0.24.1.tar.gz (HTTP 200, Content-Length 251981797)	0
+2026-12-11T14:19:20Z	/tmp/opencode/x5-odl	curl -fSL --retry 2 -o karaf-0.24.1.tar.gz <URL nexus> (intento 1, cancelado al 92% por timeout de sesión)	143
+2026-12-11T14:30:31Z	/tmp/opencode/x5-odl	curl -fSL -C - --retry 2 -o karaf-0.24.1.tar.gz <URL nexus> (reanudado; sha256 ae04baa2...9524)	0
+2026-12-11T14:21:00Z	/home/gonzalezibarraenier/sdn_controller_comparison	sudo apt-get install -y cloc (cloc 1.98-1 ya instalado por bootstrap D-010)	0
+2026-12-11T14:21:06Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker pull eclipse-temurin:21-jre (intento 1: connection reset by peer)	1
+2026-12-11T15:01:12Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker pull eclipse-temurin:21-jre (intento 2 OK; ID sha256:29a28010...bbd6b)	0
+2026-12-11T14:35:00Z	/tmp/opencode/x5-odl	tar -tzf karaf-0.24.1.tar.gz | grep -i l2switch (78 coincidencias; L2Switch 4.0.2 empaquetado)	0
+2026-12-11T14:52:00Z	/tmp/opencode/x5-odl	tar -xzOf karaf-0.24.1.tar.gz .../features-l2switch-4.0.2-features.xml (8 features declarados)	0
+2026-12-11T15:09:48Z	/tmp/opencode/x5-odl	docker build --network host -t sdn-bench/odl:chromium-sr1 .	0
+2026-12-11T15:10:40Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker image inspect sdn-bench/odl:chromium-sr1 --format {{.Id}} (sha256:ed25d335...72d91)	0
+2026-12-11T15:11:20Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker run -d --name odl-x5 --network host --cpuset-cpus 0-1 --cpus 2.0 --memory 4g --memory-swap 4g -e JAVA_OPTS="-Xms2g -Xmx2g" sdn-bench/odl:chromium-sr1 /opt/opendaylight/bin/karaf server	0
+2026-12-11T15:22:55Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker logs odl-x5 (Karaf started in 1s, 20 bundles activos)	0
+2026-12-11T15:23:10Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec odl-x5 java -version (openjdk 21.0.13.1 LTS Temurin)	0
+2026-12-11T15:23:30Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec odl-x5 sh -c "ps aux | grep [j]ava" (heap efectivo -Xms2g -Xmx2g)	0
+2026-12-11T15:29:40Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec odl-x5 /opt/opendaylight/bin/client feature:list (sin TTY: Closed)	1
+2026-12-11T15:29:50Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec odl-x5 /opt/opendaylight/bin/client -a karaf -r 5 -c feature:list (NumberFormatException: -a es password)	1
+2026-12-11T15:38:30Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec -t odl-x5 /opt/opendaylight/bin/client feature:list (388 features; con TTY funciona)	0
+2026-12-11T15:44:10Z	/home/gonzalezibarraenier/sdn_controller_comparison	grep -i l2switch agents/X5-opendaylight/evidence/feature_list_full.txt (8 features L2Switch 4.0.2 disponibles)	0
+2026-12-11T15:47:13Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec -t odl-x5 /opt/opendaylight/bin/client 'feature:install odl-l2switch-switch'	0
+2026-12-11T15:50:05Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec -t odl-x5 /opt/opendaylight/bin/client 'feature:list -i' | grep -i l2switch (6 Started)	0
+2026-12-11T15:56:20Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker restart odl-x5 (persistencia del feature verificada tras arranque)	0
+2026-12-11T15:58:00Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec -t odl-x5 /opt/opendaylight/bin/client 'feature:list -i' | grep -c l2switch (6 tras restart)	0
+2026-12-11T15:58:46Z	/home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-opendaylight	python3 scripts/of13_hello_probe.py --host 127.0.0.1 --port 6653 --out evidence/of13_hello_probe.json (OFPT_HELLO 0x04)	0
+2026-12-11T16:03:20Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec -t odl-x5 /opt/opendaylight/bin/client 'feature:list' | grep restconf (odl-restconf 11.0.2 disponible)	0
+2026-12-11T16:03:50Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker exec -t odl-x5 /opt/opendaylight/bin/client 'feature:install odl-restconf'	0
+2026-12-11T16:04:40Z	/home/gonzalezibarraenier/sdn_controller_comparison	ss -ltn | grep 8181 (LISTEN 0.0.0.0:8181)	0
+2026-12-11T16:05:10Z	/home/gonzalezibarraenier/sdn_controller_comparison	curl -s -u admin:admin -w HTTP=%{http_code} http://127.0.0.1:8181/rests/data/network-topology:network-topology (401)	0
+2026-12-11T16:05:12Z	/home/gonzalezibarraenier/sdn_controller_comparison	curl -s -w HTTP=%{http_code} http://127.0.0.1:8181/rests/data/network-topology:network-topology (401 sin auth)	0
+2026-12-11T16:10:00Z	/home/gonzalezibarraenier/sdn_controller_comparison/agents/X5-opendaylight	cloc --csv --quiet --force-lang="XML,template" scripts/ reference_app/ Dockerfile docker-compose.yml > loc.csv (150 LOC en 5 ficheros)	0
+2026-12-11T16:18:00Z	/home/gonzalezibarraenier/sdn_controller_comparison	docker stop odl-x5 (contenedor detenido tras la humo para no bloquear 6653; estado conservado para R2/X6)	0

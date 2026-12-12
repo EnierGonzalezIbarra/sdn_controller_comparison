@@ -1,0 +1,5 @@
+Python: 3.11.18
+os-ken dist: 5.0.0
+Requires-Python: >=3.10
+paquete: /usr/local/lib/python3.11/site-packages/os_ken/__init__.py
+imports OK: os_ken.base.app_manager, controller, handler, ofproto_v1_3, lib.hub, lib.packet.ethernet

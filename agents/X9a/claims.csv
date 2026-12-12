@@ -1,0 +1,27 @@
+id,statement,type,evidence_path,reference_key,confidence,status
+C-X9A-001,"ryu C1 = 2: instalación posible con múltiples desvíos y dependencias resueltas a mano (ancla 2)",fact,justifications.md,,high,verified
+C-X9A-002,"ryu C2 = 4: 49 líneas de código Python en la app de referencia (ancla 4)",fact,justifications.md,cloc_tool,high,verified
+C-X9A-003,"ryu C3 = 2: documentación oficial obsoleta y con lagunas críticas para la versión congelada (ancla 2)",fact,justifications.md,ryu_pypi_434;ryu_github_434,high,verified
+C-X9A-004,"ryu C4 = 3: logs razonables y errores identificables, con 0 incidencias de humo Mininet (ancla 3)",fact,justifications.md,,high,verified
+C-X9A-005,"os-ken C1 = 2: múltiples desvíos y lanzador propio por punto de entrada inexistente en 5.0.0 (ancla 2)",fact,justifications.md,osken_opendev_500,high,verified
+C-X9A-006,"os-ken C2 = 4: 49 líneas de código en la app entregada, excluidas las copias del kit (ancla 4)",fact,justifications.md,cloc_tool,high,verified
+C-X9A-007,"os-ken C3 = 2: no se cita guía oficial de os-ken y el módulo del kit no existe en 5.0.0 (ancla 2)",fact,justifications.md,osken_pypi_500;osken_opendev_500,high,verified
+C-X9A-008,"os-ken C4 = 2: controller_log.txt vacío y diagnóstico mediante inspección del paquete (ancla 2)",fact,justifications.md,,high,verified
+C-X9A-009,"faucet C1 = 2: gcc y libc6-dev instalados para compilar pytricia, fuera de la guía (ancla 2)",fact,justifications.md,,high,verified
+C-X9A-010,"faucet C2 = 4: 38 líneas de código en dos archivos YAML de configuración, sin código de app propio (ancla 4)",fact,justifications.md,faucet_tag_11012;cloc_tool,high,verified
+C-X9A-011,"faucet C3 = 4: documentación y ejemplo anclados al tag 1.10.12 con ejemplo ejecutable (ancla 4)",fact,justifications.md,faucet_docs_configuration;faucet_example_yaml_11012,high,verified
+C-X9A-012,"faucet C4 = 5: logs claros más validador oficial, modo verbose y métricas documentadas (ancla 5)",fact,justifications.md,,high,verified
+C-X9A-013,"opendaylight C1 = 2: artefacto resuelto a mano, reanudación de descarga y consola con TTY (ancla 2)",fact,justifications.md,odl_nexus_artifact;odl_dockerhub,high,verified
+C-X9A-014,"opendaylight C2 = 4: 0 líneas de código propio; app incluida activada con feature:install y plantilla XML de 18 líneas, con limitación declarada (ancla 4)",fact,justifications.md,,medium,verified
+C-X9A-015,"opendaylight C3 = 2: sin guía oficial citada para activar L2Switch ni ejemplo del escenario, con fricción TTY y 401 (ancla 2)",fact,justifications.md,odl_downloads;karaf_client,high,verified
+C-X9A-016,"opendaylight C4 = 4: logs por componente/bundle con niveles y consola/API de diagnóstico (ancla 4)",fact,justifications.md,karaf_client,high,verified
+C-X9A-017,"Ryu 4.34 requirió tres soluciones no documentadas: Python 3.12 roto, pin de eventlet y corrección de un import en la app",fact,evidence/score_evidence_index.md,eventlet_pypi,high,verified
+C-X9A-018,"os-ken 5.0.0 no incluye osken.cmd.manager y necesitó un lanzador propio con AppManager.run_apps",fact,evidence/score_evidence_index.md,osken_opendev_500,high,verified
+C-X9A-019,"Faucet 1.10.12 requirió gcc y libc6-dev para compilar pytricia en python:3.11-slim",fact,evidence/score_evidence_index.md,,high,verified
+C-X9A-020,"La imagen oficial de OpenDaylight no tiene tag Chromium y X5 construyó desde el tarball del nexus",fact,evidence/score_evidence_index.md,odl_dockerhub;odl_nexus_artifact,high,verified
+C-X9A-021,"Los humos de red con Mininet no fueron ejecutados por X5; C4 se puntúa por descriptores con 0 incidencias",fact,evidence/score_evidence_index.md,,high,verified
+C-X9A-022,"ONOS no se puntúa: X5-onos está PENDING, su informe está pendiente y no hay install_log ni evidencia de arranque o humo",fact,evidence/score_evidence_index.md,,high,verified
+C-X9A-023,"TFS no se puntúa: X5-tfs está BLOCKED, MicroK8s no se instaló y no hay loc.csv, app ni humo",fact,evidence/score_evidence_index.md,,high,verified
+C-X9A-024,"No se consultó agents/X9b/ ni se aplicó criterio personal; se usó solo la rúbrica v1.1 y la evidencia de X5",fact,report.md,rubric_v11,high,verified
+C-X9A-025,"El conteo único de C2 excluye copias del kit, scripts auxiliares y README, y desglosa el total por tipo de archivo",fact,justifications.md,cloc_tool,high,verified
+C-X9A-026,"La mediana descriptiva de los cuatro criterios es 2,5 para ryu, 2 para os-ken, 4 para faucet y 3 para opendaylight",fact,scores.csv,,high,verified
