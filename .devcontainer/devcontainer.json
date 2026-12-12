@@ -1,6 +1,6 @@
 {
   "name": "Docker + Full VM QEMU",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu26.04",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu24.04",
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "version": "latest",
